@@ -1,1 +1,1 @@
-Welcome to the DustFramework wiki!
+Welcome to the DustFramework wiki![[TestPage]]
