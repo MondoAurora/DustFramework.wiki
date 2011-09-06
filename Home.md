@@ -1,6 +1,6 @@
 ## Welcome to dust framework!
 
-This wiki is dedicated to my "pet project", a new generic application framework. My intention is not to "sell" this idea, but to organize my thoughts, because I have found it very useful to explain what I want to create before writing a single line of code. Alas, I have no partner on the same level of obsession as I am, so I have chosen this public way of thinking.
+This wiki is dedicated to my "pet project", a generic application framework. My intention is not to "sell" this idea, but to organize my thoughts, because I have found it very useful to explain what I want to create before writing a single line of code. Alas, I have no partner on the same level of obsession as I am, so I have chosen this public way of thinking.
 
 ## So, what's all this about?
 
