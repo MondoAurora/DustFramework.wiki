@@ -17,5 +17,4 @@ So, if you are interested in such aspects of programming, want to see a system b
 * message based communication among business objects 
 * OS independent, and later OS-less runtime 
 
-then you may have have fun with dust framework, I hope.
-
+then you may have have fun with wandering around here, I hope.
