@@ -1,4 +1,21 @@
-# Welcome!
+## Welcome to dust framework!
 
+This wiki is dedicated to my "pet project", a new generic application framework. My intention is not to "sell" this idea, but to organize my thoughts, because I have found it very useful to explain what I want to create before writing a single line of code. Alas, I have no partner on the same level of obsession as I am, so I have chosen this public way of thinking.
 
+## So, what's all this about?
+
+I have realized that all along my almost 20 years spent with programming, I was seeking for the answer to a seemingly obvious question: [[what is programming]]? I am not sure how much you have thought about it, but it may worth checking my view.
+
+Based on this, I started to realize [[what is so wrong ]] with all that we do. Since I started, all the aspects of programming have grown at incredible speed - but I don't see the real benefit of that development. We still solve the same problems, still moan about the slow machines and the lack of resources.
+
+The answer to the question "why" is not related to the field of software engineering - I have spent a lot of time and written [a book about that](http://mondoaurora.org), you can check it if you like. Here I am looking for "how" I want, how we should write software instead of how we do it today.
+
+So, if you are interested in such aspects of programming, want to see a system being planned and evolving that has
+* an implementation language independent type management
+* a transparent persistence layer (from console params, config files to databases)
+* configuration based application structure
+* message based communication among business objects
+* OS independent, and later OS-less runtime
+
+then you may have have fun with dust framework, I hope.
 
