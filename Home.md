@@ -10,11 +10,16 @@ Based on this, I started to realize [[what is so wrong ]] with all that we do. S
 
 The answer to the question "why" is not related to the field of software engineering - I have spent a lot of time and written [a book about that](http://mondoaurora.org), you can check it if you like. Here I am looking for "how" I want, how we should write software instead of how we do it today.
 
-So, if you are interested in such aspects of programming, want to see a system being planned and evolving that has
-* an implementation language independent type management 
+So, if you are interested in such aspects of programming, want to see my meditations, plans, and the evolving system that has
+
+* an implementation language independent type and instance management 
 * a transparent persistence layer (from console params, config files to databases) 
 * configuration based application structure 
 * message based communication among business objects 
-* OS independent, and later OS-less runtime 
+* OS independent, and later OS-less runtime
+* native support for multiple languages
+* ...
 
-then you may have have fun with wandering around here, I hope.
+then you may have have fun with wandering around here. 
+
+Just a side note: most of the above list were working in my previous attempts that I abandoned for this version.
