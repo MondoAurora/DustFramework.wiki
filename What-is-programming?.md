@@ -1,6 +1,6 @@
 ## The simple answer
 
-Programming is creating a gadget to do something we don't want to, or can't do with the required speed or reliability - so this is almost the same as creating a hammer, a steam engine or a bulldozer, but on the field of informatics, which is *inherently and very different* from the real world.
+Programming is creating a gadget to do something we don't want to, or can't do with the required speed or reliability. So this is almost the same "engineering" as creating a hammer, a steam engine or a bulldozer, but on the field of informatics, which is *inherently and very different* from the real world.
 
 ## The evolution of programming
 
