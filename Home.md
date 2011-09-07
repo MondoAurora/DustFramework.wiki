@@ -1,6 +1,8 @@
 ## Welcome to dust framework!
 
-This wiki is dedicated to my "pet project", a generic application framework. My intention is not to "sell" this idea, but to organize my thoughts, because I have found it very useful to explain what I want to create before writing a single line of code. Alas, I have no partner on the same level of obsession as I am, so I have chosen this public way of thinking.
+This place is dedicated to my "pet project", a generic application framework. The name comes from Distributed Unit System Technology, but also means that I want to keep the code size very small, replacing spaghetti with hierarchical structures.
+
+My intention is not to "sell" this idea, but to organize my thoughts, because I have found it very useful to explain what I want to create before writing a single line of code. Alas, I have no partner on the same level of obsession as I am, so I have chosen this public way of thinking.
 
 ## So, what's all this about?
 
@@ -10,7 +12,7 @@ Based on this, I started to realize [[what is so wrong ]] with all that we do. S
 
 The answer to the question "why" is not related to the field of software engineering - I have spent a lot of time and written [a book about that](http://mondoaurora.org). If you ask yourself how I plan to make money on this stuff, you MUST read it to understand: **this is not to make money**, and I am serious about that if we don't forget this whole money stuff within years, we lose the chance to survive on this planet. Period.
 
-Here I am looking for "how" I want, how we should write software instead of how we do it today. So, if you are interested in such aspects of programming, want to see my meditations, plans, and the evolving system that has
+Here I am looking for "how" I want, how we should write software instead of how we do it today. So, if you are interested in such aspects of programming, want to see my [[meditations]], [[plans]], and the [[evolving]] system that has
 
 * an implementation language independent type and instance management 
 * a transparent persistence layer (from console params, config files to databases) 
