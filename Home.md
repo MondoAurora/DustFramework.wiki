@@ -10,7 +10,7 @@ I have realized that all along my almost 20 years spent with programming, I have
 
 Based on this, I started to realize [[what is wrong with programming]]? Since I started, all the aspects of programming have grown at incredible speed - but I don't see the real benefit of that development. We still solve the same problems, still moan about the slow machines and the lack of resources. However, to keep the balance, I am also happy to collect [[what is good in programming]].
 
-The answer to the question "why" is not related to the field of software engineering - I have spent a lot of time and written [a book about that](http://mondoaurora.org). If you ask yourself how I plan to make money on this stuff, you MUST read it to understand: **this is not to make money**, and I am serious about that if we don't forget this whole "money stuff" within years, we lose the chance to survive on this planet. Period.
+The answer to the question "why" is not related to the field of software engineering - I have spent a lot of time and written [a book about that](http://mondoaurora.org). If you ask yourself how I plan to make big business from this stuff, you MUST read it to understand: **this is not a business project**, and I am serious about that if we don't forget this whole "money stuff" within years, we lose the chance to survive on this planet. Period. Even though I must find a way to get paid if I want to keep on working on this project.
 
 Here I describe "how" I want (how we should) write software instead of how we do it today. So, if you are interested in such aspects of programming, want to see my [[meditations]], [[plans]], and the [[evolving]] system that has
 
