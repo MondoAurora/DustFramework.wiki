@@ -10,7 +10,7 @@ Naturally, the aim is to make this build process faster, more reliable, and also
 
 ### Low level programming
 
-In "low level programming" we fully tell the machine **how to solve the task** in its own language. This may mean physically implementing the hardware by making the logical circuits, designing them using a circuit planner application, up to using the native instructions of a CPU and the API ("control language") of the current peripherals (keyboard, drives, monitor, etc.) in assembly language. 
+In "low level programming" we tell the machine **how to solve the task** exactly, in its own language. This may mean physically implementing the hardware by making the logical circuits, designing them using a circuit planner application, up to using the native instructions of a CPU and the API ("control language") of the current peripherals (keyboard, drives, monitor, etc.) in assembly language. 
 
 *This means that our "IT machine" is actually **built into its running environment**. Even in the last case, having a generic CPU, any change in its instruction set, or the peripheral communication language requires changes in our software. This is not portable or reusable, and among many other nasty features, it adds indefinite additional cost to any (natural and necessary) upgrade on the hardware level.*
 
