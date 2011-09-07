@@ -8,9 +8,9 @@ I have realized that all along my almost 20 years spent with programming, I was 
 
 Based on this, I started to realize [[what is so wrong ]] with all that we do. Since I started, all the aspects of programming have grown at incredible speed - but I don't see the real benefit of that development. We still solve the same problems, still moan about the slow machines and the lack of resources.
 
-The answer to the question "why" is not related to the field of software engineering - I have spent a lot of time and written [a book about that](http://mondoaurora.org), you can check it if you like. Here I am looking for "how" I want, how we should write software instead of how we do it today.
+The answer to the question "why" is not related to the field of software engineering - I have spent a lot of time and written [a book about that](http://mondoaurora.org). If you ask yourself how I plan to make money on this stuff, you MUST read it to understand: **this is not to make money**, and I am serious about that if we don't forget this whole money stuff within years, we lose the chance to survive on this planet. Period.
 
-So, if you are interested in such aspects of programming, want to see my meditations, plans, and the evolving system that has
+Here I am looking for "how" I want, how we should write software instead of how we do it today. So, if you are interested in such aspects of programming, want to see my meditations, plans, and the evolving system that has
 
 * an implementation language independent type and instance management 
 * a transparent persistence layer (from console params, config files to databases) 
@@ -22,4 +22,4 @@ So, if you are interested in such aspects of programming, want to see my meditat
 
 then you may have have fun with wandering around here. 
 
-Just a side note: most of the above list were working in my previous attempts that I abandoned for this version.
+*Just a side note: most of the above list were working in my previous attempts that I abandoned for this version.*
