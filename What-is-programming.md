@@ -2,19 +2,19 @@
 
 Programming is creating a gadget to do something we don't want to, or can't do with the required speed or reliability. So this is almost the same "engineering" as creating a hammer, a steam engine or a bulldozer, but on the field of informatics, which is *inherently and very different* from the real world.
 
-## The evolution of programming
+## The evolution
 
 So, programming is building an "IT machine", it starts with analyzing a request from the real world, and ends with a working service fulfilling that request alone or with the predefined interactions. 
 
 Naturally, the aim is to make this build process faster, more reliable, and also make the result as modifiable and reusable as possible. These are hard tasks, but IT had lots of such requests (first from the "high end": military, science, politics, business, but today from the "long tail": billions of end users) and huge amount of resources, so this process has gone through a very fast and complex evolution.
 
-### Low level programming
+### Low level
 
 In "low level programming" we tell the machine **how to solve the task** exactly, in its own language. This may mean physically implementing the hardware by making the logical circuits, designing them using a circuit planner application, up to using the native instructions of a CPU and the API ("control language") of the current peripherals (keyboard, drives, monitor, etc.) in assembly language. 
 
 *This means that our "IT machine" is actually **built into its running environment**. Even in the last case, having a generic CPU, any change in its instruction set, or the peripheral communication language requires changes in our software. This is not portable or reusable, and among many other nasty features, it adds indefinite additional cost to any (natural and necessary) upgrade on the hardware level.*
 
-### High level programming
+### High level
 
 Now we separate the "hardware dependent sections" (both for the CPU itself and the peripherals) from the "real part" containing the algorithms that we want to run. 
 
@@ -29,7 +29,7 @@ This results a much more stable build process, because it (alas, sometimes only 
 
 *However, removing an obstacle reveals another. As we started to build software upon not a hardware but a bunch of other software components, it became evident that those components should be encapsulated in black boxes, they should hide their internal parts from other programmers. Without this, although **our code is not more built into a hardware, but it is now locked to a software environment**, and any change in the supporting components may cause undefined results.*
 
-### Object Oriented Programming
+### Object oriented
 
 Here we step forward on the programming field and realize that **"what to do" can be separated to** two very different parts: 
 
@@ -42,7 +42,7 @@ Now the programmer can see and communicate with Objects that is a collection of 
 
 *Alas, we again had problems: there were plenty of incompatible solutions to the same tasks. They were evident, so many people created their own "safe memory", String, Stream, GUI, thread, ... managers and caused headaches to others: "should I write this service or use one - and if the latter, which one?" Some evolved to good solutions, but some of the best just died after a while, leaving their users in big trouble: although there were plenty of other similar solutions, the replacement was very expensive: serious amount of code changes, adopting the slightly different structures and that inevitable set of "unwanted features". **The real productivity and "value" of the language was no more the stability and support of that language itself, but the amount of stable and evolving toolkits around it**.*
 
-### Runtime environment
+### Runtime environment languages
 
 The programming language reaches out, both in the direction of the hardware and "commonly required programming tools". It encapsulates virtually everything, from garbage collected safe memory, variable length Strings and raw memory buffers, collections, ... and totally separates the programmer from the machine (I have language constructs only to make Objects, no direct access to raw memory, I have System, Thread, etc. objects). All that it can't cook, at least it creates the recipe: includes the standard communication to the databases, email servers, GUI, etc. The **language becomes the sole runtime environment** of the software.
 
