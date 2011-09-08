@@ -3,9 +3,25 @@ As been said in [[what is programming]], software creation is quite similar to a
 * non-material: contrary to a hammer, a lamp or a chair, where each and every instance must be created from raw materials with repeated processes, a software can be copied, reused without any count and location limit. If I write a memory game, it can be copied and played by unlimited number of people anywhere on the planet, without any "creation" action that would be required for the same memory game with paper cards.
 * non-aging: all the material goods age, get worn, require care to extend their life cycle but finally break. A software is not affected by the time in this way: if we have the hardware that can run our software, it runs exactly the same way millions of times without aging, and will never "break". It gets unusable only if we can't provide the runtime environment (hardware and service software components) anymore.
 
-So, if you really solve a problem well, you have solved it for anyone who can run that software, as long as they have the environment that you used. In "business language": **if you do your job well in programming, you lose your job**. (If this sounds weird, just remember that Windows XP was "too good" to be replaced by Vista, resulting a serious disaster to Microsoft).
+## "Business model"
 
-## The symptoms
+So, if you really solve a problem well, you have solved it for anyone who can run that software, as long as they have the environment that you used. In "business language": **if you do your job well in programming, you lose your job**. (If this sounds weird, just remember that Windows XP was "too good" to be replaced by Vista, resulting a serious disaster to Microsoft). Today we laugh at those who seriously underestimated the possible number of computers and denied the possibility of having personal computers at all, but they were right at their time: it was totally irrational to draw serious amount of money into a field that has such a ridiculous "business model". They were serious, honest and conscientious people, so they could not imagine the solution.
+
+Software industry had invented the "artificial software aging" by changing the environment all the time: creating new operating systems, end supporting "old" hardware, end supporting new hardware with drivers in old operating systems and ensuring that old software will not run in the new environment. New frameworks and generated new requirements on the end user side can only be fulfilled by new and newer software again – so users pay programmers to solve the same problem every year. This is a waste of client resources, but a source for IT business – and it is totally indifferent if the user pays for the development
+
+* directly for the software company (big names like Microsoft, Oracle, ...), in the software price, consultancy and support agreement;
+* indirectly to the "gurus" who can manage and hack together the different Linux versions and tons of similar "free" gadgets – and who do the bazaar development "in their free time";
+* or more indirectly pay as marketing cost everywhere because factories, service providers, agencies, etc. pay to Google...
+
+## The result
+
+Our IT industry is the true exhibition of "science fiction". Just a few examples:
+
+* while chasing "customer needs", the CPU clock speed went from 4.7MHz to the GHz regions with multiple cores, say 4000 times; I started programming on a machine that had a hard drive of 20MB capacity. Yes, today we can watch HD videos and count the hair in Shrek's ear - but is this what I really need?
+* we call this era the age of informatics, and this is true when you check the latest GAMES. But do you see a correct public health care system available for ALL patients? Do you see a single e-paper based reader with a memory card containing ALL books for ALL years, and touch screen exercise book in your childrens' schoolbag - or 5kg colorful paper books that waste huge amount of resources?
+* in this "information age", the greatest companies are the garbage collectors and recyclers (namely: Google, Facebook, etc.) who sell their users data for money. Yes, information age, but medieval times.
+
+## Some more concrete programming symptoms
 
 ### OS / Runtime lock
 
