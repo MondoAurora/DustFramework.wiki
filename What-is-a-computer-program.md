@@ -12,20 +12,12 @@ This equation has been around for a generation, and basically true: we have some
 
 ### The neglected
 
-The third part of the equation, and the easiest to forget about is *the plus sign*, but this is extremely important: how and when to connect data and algorithm? Do we write code that represent the data and compile it? Or generate the code from an external declaration like UML or other modeling source? Or instead of using program code to build an object hierarchy, we use a static "renderer" code to dynamically generate the object hierarchy from a declaration? What is the life cycle of "persistent data" anyway? Are separate "new" and "load" operations valid for a "Person" at all, or I should rather "invoke" it from its persistent storage?
+The third part of the equation, and the easiest to forget about is *the plus sign*, but this is extremely important: how and when to connect data and algorithm? Do we write code that represent the data and compile it? Or generate the code from an external declaration like UML or other modeling source? Or instead of using program code to build an object hierarchy, we use a static "renderer" code to dynamically generate the object hierarchy from a declaration? What is the life cycle of "persistent data" anyway? Are separate "new" and "load" operations valid for a "Person" at all, or it should rather be "invoked" from a persistent storage that creates it lazily if missing?
 
 ### The forgotten
 
 Furthermore, there is a fourth part that remains totally out of the game so far: the running environment. By now we have a written but not a running program, and I suppose that at the time of the creation of the D+A=P equation, portability was not a serious issue: the programs were written using the instruction set of a processor directly or using an assembler. Today we use higher level programming languages that can be compiled on different platforms, but *as long as the platform (OS, JRE) itself appears in our code, that code is platform-specific*, even though the tasks are the same on the abstract service level. 
 
-## The problem
+## The result
 
-These questions come from the real life, yet our tools focus (and get their revenue) on solving the old equation and forget about its flaws.
-
-We have different operating systems. They all define "the computer" (keyboard, mouse, file system, display, etc.), as the running environment – yet this definition is all too obsolete today. At the same time, they are different, and this appears in the code – or we can use bigger frameworks or virtual machine based languages that define "the computer" themselves and provide the same runtime environment on different operating systems. 
-
-We use programming languages that support both data declaration and algorithm implementation – so they "eat" our solution and make it hard to reuse in a different language. When we have to create a system that runs in multiple environments, it goes totally out of control: huge server components or cloud implementations, both poison the user architecture and code with their content. 
-
-We use HTML/Javascript to create a remote GUI, which is hard to produce and even harder to make it look and behave the same in different browsers and operating systems on the client machine. *The HTML language and the browsers were not designed for this task at all* – and we use a pathetically wrong approach just because we could not create a commonly accepted way for GUI declaration and rendering... but, we can use big frameworks again for this task (and be unable to use an otherwise perfect component if it uses a different framework). 
-
-Houston, we have a problem...
+These questions come from the real life, yet our tools focus (and get their revenue) on solving the old equation and forget about its flaws - this situation leads to [[what is wrong with programming]].
