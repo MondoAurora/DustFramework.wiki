@@ -24,4 +24,7 @@ Here I describe "how" I want (how we should) write software instead of how we do
 
 then you may have have fun with wandering around here. 
 
-*Just a side note: most of the above list were working in my previous attempts that I abandoned for this version.*
+## Side notes
+
+* Most of the above list were working in my previous attempts that I abandoned for this version.
+* I am not sure whether my approach will not add too much overhead at runtime - time will tell.
