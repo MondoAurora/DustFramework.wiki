@@ -1,0 +1,1 @@
+This is the bright side for what I am happy being programmer.
