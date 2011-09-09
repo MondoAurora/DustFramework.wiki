@@ -11,4 +11,5 @@ This is a collection of basic ideas and concepts without direct programming impl
 
 ## Fundamentals
 
-[[Entities and aspects]]
+* [[How we should write software]]
+* [[Entities and aspects]]
