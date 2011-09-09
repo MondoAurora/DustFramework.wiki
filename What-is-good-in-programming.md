@@ -11,3 +11,14 @@ I remember when I was a student, we all could have been punished for "illegally 
 Although its development was the side effect of the dotcom boom that ended quite rudely, the result is glorious. This infrastructure had changed the world, made us be able to communicate with other people across continents truly online and free I just had a video chat from Hungary to a classmate in Australia. This is unbelievable! This connected the East (China and India) directly to the western world and powered their fast development. Although this was a very selfish and interest-oriented process using the "cheap workers", companies have put their advanced technology over the ocean, catalyzed their progress and now West can watch their backs in many aspects. 
 
 The internet should be further extended, but not in bandwidth as big telco companies do today (to make us be able to count Shrek's ear hair when watching the movie on a mobile phone), but connecting each and every human being to each other in the near future.
+
+### Hardware
+
+BeagleBoard, RaspberryPi, e/paper, zigbee
+
+### Non-material 
+
+Clearly shows how much our business-oriented thinking fails and does harm
+
+A way out of our current resource problems
+
