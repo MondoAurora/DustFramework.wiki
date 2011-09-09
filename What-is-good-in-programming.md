@@ -14,7 +14,13 @@ The internet should be further extended, but not in bandwidth as big telco compa
 
 ### Hardware
 
-BeagleBoard, RaspberryPi, e/paper, zigbee
+The evolution on the hardware field is simply awesome. Now I don't really mean those GHz multi-core processors, terabyte sized hard drives, multi-layer DVDs etc. that can contain thousands of our totally useless photos and videos in simply unnecessary resolution. I mean the real things: the fact that today we do not dream about, but actually can manufacture 
+
+* a whole computer as small as a bubblegum sheet: [gumstix](http://www.gumstix.com/cbg-industrial-strength.html) or a pendrive: [Raspberry Pi](http://www.raspberrypi.org/?page_id=11). They have more power than an average desktop computer had say 10 years ago. They consume 1-2 Watts in full operation, and cheap to produce today, Raspberry Pi is dedicated to keep the price tag at 25$ per unit!
+* e-paper: a computer display that has no background light, and requires energy only for update, so it has ZERO consumption when just viewed, and reading totally feels like normal paper reading. Some say that those displays are ugly - well, this video of [Mirasol display](http://www.youtube.com/watch?v=h1xEuR2mLh8) is quite convincing for me...
+* wireless communication with very low consumption like [ZigBee](http://en.wikipedia.org/wiki/ZigBee). Such thermal sensors operate and report the temperature for ten years with a singe battery, we have light switches that get their radio transmit energy from the click of the button.
+
+Combining these technologies mean that we really have the way to extend the information network to all human beings on Earth, stop wasting resources on fields that are ridiculous considering the tools we have, like producing and using paper so many places.
 
 ### Non-material 
 
