@@ -39,9 +39,19 @@ As stated above, the types are managed, and the type cloud is stored "somewhere"
 
 The story does not stop here, the "Type" type is just a type. When someone declares and registers the common "Person" type in dust, it can also be responsible for maintaining the (perhaps distributed) persistent storage for Person instances, so if you grab the Person type into your environment, the next moment you can access a real Person by search (either by a known POID or knowing some attributes) - of course after a proper identification and access verification. The next moment you can send a message to that person, and you don't have to know any further unnecessary information (telephone number or skype access) - the proper channel will be selected according to your request.
 
-This is where "the one" approach is founded. The Person type does not belong to a programmer or a company; defining a local Person class in a project is a fundamental error. Writing the code ```Person p = new Person(); ``` is another. John Doe is a singleton entity in the outer world, who should be represented in the virtual IT world as a single instance. There is no John Doe Patient and John Doe Employee and John Doe Telephone Owner all around, this is a misrepresentation. A Person is not born when I call ```new```, so I should not do that, but call a ```get``` or ```search``` operation, and the environment should support me with the proper instance.
+This is where "the one" approach is founded. The Person type does not belong to a programmer or a company; defining a local Person class in a project is a fundamental error. Writing the code ```Person p = new Person(); ``` is another. John Doe is a singleton entity in the outer world, who should be represented in the virtual IT world as a single instance. There is no John Doe Patient and John Doe Employee and John Doe Telephone Owner all around, this is a misrepresentation. A Person is not born when I call ```new```, so I should not do that, but call a ```get``` or ```search``` operation, and the environment should support me with the proper instance (that can be cached of course).
 
 ### Interaction
+
+Along the software operation, the components are in interaction - today this means language or runtime dependent communication: direct function calls or message queue operations. In both cases the components are linked together on language level like the function parameter lists etc.; function calls are hard to be saved or configured; parallel calls are different from synchronous operations on code level; it is hard to have multiple responses to a single request like a query (you have to use temporal throw-away collectors); you have to wait for the operation to finish; there is no way to stop an ongoing collecting process. Bad.
+
+In dust, the logic attached to an instance practically listens to a "channel", through which it gets data objects. They are just the same as the component itself; even the component configuration data comes through the same channel. On the other end, any caller component has to access the target component, request for a channel and send its message(s) through it.
+
+The logic has no way to "answer" to the message, but gets a response channel into which it can send messages reflecting to the initial call. That channel ends at the caller so it gets the answer from the target as from any other source (but the channel holds the original request so that can be identified. In this way in the case of local calls this will run as direct, synchronous function calls, but it can also be executed as a parallel process. The caller can interrupt the process by requesting the channel to close, and the messages, being normal data objects, can be easily serialized and transported to other machines or saved (this is actually the base of the job management and scheduler).
+
+Object instance locking, contexts, parallel interaction is a complex question (and not yet solved), but this is also a generic problem that requires one single solution.
+
+### User interaction
 
 
 
