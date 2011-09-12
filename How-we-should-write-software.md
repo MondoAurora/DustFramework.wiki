@@ -53,7 +53,15 @@ Object instance locking, contexts, parallel interaction is a complex question (a
 
 ### User interaction
 
+The user interaction is a subset of interaction, because it means the user generates events that are translated by a renderer/event manager component to operation calls or data manipulation on the target instances, and because the operations are not calls but data instances that are sent as messages, operation configuration and direct data manipulation can be done with the same tools.
 
+The GUI itself is always an object tree, many times built using source code - but there is no way to do so in dust, where this object structure and the instance configuration is a data object hierarchy, which is internally connected to the runtime environment context just like any other business logic component, and on the other side is rendered as GUI objects. They manage their own user events, translate them to generic event objects and send to the target component. In this way, a fully functional GUI can be described, and any previous GUI declaration can be "played" in any environment if the generic renderer is available.
+
+### Resources
+
+There is a strict boundary in a dust software between the private and the public world considering text information. Textual data can be of type ```String``` or ```Text```. Strings are constant data like codes, entered string information, etc., they are not nationalized. However, they can't appear in the user world directly, only through a Text data. A Text is a template and can be accessed from the current resource; any formatted log message, warning, alert, any text on a GUI panel must be Text. The Text is a hierarchical structure, can refer to other Texts, and currently I suppose this will also be used for creating formatted texts up to the level of a limited but useful word processor.
+
+The list of available Text templates and their content as a normal Type is created with the owner type in the design process. In this way, any dust application is localizable by default.
 
 ## The aim is set
 
