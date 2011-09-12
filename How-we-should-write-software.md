@@ -39,6 +39,8 @@ As stated above, the types are managed, and the type cloud is stored "somewhere"
 
 The story does not stop here, the "Type" type is just a type. When someone declares and registers the common "Person" type in dust, it can also be responsible for maintaining the (perhaps distributed) persistent storage for Person instances, so if you grab the Person type into your environment, the next moment you can access a real Person by search (either by a known POID or knowing some attributes) - of course after a proper identification and access verification. The next moment you can send a message to that person, and you don't have to know any further unnecessary information (telephone number or skype access) - the proper channel will be selected according to your request.
 
+This is where "the one" approach is founded. The Person type does not belong to a programmer or a company; defining a local Person class in a project is a fundamental error. Writing the code ```Person p = new Person(); ``` is another. John Doe is a singleton entity in the outer world, who should be represented in the virtual IT world as a single instance. There is no John Doe Patient and John Doe Employee and John Doe Telephone Owner all around, this is a misrepresentation. A Person is not born when I call ```new```, so I should not do that, but call a ```get``` or ```search``` operation, and the environment should support me with the proper instance.
+
 ### Interaction
 
 
