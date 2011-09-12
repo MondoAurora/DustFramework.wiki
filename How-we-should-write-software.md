@@ -38,3 +38,11 @@ You stay focused only on what you have to do: write the missing parsers, those c
 As stated above, the types are managed, and the type cloud is stored "somewhere" in the dust environment. When you get an object, you check its type and if you don't have it, you get it from its source (perhaps along the binaries that can use those objects within your runtime environment). *This is not a fiction, I had running POC implementation of most of that in Java*
 
 The story does not stop here, the "Type" type is just a type. When someone declares and registers the common "Person" type in dust, it can also be responsible for maintaining the (perhaps distributed) persistent storage for Person instances, so if you grab the Person type into your environment, the next moment you can access a real Person by search (either by a known POID or knowing some attributes) - of course after a proper identification and access verification. The next moment you can send a message to that person, and you don't have to know any further unnecessary information (telephone number or skype access) - the proper channel will be selected according to your request.
+
+### Interaction
+
+
+
+## The aim is set
+
+This is where I want to get with dust, this is my Holy Grail. See how far can I get...
