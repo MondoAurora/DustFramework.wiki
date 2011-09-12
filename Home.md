@@ -12,7 +12,7 @@ Based on this, I started to realize [[what is wrong with programming]]? Since I 
 
 The answer to the question "why" is not related to the field of software engineering - I have spent a lot of time and written [a book about that](http://mondoaurora.org). If you ask yourself how I plan to make big business from this stuff, you MUST read it to understand: **this is not a business project**, and I am serious about that if we don't forget this whole "money stuff" within years, we lose the chance to survive on this planet. Period. Even though I must find a way to get paid if I want to keep on working on this project.
 
-Here I describe "how" I want (how we should) write software instead of how we do it today. So, if you are interested in such aspects of programming, want to see my [[meditations]], [[plans]], and the [[evolving system]] that has
+Here I describe [[how we should write software]] instead of how we do it today. So, if you are interested in such aspects of programming, want to see my [[meditations]], [[plans]], and the [[evolving system]] that has
 
 * an implementation language independent type and instance management 
 * a transparent persistence layer (from console params, config files to databases) 
