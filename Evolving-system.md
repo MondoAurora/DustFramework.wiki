@@ -1,0 +1,7 @@
+This page is a starting point to get actual components, usage documentations and case studies, but first of all: tells you how and when you can use it, because this is an **open source** project, but it is **not free** as I suppose Richard Stallman likes. 
+
+## Usage conditions
+
+This project is owned by the Hajnalvilág (Hungarian name, in English: Dawn World, in Esperanto: Mondo Aurora) foundation that I have created for this role back in 2006. According to the foundation statement, this project is free for testing and private use, but has restrictions on public applications. Shortly saying: positive human actions, community projects are welcome, but any sort of violence, sexuality related content is denied, and the Foundation may revoke the usage from you even after it was granted if you break these ethic rules. There is another rule: you are not allowed to process any monetary or money-like value abstraction tools within your system based on dust. Dust must deal with real values (time, ability, materials, etc.) and needs only.
+
+Hint: you may use the concepts and build your systems based on them, I don't protect them by patents and copyright - and I don't care about any patents when working on it. I will pay none of those useless lawyers, and if some big names will ever want to break this project, they surely will be able to do so. I just don't want to let you use *my codes* when you do something that I would never do, and ask you not to mix the things that I have here with anything that I would call crap. Please obey this request.
