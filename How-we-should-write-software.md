@@ -11,7 +11,7 @@ The design: the component structures, connections, messages are the backbone of 
 * *connected to the runtime*: the runtime must handle the component description and support the common tasks like data access, locking, validation, serialization, etc.;
 * separated from any binary components because that would mean locks.
 
-Designing a component also means selecting components from the above described types, set their parameters and connect them to each other. This structure can be built without actual runtime and binary connections, although some of the parameters and actual component types may be configured on installation. For example a graphical email client requires a network connection, a GUI environment, a storage where it can keep its configuration and data - this is the generic rough structure, and is part of the component design.
+Designing a component also means selecting required subcomponents from the above described types, set their parameters and connect them to each other. This structure can be built without actual runtime and binary connections, although some of the parameters and actual component types may be configured on installation. For example a graphical email client requires a network connection, a GUI environment, a storage where it can keep its configuration and data - this is the generic rough structure, and is part of the component design.
 
 On installation one must provide access to the binaries for the components that can run in the actual environment, like a Network, Registry, Filesystem, Database etc. connector components, and extend their configuration with the actual values (network, database settings, root entries and directories).
 
