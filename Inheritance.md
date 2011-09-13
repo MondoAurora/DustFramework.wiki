@@ -24,3 +24,4 @@ Parent fields and util functions work fine: C1 and C2 both require and can use P
 
 ### Wrapper
 
+The wrapper C1 is a special implementer of P, it requires another P implementer (C2) in the entity. C1 can access C2 as its member of type P, while the P messages are routed to C1. C2 will never know that it is wrapped into C1, and C1 does not know anything else about C2 but that it is a P implementer.
