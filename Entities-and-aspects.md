@@ -14,3 +14,9 @@ The Aspect is most like an Object instance of a declared Type. Its declaration c
 The Type declaration also contains ```Subtype```s, that are normal type declarations but are strongly related to their parent type: members of, messages to or response from or resources. The resource declaration is important for templates, where the resource text contains references to data fields.
 
 The entity has no behavior, that is provided by its aspects. An entity can be found either by its [[POID]] or a filter, which is a search on one or more of its aspects; and when I send a message to an entity, the proper aspect of that entity will handle it. I am calling a Fireman who lives nearby to handle the fire in my kitchen - this results some Person entities who have a Fireman aspect and the Location of their Resident aspect are close to my house, and send those entities a Fireman.ExtinguishFire message with its Location set to my Kitchen.
+
+### Runtime modifications
+
+This structure allows the same "object" instance to get new or lose features along its lifetime; or have different extension aspect set in different environments. Furthermore, as dust has dynamic type management, it is possible that a type declaration changes while you have several instances of that type. The runtime has to be able to manage these situations, so it has to
+* consider type declarations and add runtime type validity checks on the entities, to ensure the existence of the required aspects and their connections
+* keep a timestamp or commit id for each type and run consistency check for each entity when the definition of their aspect changes.
