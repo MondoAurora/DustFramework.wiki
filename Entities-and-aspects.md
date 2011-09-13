@@ -8,9 +8,14 @@ In dust I have another approach on this topic and separate the Entity and Aspect
 
 The Aspect is most like an Object instance of a declared Type. Its declaration contains the following items:
 
-* fields - they are generic (boolean, int, String, etc.) values
-* references - they are links to other entity instances. The target can be 
-** single, in which case there can be only one instance referred
-** set of entities, each mentioned once
-** array, and ordered collection of entities, the same item may appear multiple times
+* fields - they are generic (boolean, int, String, etc.) values;
+* references - they are links to other entity instances. The target can be ```Single```, in which case there can be only one instance referred, ```Set``` of entities, each mentioned once or ```Array```, and ordered collection of entities, the same item may appear multiple times.
+
+The Type declaration also contains ```Subtype```s, that are normal type declarations but are strongly related to their parent type: members of, messages to or response from or resources. The resource declaration is important for templates, where the resource text contains references to data fields.
+
+The entity has no behavior, that is provided by its aspects. An entity can be found either by its [[POID]] or a filter, which is a search on one or more of its aspects; and when I send a message to an entity, the proper aspect of that entity will handle it. I am calling a Fireman who lives nearby to handle the fire in my kitchen - this results some Person entities who have a Fireman aspect and the Location of their Resident aspect are close to my house, and send those entities a Fireman.ExtinguishFire message with its Location set to my Kitchen.
+
+### Inheritance
+
+Inheritance plays an important role in any complex OO design. Its advantage is that several more detailed object types can be managed through a generic interface, the ancestor can contain common fields or provide utility functions optionally based on private data to the descendants. On the other hand, inheritance tree can be complex, multiple inheritance is always an issue, and wrapping is another, when the parent class must do something before or after the descendant does its job, when you may either say "the descendant should always call super function", or make the function final and create protected inner worker functions. In dust if the entity has multiple aspects with the same parent, it would be hard to decide who should handle a message of the parent type.
 
