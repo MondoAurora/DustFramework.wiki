@@ -13,3 +13,4 @@ This is a collection of basic ideas and concepts without direct programming impl
 
 * [[How we should write software]]
 * [[Entities and aspects]]
+* [[Inheritance]]
