@@ -16,4 +16,21 @@ Another alternative to think about: the vendors can be the programmers on the lo
 
 ### Domain
 
-The vendors collect their work according to the application domain, like core, gui, stream, etc.
+The vendors collect their work according to the application domain, like core, gui, stream, etc. for dust as a generic service provider; for other vendors the domain level can be their toolkits and applications. As a rule of thumb, the domains cover totally different fields of interest.
+
+### Unit
+
+Each domain contain one or more units, which are the lowest level collectors of types. The neighbor units work on different subtasks of the same domain; the Types in a unit are close to each other, they are most likely refer to each other and use each other's services. At a later time, visibility settings could be added at this level, similarly to the Java ```package``` protection.
+
+## Type declaration
+
+### Fields (generic attributes of this type instance)
+
+### Required types
+
+### Fields (the array of fields of the declared type)
+
+### References
+
+### Subtypes
+
