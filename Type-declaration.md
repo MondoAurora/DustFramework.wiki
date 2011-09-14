@@ -10,6 +10,10 @@ Each type has a Vendor, who created and is responsible for providing the type it
 * dust: the content managed by dust organization. This contains "interface declarations" and reference implementations of all the core components (that are required to run an application) and most of the environment connectors, like persistence, event, stream, gui, etc.
 * private: these are "your" temporal types. When you start working with dust, you are the "private" vendor of your application, you can create and refer to your types in your applications. However, if you want to go public, and let others see and use your types and codes, you have to move your private types into a registered vendor's collection.
 
+With this approach, a proper naming scheme can be achieved without the chance of conflicts: the Vendor level is managed, and each Vendor can manage their type hierarchy as they will. 
+
+Another alternative to think about: the vendors can be the programmers on the lowest level. So, if you log in, you don't need the private area, but you have your own area as a vendor, and work on it. Multiple programmers can form a common Vendor as a team to collect and publish their work. In this way, Vendor is not a primary aspect of an entity, but can be added to a Person or a Team. This makes no further difference for a type because it refers to an entity as its vendor, and that is no problem if it is a Person or a Team anyway. In this case the vendor will not have a "nice name" or alias, but it will be a [[POID]] - but we can survive this as the runtime will find the Person or Team for us and provide any details about them.
+
 ### Domain
 
 The vendors collect their work according to the application domain, like core, gui, stream, etc.
