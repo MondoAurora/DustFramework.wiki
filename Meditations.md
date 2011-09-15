@@ -15,4 +15,4 @@ This is a collection of basic ideas and concepts without direct programming impl
 * [[Entities and aspects]]
 * [[Inheritance]]
 * [[Type declaration]]
-* [[Entity identification]]
+* [[Accessing entities]]
