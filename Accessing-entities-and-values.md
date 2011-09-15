@@ -32,3 +32,11 @@ Many interaction come and go along the operation of an island, but on the other 
 ### Call
 
 Call lifecycle is the shortest of all, they mostly are message entity instances send among the aspects. They are created, put into a channel, processed by the target and thrown away. However, a system state can fully be stored by stopping it and save all the entities including the messages in the channels.
+
+## Access
+
+### Entity
+The final question is always this: how can you access another entity and values from your code. The answer: you can only access the referred entities. Period. There is no "shared", "public static" etc. functionality. If you want to log from your code, you must require the "Logging" type; in this way you tell the runtime that whenever your aspect is added to an entity, a Logging aspect must also be present. This contains a reference named 'log', and so you can get a channel to a log handler and send your log events into that channel. When your entity is configured, that Logging.log must be set to a valid log handler, which can either be a [[POID]] of an existing entity having a LogHandler aspect, or a path to a reference in another referred entity.
+
+### Field
+When you have the reference to the entity, you can postfix it with the name of the field (the separator depends on the actual syntax), and you have the value reference.
