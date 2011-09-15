@@ -2,5 +2,33 @@ Dust follows the hybrid approach of Java: it handles Objects (as entities contai
 
 * a field can be accessed through its containing aspect and its name, can be used to get or set its value;
 * an aspect instance can be accessed through its containing entity by their type (as any entity may contain one aspect instance for any type at most). You can request a channel to the aspect, send messages and get responses from it; 
-* but to get an entity is a more complex question.
 
+but to get an entity is a more complex question. In general, an entity is "invoked" through its [[POID]] and type directly, or as a referred member of other entities.
+
+## Entity lifecycle
+
+Dust framework is a theoretical global connection to the external world. Dust-based applications come and go, access different "persistent" entities, and work with other ones having shorter lives. In general, the entities can be classified according to their lifecycle, which is naturally related to what the entity is - what is its primary aspect type.
+
+Naturally, lifecycle affects references that can only go upwards: an entity can only refer to another if the target one's lifecycle is longer or equal to it; a long life entity can't refer to a shorter one, although they can coexist in the same context.
+
+*The lifecycle information can be interesting on implementation, memory management questions.*
+
+### World
+
+These entities represent an object in the outside world and act as a connector to it. The existence and state changes of that object is reported to dust through management software (a house is built, a person is born, etc.), and stored in a persistent storage component, depending on its primary type and optionally other information. 
+
+World entities are invoked, managed and released in any dust/based applications and virtually "survive" them. The service components that provide their physical storage must ensure their availability, locking, transactions and safety and protection by properly guarded, replicated hardware and backups.
+
+### Island
+
+The island is an active dust runtime. This is started on a user hardware, manage the interaction between the user(s) and dust entity instances. The island itself requires several entities for its own operation, like the type management instances, the types themselves, the peripheral (keyboard, mouse, monitor, network, etc.) connectors. Their configuration is loaded at the island startup, and normally used along its operation (except for island updates that have to be managed).
+
+### Interaction
+
+We run an application in order to interact with some entities (from checking the clock to managing a shared time schedule etc.). These interactions can be automatic (scheduled jobs or programmed event responses) or manual (like editing a text file or a property page of an entity).
+
+Many interaction come and go along the operation of an island, but on the other hand they may survive an island if the whole interaction is saved and reloaded on the same, restarted island, or transferred and loaded on another one. Interactions in general are longer processes that may include user interaction, waiting, and manual closing at a later time.
+
+### Call
+
+Call lifecycle is the shortest of all, they mostly are message entity instances send among the aspects. They are created, put into a channel, processed by the target and thrown away. However, a system state can fully be stored by stopping it and save all the entities including the messages in the channels.
