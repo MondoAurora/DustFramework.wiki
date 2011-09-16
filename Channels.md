@@ -29,3 +29,34 @@ This approach is strange compared to the normal coding habits, but until now I h
 ### Scheduling, delaying
 
 Doing the whole communication by putting messages on channels, it is very easy to delay the execution of a call: the message can be saved and sent to the target later, with no additional coding and without the caller noticing anything at all. The saved messages allows a configured scheduling or creating automatic event responses (in fact, the scheduler is an automated response to the timer event).
+
+## Channels in operation
+
+### Getting a channel
+
+Whatever code you write in dust,
+
+* you do it as a vendor, 
+* inside a Module (that is a bunch of sources in the same programming language that will be compiled and linked into a binary), 
+* your code is linked to a Type that you or someone else has declared, this will be your environment, and
+* you respond to a message sent to "your" aspect instance.
+
+The dust language support module generates an interface in Java or a header file in C that contains all the required imports and also constants that covers all the fields and references of your type and those that your type requires. Then you can request a channel to any referred entities by an API call. As the reference always tell what type that entity is (how it can be used), the channel has a certain type, and that tells what messages can be sent through it: those that can be handled by the target type or those types that the target requires (recursively) because those aspects must be present in the referred entity.
+
+### Channel operations
+
+The channel is always a one-direction component: you can open, flush, close it; and before closing, you can put entities into it. The other end of the channel is an aspect, and the binary attached to it: that is the function that will be called with the message sent.
+
+When the caller requests the channel, it gets attached to the channel as well. When the remote side requires the response channel, it is created for that code and will end in the caller entity, and messages can be sent through it to this and the required aspects. The two channels will then be locked to each other and form a two-way pipe as long as any of the parties close them. In that case all ends should stop the operation and return, and the channel(s) are disposed at the end.
+
+### Call stack
+
+A called component can open other channels while working, so a tree of channels may be created during a call. Question: if a service calls back the caller through another channel, should the caller know what request started the call chain? Right now I suppose it should not, it feels like a security leak and could lead to unwanted connections among the components. If the service wants to keep the caller informed, it should ask back in the response channel of the call.
+
+## Examples
+
+### Reading a file
+
+### Reading a directory file queue
+
+### HTML connection with a remote server
