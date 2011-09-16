@@ -33,10 +33,22 @@ Many interaction come and go along the operation of an island, but on the other 
 
 Call lifecycle is the shortest of all, they mostly are message entity instances send among the aspects. They are created, put into a channel, processed by the target and thrown away. However, a system state can fully be stored by stopping it and save all the entities including the messages in the channels.
 
+### Notes
+
+*Perhaps the Island and the Interaction is not different? They both are contexts, keep their information as long as they exist (not "forever" like World and not temporally like "call"). The only difference is that the Island context last as long as the dust runtime runs.*
+
 ## Access
 
 ### Entity
 The final question is always this: how can you access another entity and values from your code. The answer: you can only access the referred entities. Period. There is no "shared", "public static" etc. functionality. If you want to log from your code, you must require the "Logging" type; in this way you tell the runtime that whenever your aspect is added to an entity, a Logging aspect must also be present. This contains a reference named 'log', and so you can get a channel to a log handler and send your log events into that channel. When your entity is configured, that Logging.log must be set to a valid log handler, which can either be a [[POID]] of an existing entity having a LogHandler aspect, or a path to a reference in another referred entity.
 
+You can configure this connection by a reference where you provide the primary type of the entity and the POID.
+
 ### Field
 When you have the reference to the entity, you can postfix it with the name of the field (the separator depends on the actual syntax), and you have the value reference.
+
+## Lifecycle
+
+So, the POID can have a structure defined by the provider of that type, and the instance can be accessed by providing the type and the POID of that item. Of course, this affects the types with World lifecycle, and would be a bit too slow method to use it all the time, so it is used when accessing, "invoking" the target entity into the current context. It of course keep this information because it should use it on locking and committing, but it also gets an IslandID. 
+
+The IslandID 
