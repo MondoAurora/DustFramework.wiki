@@ -49,14 +49,40 @@ The channel is always a one-direction component: you can open, flush, close it; 
 
 When the caller requests the channel, it gets attached to the channel as well. When the remote side requires the response channel, it is created for that code and will end in the caller entity, and messages can be sent through it to this and the required aspects. The two channels will then be locked to each other and form a two-way pipe as long as any of the parties close them. In that case all ends should stop the operation and return, and the channel(s) are disposed at the end.
 
+### Messaging api
+
+You have only one function into which the channel messages arrive. In its parameters the code gets the message itself, the channel state (first, continuing, closing, etc.) that it has to handle.
+
+When sending a message (more precisely, when you respond to a message with multiple answers), you should check the return of the function (or the channel status, the API is not clear yet) if you should continue the operation or the other side has closed the channel to interrupt your process.
+
 ### Call stack
 
 A called component can open other channels while working, so a tree of channels may be created during a call. Question: if a service calls back the caller through another channel, should the caller know what request started the call chain? Right now I suppose it should not, it feels like a security leak and could lead to unwanted connections among the components. If the service wants to keep the caller informed, it should ask back in the response channel of the call.
+
+Anyways, this interaction scheme is something that is not supported by a normal environment at all: the called code can call back to its caller, and that code does know nothing about from where it was called back.
 
 ## Examples
 
 ### Reading a file
 
+The file system on a computer is handled by an entity, its "members" are the subdirectories recursively and the files within them. By providing a path, you can select an entity covering a file and send a message that you want to read its content. The reading process is described in [[stream handling]] in details. Here, after sending the read message, you will get multiple response calls with the content of the file. When it finishes, you will also get a close message.
+
+For comparison: when you want to get the content of a select operation in a database, you have to send the same message to your referred data provider set up in the configuration - and you get the same callbacks with the entities in the database. Shortly: there is no difference at all...
+
 ### Reading a directory file queue
 
+You have a directory with perhaps multiple files, which appear and disappear randomly, and the files can be appended anytime (a typical log processing scenario).
+
+You send a message to the entity representing the log directory that you want to keep an eye on such files in this way. As a result, the entity sends a message to the scheduler component with the message it should send back regularly, containing the local id of the directory and the target channel (the response of the incoming command).
+
+The scheduler regularly sends a message to the directory entity, which checks the current files, and if any change found, it sends those files a read message (with the last processed position information), and forwards the original response channel to it. The files will be read as above.
+
+You can stop monitoring by sending another message with your channel, then the component clears the scheduler.
+
 ### HTML connection with a remote server
+
+This process in inherently asynchronous: the client can't always wait for the server response. It has to initiate the request, register a request id to a local request dispatcher. The request goes to the server, and the client waits for the response stream. The server puts some data into the response and sends it. If the server closes the channel, it has finished the process, the caller component gets the response data and the call is finished. 
+
+On the other hand, if the server does not close the channel, then it has other things to say but it is not ready - the request remains open. The client dispatcher is registered with the scheduler to regularly ping the server. The ping response will contain other responses to the caller, which are processed normally to it, until the server indicates that it was the last message, then the request is unregistered. 
+
+This operation of course is not limited to HTML communication, any remote connection can be extended with this service.
