@@ -1,0 +1,31 @@
+All communication among the entities are done through channels - so this replaces the "function call" with a more sophisticated method (although in a local synchronous case it "translates" to plain function calls).
+
+## Channels vs. function calls
+
+### Response count
+
+In many cases, a function should return multiple items, sometimes a list or hierarchy of different items. In a normal function call, the service should collect the response items into a provided or temporarily created collection and return that. In the case of channels, the service simply puts the items to return into the response channel.
+
+### Stop execution
+
+In the case of a function, the caller has to wait for the service to collect all the data, can't interrupt the process as it does not get the control along the operation. In the case of channels, it gets the response one by one and can request closing the channel anytime. The service should check the channel state after each response sent, and interrupt gracefully if the channel is closed. The channel should not accept any further response after have been closed by the reader; the excess objects can be dumped or runtime error can be reported.
+
+### Interaction
+
+With channels, a real conversation can be arranged between the parties: the service might ask something from the caller by sending a proper message back through the response channel, to which the caller can answer through the original channel. For example a remote client asks the server for an entity; the server sends it, but it refers to other entities that were not sent. If the client has them, the entity can be displayed, otherwise the client asks back the server for the missing referred ones before putting the entity on screen.
+
+### Remote calls
+
+In the case of functions, calling a local or a remote function is naturally different, although the business logic has nothing to do with the actual placement of the objects. This difference is either visible in the code (you have to call the transfer service with the data to be sent, which should be quite similar to the channel interface described here) or you have a complex support on language level to hide this difference (generated proxy objects for the same interface on client, and real implementation on the server side, and a serialization component between the two).
+
+For channels, you see no difference, although you have a direct function call in local, and a whole serialization, stream service in remote case. Furthermore, there is no special code needed or generated, because serializing any entity is a core framework service.
+
+### Asynchronous execution
+
+Your code in dust is generally ready for asynchronous execution, because you put a message into a channel here, and get the response somewhere else. In order to keep things in sync, the channel should have a call stack (it should provide at least the last message to which I have got the current response, but as the channel should support multi-level interaction, it should have the whole stack).
+
+This approach is strange compared to the normal coding habits, but until now I have found it quite manageable price for having a communication source code that can easily be made parallel (this depends on the configuration and the abilities of the current runtime environment).
+
+### Scheduling, delaying
+
+Doing the whole communication by putting messages on channels, it is very easy to delay the execution of a call: the message can be saved and sent to the target later, with no additional coding and without the caller noticing anything at all. The saved messages allows a configured scheduling or creating automatic event responses (in fact, the scheduler is an automated response to the timer event).
