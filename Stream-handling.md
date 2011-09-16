@@ -1,0 +1,1 @@
+Stream handling or frontend is a core interface of any application.
