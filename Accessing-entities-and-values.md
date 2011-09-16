@@ -49,6 +49,10 @@ When you have the reference to the entity, you can postfix it with the name of t
 
 ## Lifecycle
 
-So, the POID can have a structure defined by the provider of that type, and the instance can be accessed by providing the type and the POID of that item. Of course, this affects the types with World lifecycle, and would be a bit too slow method to use it all the time, so it is used when accessing, "invoking" the target entity into the current context. It of course keep this information because it should use it on locking and committing, but it also gets an IslandID. 
+So, the POID can have a structure defined by the provider of that type, and the instance can be accessed by providing the type and the POID of that item. Of course, this affects the types with World lifecycle, and would be a bit too slow method to use it all the time, so it is used when accessing, "invoking" the target entity into the current context. It of course keep this information because it should use it on locking and committing, but it also gets an ContextID. 
 
-The IslandID 
+The ContextID is unique in the active context, and allows the same kind of search (type + id) as the POID, and is important when non-world life entities communicate and send messages to each other. A trivial example is a human interface manager and the business logic behind that sometimes manage temporal, Interaction level objects. The messages are serialized through the line up and down, and they find their targets by these identifiers. 
+
+The ContextID is used as a temporal unique ID on serialization also. In this way, any object structure can be serialized and sent to another environment, keeping the original hierarchy: all the referred members will be serialized, and references can be resolved.
+
+In general, any object is local to its Context, and interacted within. World life entities are "cached" in the local context, and if they are edited, they report their lock request to their owner components, then cloned to the context that required the update. In this way, other contexts within the same Island can see the original state of the component in "locked" state - or connect to the Context that is currently updating the entity and see the changes.
