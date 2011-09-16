@@ -18,3 +18,5 @@ This is a collection of basic ideas and concepts without direct programming impl
 * [[Type declaration]]
 * [[Accessing entities and values]]
 * [[Channels]]
+* [[Stream handling]]
+* [[GUI operation]]
