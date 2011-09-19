@@ -1,0 +1,1 @@
+Variant is the [common wrapper of any generic value](http://en.wikipedia.org/wiki/Variant).
