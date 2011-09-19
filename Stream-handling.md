@@ -34,13 +34,13 @@ The conversion requires
 * the implementation of those rules;
 * and a plugin-like runtime that connects the converter and the stream, ensures instance creation, thread safety, etc. In some cases, the implementation of the conversion rules must understand the operation details of the runtime or inform it about various features like the thread safety of the code.
 
-This is a quite complex and generic task, so it is implemented in dust [[language]] component, and in most cases it is enough to build your syntax using those objects, let dust load and create your streams through any supported channels in any running environment and programming languages transparently and spare your coding power to handling those objects.
+This is a quite complex and generic task, so it is implemented in dust [[grammar]] component, and in most cases it is enough to build your syntax using those objects, let dust load and create your streams through any supported channels in any running environment and programming languages transparently and spare your coding power to handling those objects.
 
 ### Special cases
 
 #### Complex buffers
 
-Now I plan to have the [[language]] module clever enough to handle structured raw content in the buffers and in the streams as well (as normally you have to indicate the locations or counts of a buffer before the data, know what is there) by defining the syntax of the buffer. If you really need a very complex (like union-based structures, variable length data, etc. in raw buffers), and it is worth having your language available only in your runtime and programming language, you still can provide a private language for the whole conversation issue.
+Now I plan to have the [[grammar]] module clever enough to handle structured raw content in the buffers and in the streams as well (as normally you have to indicate the locations or counts of a buffer before the data, know what is there) by defining the syntax of the buffer. If you really need a very complex (like union-based structures, variable length data, etc. in raw buffers), and it is worth having your language available only in your runtime and programming language, you still can provide a private language for the whole conversation issue.
 
 #### Legacy files
 
