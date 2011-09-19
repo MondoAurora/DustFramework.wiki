@@ -20,4 +20,5 @@ This is a collection of basic ideas and concepts without direct programming impl
 * [[Channels]]
 * [[Stream handling]]
 * [[Grammar]]
+* [[Variant]]
 * [[GUI concepts]]
