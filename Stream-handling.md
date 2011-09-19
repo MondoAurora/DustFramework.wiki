@@ -26,4 +26,26 @@ However, in all cases we need a connector first. This is the component that hide
 
 ### Converter
 
-converter that processes, and sometimes can understand and manipulate the data, while the stream is always an array of bytes on the other hand. The converter itself is indeed a simple business logic that is called with a block of bytes, and should handle the rest in a configurable way
+And here we are, on one end the simple connector with its buffer-based interface, and on the other the code that handles structures of entities or buffers of generic type data. Between the two we need a converter, a component that can translate one to the other, preferably in both directions. The conversion is inevitable, even buffer streams have to know their "syntax", the data types of even structures. On the other hand this separation of tasks show that there is no different text and raw streams. All text streams are raw streams with a basic syntax that implements character encoding and optionally line separation - and then it is further analyzed by a higher level syntax like XML. Furthermore, any text stream may switch temporarily to raw mode to get a long array of bytes here and there.
+
+The conversion requires 
+
+* a concept: a set of syntax rules that describe how a certain component should be transformed to an array of bytes properly (fast and reversibly);
+* the implementation of those rules;
+* and a plugin-like runtime that connects the converter and the stream, ensures instance creation, thread safety, etc. In some cases, the implementation of the conversion rules must understand the operation details of the runtime or inform it about various features like the thread safety of the code.
+
+This is a quite complex and generic task, so it is implemented in dust [[language]] component, and in most cases it is enough to build your syntax using those objects, let dust load and create your streams through any supported channels in any running environment and programming languages transparently and spare your coding power to handling those objects.
+
+### Special cases
+
+#### Complex buffers
+
+Now I plan to have the [[language]] module clever enough to handle structured raw content in the buffers and in the streams as well (as normally you have to indicate the locations or counts of a buffer before the data, know what is there) by defining the syntax of the buffer. If you really need a very complex (like union-based structures, variable length data, etc. in raw buffers), and it is worth having your language available only in your runtime and programming language, you still can provide a private language for the whole conversation issue.
+
+#### Legacy files
+
+Sometimes you must deal with an existing external file format to which it is impossible to define a correct language (like analyzing a log file of an external system). This is a valid case for writing a "parser" converter atop the basic text syntax that handles the encoding, line breaking and perhaps static constant matching before your code.
+
+#### Complex formats
+
+There is another typical example when you have to "export to" a specified external format, like writing to a PDF file. This is in fact not a stream issue, the theoretical aim is not to "write a pdf-formatted stream", but to create a persistent clone of your data entity, a letter for example. So, if there is a binary library that can produce a PDF file (for most external systems there should be), you don't have to check the file format manuals and write an exporter, but write a wrapper around this library, and a converter that calls your service to export the letter. Separation of responsibilities again.
