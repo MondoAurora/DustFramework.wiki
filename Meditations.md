@@ -17,6 +17,7 @@ This is a collection of basic ideas and concepts without direct programming impl
 * [[Inheritance]]
 * [[Type declaration]]
 * [[Accessing entities and values]]
+* [[Context]]
 * [[Channels]]
 * [[Stream handling]]
 * [[Grammar]]
