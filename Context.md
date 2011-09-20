@@ -1,1 +1,9 @@
 The context is the "current environment" of your running code. From the programmers side, the OOP paradigm ends with having "this" context, being connected to one specific data package, but you have to manage the rest: static components, transactions, locking - that are also part of the environment your code runs in.
+
+## The structure
+
+All the entities "live" inside a context, their homes. For the "world" entities, this is the Island (a running dust code) that is privately connected and "owns" the persistent storage in which that entity is stored. Naturally, in a more complex environment, this Island can be virtual and span across multiple "servers", and can be connected to replicated databases or LDAP servers, etc. Context local entities are created within their contexts, but in the same way: they are referred to, and if they are not found, they are constructed based on the configurations in that context. Temporal entities are the only exceptions: they can be created via a "new-like" operation locally, but I think I should stick to the KISS rule and provide this functionality through the same API.
+
+A Context can have a parent Context from which it "gets" those entities that it can't create, and on commit it sands them back. When I work with an entity, say a Person, first I have to request it from my context. If it is there, I get that instance. If it is not available, my Context tries to create it - but the Person type has a world lifecycle, so my Context goes to its parent, which is the Island in this case. If the Island already has this Person, I get it, otherwise the Island goes to the type provider and gets it. If another Context requires the same Person, the Island will give the same instance to it. So, the Contexts have a tree-shaped structure in each Island, and the Islands are also connected.
+
+This is fine until you want to change the entity within your Context.
