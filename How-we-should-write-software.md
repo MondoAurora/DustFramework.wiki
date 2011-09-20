@@ -65,4 +65,4 @@ The list of available Text templates and their content as a normal Type is creat
 
 ## The aim is set
 
-This is where I want to get with dust, this is my Holy Grail. See how far can I get...
+This is where I want to get with dust, this is my Holy Grail. See how far can I get by my [[meditations]].
