@@ -2,7 +2,7 @@
 
 This place is dedicated to my "pet project", a generic application framework. The name comes from Distributed Unit System Technology, but also means that I want to keep the code size very small by replacing repetition and spaghetti with hierarchical structures.
 
-My intention is not to "sell" this idea, but to organize my thoughts, because I have found it very useful to explain what I want to create before writing a single line of code. Alas, I have no partner on the same level of obsession as I am, so I have chosen this public way of thinking.
+My intention is not to "sell" this idea, but to organize my thoughts, because I have found it very useful to explain what I want to create before writing a single line of code. Alas, I have no partner on the same level of obsession as I am, so I have chosen this public way of thinking on [[how we should write software]].
 
 ## So, what's all this about?
 
