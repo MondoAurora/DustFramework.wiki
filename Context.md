@@ -1,0 +1,1 @@
+The context is the "current environment" of your running code. From the programmers side, the OOP paradigm ends with having "this" context, being connected to one specific data package, but you have to manage the rest: static components, transactions, locking - that are also part of the environment your code runs in.
