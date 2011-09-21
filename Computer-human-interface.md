@@ -41,4 +41,11 @@ The type definitions contain the events and messages also that can be sent to th
 The abstract layer is extended with operational tools, like
 
 * the error collector: the business logic can send state information about its current content (mandatory fields, consistency check failures, etc.). This collector is sent to the renderer, and it is responsible for managing the relevant changes (display the fields in error with different style), follow the selection in the error list, set the focus to the affected fields, ...;
-* progress indicator: any action on the interface may start a longer process on the business logic level; the renderer must follow this situation by disabling the initiating controls until the process finishes, display the progress, update the data content.
+* progress indicator: any action on the interface may start a longer process on the business logic level; the renderer must follow this situation by disabling the initiating controls until the process finishes, display the progress, update the data content;
+* context dependency information: subcontexts started from a parent environment, modal components and their paths. However, this approach may be replaced with a parallel context set and temporal connections among them, because modal component paths are hard to handle and keep in mind.
+
+### Renderer
+
+### Business logic
+
+## Operation
