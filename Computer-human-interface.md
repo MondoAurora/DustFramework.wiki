@@ -20,9 +20,21 @@ To avoid all this, the GUI layer must be totally separated from any coding, it m
 
 The GUI should contain no constant text to be displayed directly to the user, it must be read from a separate, localizable resource.
 
+### Formatted texts
+
+In official data management systems it was obvious that in the case of forms and notification letters, it is the best to have the similar declaration for both printing or displaying a user form, and for entering the data into the system on a GUI environment. The same lesson can be learnt from HTML, where the input forms use the same declaration language, in fact are displayed within the formatted HTML content. Turning it backwards: the grouping, layout, formatting toolkit used for CHI and its graphical environment should be reused in creating and displaying formatted text. Writing a formatted document in dust can be done with the same tools and has the same results as creating an interactive user interface (and vice versa); and a CHI interface in passive mode is a generic formatted output, using a different (passive) control set in the client runtime environment.
+
 ### Consequences
 
 This approach allows more complex utilization of the GUI declaration. First of all, if a renderer is written to a specific environment (like a 3D OpenGL renderer, a plain text renderer, a limited capability renderer for direct hardware controls of some buttons and a one-line liquid crystal display), any previous GUIs can be used in the new environment (except for the natural limitations). Furthermore, you can use a simple console shell to navigate in the same GUI structure and fill the fields; and if this shell is done, a text<->speach converter can be used to actually talk to any GUI transparently, without any specific programming.
+
+## Modal panel path
+
+A problematic issue in any user interface is the path of modal subframes: you open an editor panel, press a button, another modal frame dialog pops up where you do something, press a button, another modal frame pops up, and so on. This can be handled in an environment where the depth is limited by cautious planning of the whole application, but when there is "no application", the whole system is built up from various components in the actual runtime, extended and modified several times and uses a declaration-based user interface structure, this local caution is impossible - the problem should be solved in a different way.
+
+Subframes are good when they are dependent on their parents and you suppose that the users does not want to do anything else on the parent panel until they finish their task on the child panel. However, it is not surely so, and in some cases the environment does not allow the users even to see what is on the parent panel. On the other hand, the child uses the data available on the parent panel, perhaps an updated content of an object that is not committed yet; and the content, settings on the child panel may be dependent on the current content of the parent panel, which would be hard to communicate if the users could change while the child is active.
+
+
 
 ## Theoretical structure
 
@@ -41,8 +53,7 @@ The type definitions contain the events and messages also that can be sent to th
 The abstract layer is extended with operational tools, like
 
 * the error collector: the business logic can send state information about its current content (mandatory fields, consistency check failures, etc.). This collector is sent to the renderer, and it is responsible for managing the relevant changes (display the fields in error with different style), follow the selection in the error list, set the focus to the affected fields, ...;
-* progress indicator: any action on the interface may start a longer process on the business logic level; the renderer must follow this situation by disabling the initiating controls until the process finishes, display the progress, update the data content;
-* context dependency information: subcontexts started from a parent environment, modal components and their paths. However, this approach may be replaced with a parallel context set and temporal connections among them, because modal component paths are hard to handle and keep in mind.
+* progress indicator: any action on the interface may start a longer process on the business logic level; the renderer must follow this situation by disabling the initiating controls until the process finishes, display the progress, update the data content.
 
 ### Renderer
 
