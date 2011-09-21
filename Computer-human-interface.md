@@ -36,4 +36,9 @@ The abstract layer contains the CHI components on declaration level, which are v
 * different types of controls that can display and update a certain field value or group of values, 
 * and containers having multiple child components and a layout manager that organizes them.
 
-The type definitions contain the events and messages also that can be sent to these components, like disable, set style, set value set; value updated, value selected, etc. It is very important that this component and message set focuses only on the visual effects.
+The type definitions contain the events and messages also that can be sent to these components, like disable, set style, set value set; value updated, value selected, etc. It is very important that this component and message set focuses only on the human interface level states and events, generic and declaration-based, like you don't "set the bold font and red color", but set the "error" style to which the renderer responds that way if the "error style" is declared as bold and red. This abstraction also enables skinning different components in the same way, and ensure that the changes made for one application will not make another unreadable.
+
+The abstract layer is extended with operational tools, like
+
+* the error collector: the business logic can send state information about its current content (mandatory fields, consistency check failures, etc.). This collector is sent to the renderer, and it is responsible for managing the relevant changes (display the fields in error with different style), follow the selection in the error list, set the focus to the affected fields, ...;
+* progress indicator: any action on the interface may start a longer process on the business logic level; the renderer must follow this situation by disabling the initiating controls until the process finishes, display the progress, update the data content.
