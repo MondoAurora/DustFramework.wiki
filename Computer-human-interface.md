@@ -16,13 +16,13 @@ Direct programming of the user interface has a side effect: the programmer tends
 
 To avoid all this, the GUI layer must be totally separated from any coding, it must be displayed and the events must be managed within a separated environment, and only the high level messages should be sent to the business logic - which answer by sending state messages and value updates.
 
-### Internationalization
-
-The GUI should contain no constant text to be displayed directly to the user, it must be read from a separate, localizable resource.
-
 ### Formatted texts
 
 In official data management systems it was obvious that in the case of forms and notification letters, it is the best to have the similar declaration for both printing or displaying a user form, and for entering the data into the system on a GUI environment. The same lesson can be learnt from HTML, where the input forms use the same declaration language, in fact are displayed within the formatted HTML content. Turning it backwards: the grouping, layout, formatting toolkit used for CHI and its graphical environment should be reused in creating and displaying formatted text. Writing a formatted document in dust can be done with the same tools and has the same results as creating an interactive user interface (and vice versa); and a CHI interface in passive mode is a generic formatted output, using a different (passive) control set in the client runtime environment.
+
+### Internationalization
+
+The GUI should contain no constant text to be displayed directly to the user, it must be read from a separate, localizable resource. If I add that formatted, and template based texts also belong to this field, this means that any text can be sent to a human through the CHI - template - resource subsystem, which all get the actual constant texts from a resource. Therefore it is actually *harder to write a language-specific application than letting dust do the job and keep the whole component localizable by default...*
 
 ### Consequences
 
@@ -34,7 +34,11 @@ A problematic issue in any user interface is the path of modal subframes: you op
 
 Subframes are good when they are dependent on their parents and you suppose that the users does not want to do anything else on the parent panel until they finish their task on the child panel. However, it is not surely so, and in some cases the environment does not allow the users even to see what is on the parent panel. On the other hand, the child uses the data available on the parent panel, perhaps an updated content of an object that is not committed yet; and the content, settings on the child panel may be dependent on the current content of the parent panel, which would be hard to communicate if the users could change while the child is active.
 
+In CHI, there is no need for such multilevel modal user interface. You can use a frame for the following reasons:
 
+* Selector: you have a control that lets you edit a reference (a single, array or set of links) to another entity. If you want to change the value, you need a selector that lets you choose one or multiple items from the available set of entities, you need a "palette" of proper entities. This is not necessarily modal to the parent control: you can have an independent palette from which you can drag new entities (that the control perhaps does not accept). However, the palette can be temporarily connected to the target control, thus a simple command, like hitting the Enter on an item will put that item into the target control. When connected, the list can be filtered by the content of the target, disable or hide those elements that are already in the target list, and the list can also be filtered automatically to those elements that are acceptable by the target control. However, this connection is not a permanent attribute of the panels, but temporal, and the same palette can later be connected to another target control.
+* Manager: you use it to edit an entity. It is an open question if there is a higher level manager where you can edit multiple entities, or some fields of them together, without having a super entity that they belong to, except for the top "desktop" of the GUI. This manager can "pop up" from another manager or selector when you decide to edit the current reference or selected item. However, just like for the palette, the manager is not needed to be connected to its parent, because they are connected via the entity they both refer to, and that is managed on a higher level: the [[context]]. It would not be good to be able to display multiple managers for the same entity for editing, it should rather be activated if it is already open on the desktop.
+* Command: you want to send a command to another entity, but it has parameters to be set up, so the command button brings up a frame where you can set up the parameters. This can either be generally modal like the Print dialog, or parallel like the Find/Replace dialog generally in a word processor. However, the Print could as well be parallel, and both may connect to multiple "printable object" or "searchable text", keeping the same settings, or their content could either be saved for later use... This should be the natural behavior in dust CHI.
 
 ## Theoretical structure
 
