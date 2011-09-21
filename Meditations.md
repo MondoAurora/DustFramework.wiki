@@ -23,4 +23,4 @@ This is a collection of basic ideas and concepts without direct programming impl
 * [[Stream handling]]
 * [[Grammar]]
 * [[Variant]]
-* [[GUI concepts]]
+* [[Computer-human interface]]
