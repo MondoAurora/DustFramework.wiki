@@ -17,3 +17,20 @@ The codes that implement the API in the current runtime environment. The kernel 
 ### Type management
 
 This unit contains the type management type declarations and their business logic (type resolution, type information made available for the callers). This is a public interface, external components can also use it, because CHI functions depend on this.
+
+## Grammar
+
+### Formatting
+
+### Evaluation
+
+### Structure
+
+### Stream
+
+## CHI
+
+### Abstract
+
+### Backend
+
