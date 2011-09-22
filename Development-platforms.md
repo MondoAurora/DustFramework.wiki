@@ -50,8 +50,11 @@ Eclipse CDT IDE, gnu C / gdb for development. A virtual machine for testing, per
 * I will have to solve the lowest level problems directly, like kernel functions, task management, etc. I will have to get enough information before planning, so the kernel design will probably be the best in this way.
 * The same applies to the GUI: I will have to create it from scratch, using the OpenGL ES environment directly. Surely hard way, but lots of information.
 * Manual late code binding to the interfaces. Perhaps doing this directly gives more options and ideas to the kernel API and source generation too.
-* Compilation will be done by the normal tool chain, 
+* Compilation will be done by the normal tool chain, will get experience with using such tools.
+* Totally alien environment, will have to go through the most basic questions, perhaps find the most of the critical issues.
 
 ### Cons
 
-* No OS means a lot of reading about the boot process and kernel tasks, browsing a lot of sources even before planning the basic components. 
+* Zero previous experience with the environment, requires a huge amount of searching. On the other hand, the information will probably be of good quality because this is not a bunch of ever-changing open source tools, but native hardware and strict documentations.
+* Longest development process, it seems reinventing all the wheels. The result will be unusable for a very long time in production environments because of the instability, and programming errors. Huge amount of codes, although some linux and available in-house OS development sources can be imported.
+* The greatest chance to an epic fail.
