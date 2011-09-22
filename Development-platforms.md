@@ -12,6 +12,7 @@ This means using Eclipse IDE, Java 6 language with generics support, and Swing u
 * There is no need for memory management, so a whole class of nasty errors disappear.
 * It is easy to connect to external components (email, COM, LDAP, database, ...) simple to log information, etc.
 * I know and like Swing...
+* Fast production level environment because of the stable JRE and the existing codes, toolkits.
 
 ### Cons
 
