@@ -64,3 +64,8 @@ Eclipse CDT IDE, gnu C / gdb for development. A virtual machine for testing, per
 
 ## Current selection
 
+Currently I am stuck with the planning. I feel that I might skip important factors because of using Java for so long time, so I would need some influence from another environment. However, if I turn to C, the same question arise soon because of the OS, particularly the binary loading and binding, and the threading level. These fields surely worth a look because I have absolutely no experience on them, yet they are touched in dust. On the other hand, this is something that I surely will not be able to raise to production level alone - not even to a level that can be used for demonstration purposes. Considering the amount of time I have left to chase these dreams, it would be nonsense to dream about it.
+
+So: I have to give myself some time to jump into the questions of an OS-less implementation, read something about the kernels and OpenGL (ES) API, native memory management, keyboard, mouse, console, etc. These information should be used when designing the kernel components. Perhaps I can bring up a development and testing environment with a virtual machine or even the BB. However, I must not rely on having anything really working out of this project, just the right kernel structure - and most probably I should turn back to Java to create a fine POC implementation for demonstration purposes.
+
+I must recheck this decision the next week, until that I give myself free time to get information following the BB line.
