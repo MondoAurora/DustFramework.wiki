@@ -24,3 +24,9 @@ This is a collection of basic ideas and concepts without direct programming impl
 * [[Grammar]]
 * [[Variant]]
 * [[Computer-human interface]]
+
+## Towards actual [[plans]]
+
+* [[Component organization]]
+* [[System scenarios]]
+* [[Development platforms]]
