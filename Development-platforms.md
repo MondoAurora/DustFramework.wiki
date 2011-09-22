@@ -19,7 +19,7 @@ This means using Eclipse IDE, Java 6 language with generics support, and Swing u
 *Cons*
 
 * The final environment will be surely the C language for its simplicity and because it requires no huge runtime, so anything that I do in Java is just a POC version to be thrown out.
-* I might make mistakes in the design phase because of not seeing a whole class of tasks because they are supported by Java.
+* I might make mistakes in the design phase because of not seeing a whole class of tasks as they are supported by Java.
 * It can cause bad decisions when creating the kernel native interface and the structure of the generated codes.
 * Using Swing might turn me away from existing issues that are covered in Swing in a way that perhaps will not fit to the final C version.
 * I might have too many preconceptions from the previous scenarios, and might totally forget about questions that I should ask.
@@ -68,4 +68,4 @@ Currently I am stuck with the planning. I feel that I might skip important facto
 
 So: I have to give myself some time to jump into the questions of an OS-less implementation, read something about the kernels and OpenGL (ES) API, native memory management, keyboard, mouse, console, etc. These information should be used when designing the kernel components. Perhaps I can bring up a development and testing environment with a virtual machine or even the BB. However, I must not rely on having anything really working out of this project, just the right kernel structure - and most probably I should turn back to Java to create a fine POC implementation for demonstration purposes.
 
-I must recheck this decision the next week, until that I give myself free time to get information following the BB line.
+I must recheck this decision the next week, until then I give myself free time to get information following the BB line.
