@@ -1,3 +1,5 @@
+## Available options
+
 The first implementation-related decision that I have to make is: what runtime should be the first target (with only a guess on their long term impact). Currently I see the following options.
 
 ### Java
@@ -57,5 +59,8 @@ Eclipse CDT IDE, gnu C / gdb for development. A virtual machine for testing, per
 *Cons*
 
 * Zero previous experience with the environment, requires a huge amount of searching. On the other hand, the information will probably be of good quality because this is not a bunch of ever-changing open source tools, but native hardware and strict documentations.
-* Longest development process, it seems reinventing all the wheels. The result will be unusable for a very long time in production environments because of the instability, and programming errors. Huge amount of codes, although some linux and available in-house OS development sources can be imported.
+* Longest development process, it seems reinventing all the wheels. The result will be unusable for a very long time in production environments because of the instability, and programming errors. Huge amount of codes, although some linux and available in-house OS development sources can be used.
 * The greatest chance to an epic fail.
+
+## Current selection
+
