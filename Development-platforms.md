@@ -2,6 +2,8 @@ The first implementation-related decision that I have to make is: what runtime s
 
 ## Java
 
+This means using Eclipse IDE, Java 6 language with generics support, and Swing user interface (more than 10 years experience). This version is ready to go right now.
+
 ### Pros
 
 * I know this environment the best, so writing code, debugging is the fastest. 
@@ -17,5 +19,39 @@ The first implementation-related decision that I have to make is: what runtime s
 * I might make mistakes in the design phase because of not seeing a whole class of tasks because they are supported by Java.
 * It can cause bad decisions when creating the kernel native interface and the structure of the generated codes.
 * Using Swing might turn me away from existing issues that are covered in Swing in a way that perhaps will not fit to the final C version.
+* I might have too many preconceptions from the previous scenarios, and might totally forget about questions that I should ask.
 
+## C in an OS environment
 
+Eclipse CDT IDE, gnu compiler, gdb debugger; Windows native programming, MFC GUI. I would need some time to bring up the development environment, but I have done it before so I have experience with it.
+
+### Pros
+
+* I can work in the final target language environment, plain C.
+* With the GUI I can use lots of existing examples and available information.
+* I have the OS as the environment for handling streams, threads, etc.
+* There are ready connectors to external systems like network, database, LDAP, etc.
+* The OS does the dynamic linking, library loading.
+
+### Cons
+
+* The final target is to be able to work without an OS. This means I might fail in properly separating OS services.
+* I will have hard time with debugging, I am not used to the environment.
+* Several coding mistakes at the beginning, C development was a long time ago. Missing "safe coding" habits in C.
+* Memory management will be an issue (but this is good also because I will see it unlike Java).
+* Collections, Date, Strings and other helpers I will miss a lot. However, String handling will be there as a task, so a strict separation among (encoded) text and (plain ASCII) identifiers is a must at start, which is totally hidden in Java.
+
+## OS-less C
+
+Eclipse CDT IDE, gnu C / gdb for development. A virtual machine for testing, perhaps using the BeagleBoard as a target environment. 
+
+### Pros
+
+* I will have to solve the lowest level problems directly, like kernel functions, task management, etc. I will have to get enough information before planning, so the kernel design will probably be the best in this way.
+* The same applies to the GUI: I will have to create it from scratch, using the OpenGL ES environment directly. Surely hard way, but lots of information.
+* Manual late code binding to the interfaces. Perhaps doing this directly gives more options and ideas to the kernel API and source generation too.
+* Compilation will be done by the normal tool chain, 
+
+### Cons
+
+* No OS means a lot of reading about the boot process and kernel tasks, browsing a lot of sources even before planning the basic components. 
