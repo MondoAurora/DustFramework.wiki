@@ -4,7 +4,7 @@ The first implementation-related decision that I have to make is: what runtime s
 
 This means using Eclipse IDE, Java 6 language with generics support, and Swing user interface (more than 10 years experience). This version is ready to go right now.
 
-**Pros**
+*Pros*
 
 * I know this environment the best, so writing code, debugging is the fastest. 
 * I have running POC implementation on different fields in Java, so several components will be available by a simple source copy and a bit of refactor.
@@ -14,7 +14,7 @@ This means using Eclipse IDE, Java 6 language with generics support, and Swing u
 * I know and like Swing...
 * Fast production level environment because of the stable JRE and the existing codes, toolkits.
 
-**Cons**
+*Cons*
 
 * The final environment will be surely the C language for its simplicity and because it requires no huge runtime, so anything that I do in Java is just a POC version to be thrown out.
 * I might make mistakes in the design phase because of not seeing a whole class of tasks because they are supported by Java.
@@ -26,7 +26,7 @@ This means using Eclipse IDE, Java 6 language with generics support, and Swing u
 
 Eclipse CDT IDE, gnu compiler, gdb debugger; Windows native programming, MFC GUI. I would need some time to bring up the development environment, but I have done it before so I have experience with it.
 
-**Pros**
+*Pros*
 
 * I can work in the final target language environment, plain C.
 * With the GUI I can use lots of existing examples and available information.
@@ -34,7 +34,7 @@ Eclipse CDT IDE, gnu compiler, gdb debugger; Windows native programming, MFC GUI
 * There are ready connectors to external systems like network, database, LDAP, etc.
 * The OS does the dynamic linking, library loading.
 
-**Cons**
+*Cons*
 
 * The final target is to be able to work without an OS. This means I might fail in properly separating OS services.
 * I will have hard time with debugging, I am not used to the environment.
@@ -46,7 +46,7 @@ Eclipse CDT IDE, gnu compiler, gdb debugger; Windows native programming, MFC GUI
 
 Eclipse CDT IDE, gnu C / gdb for development. A virtual machine for testing, perhaps using the BeagleBoard as a target environment. 
 
-**Pros**
+*Pros*
 
 * I will have to solve the lowest level problems directly, like kernel functions, task management, etc. I will have to get enough information before planning, so the kernel design will probably be the best in this way.
 * The same applies to the GUI: I will have to create it from scratch, using the OpenGL ES environment directly. Surely hard way, but lots of information.
@@ -54,7 +54,7 @@ Eclipse CDT IDE, gnu C / gdb for development. A virtual machine for testing, per
 * Compilation will be done by the normal tool chain, will get experience with using such tools.
 * Totally alien environment, will have to go through the most basic questions, perhaps find the most of the critical issues.
 
-**Cons**
+*Cons*
 
 * Zero previous experience with the environment, requires a huge amount of searching. On the other hand, the information will probably be of good quality because this is not a bunch of ever-changing open source tools, but native hardware and strict documentations.
 * Longest development process, it seems reinventing all the wheels. The result will be unusable for a very long time in production environments because of the instability, and programming errors. Huge amount of codes, although some linux and available in-house OS development sources can be imported.
