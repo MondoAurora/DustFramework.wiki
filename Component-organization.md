@@ -34,3 +34,28 @@ This unit contains the type management type declarations and their business logi
 
 ### Backend
 
+## Actors
+
+### Access
+
+### Person
+
+### Circle
+
+### Role
+
+### Rights
+
+## Location
+
+### Vector
+
+### Projection
+
+### Time
+
+## Organization
+
+### Task
+
+### Resource
