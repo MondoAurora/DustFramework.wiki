@@ -14,9 +14,27 @@ We have to write the code of our business logic behind the type declarations in 
 
 The codes that implement the API in the current runtime environment. The kernel should be very fast to minimize the inevitable overhead of using dust, so these components are build together and use each other directly, although the types they refer to are separated to different units. *This is not the final word. Right now I only have a POC Java implementation where I had to separate the type declarations and the generated codes. If the codes (interfaces) match the message components, the lowest level communication can be seen as function calls.*
 
+Within the planning phase I have to separate myself from the features of any implementation environment, and plan the components as independent segments. Later on, after seeing the requirements, I will have a more precise view on how they should be organized; now it is enough to be requirement oriented.
+
 ### Type management
 
-This unit contains the type management type declarations and their business logic (type resolution, type information made available for the callers). This is a public interface, external components can also use it, because CHI functions depend on this.
+This unit contains the type management type declarations. Domain, Unit, Type, Field, Application. The types in the type declaration must be enough to fully describe the system components ant their organization.
+
+### Module management
+
+The module management is responsible for 
+
+* create a call table or alike, and so be able to dispatch the calls in the system
+* loading a binary module and resolve the calls within that module. In fact, the call resolution should not be an issue as long as the components don't call each other directly, but through system calls only.
+
+### Memory management
+
+### Event management
+
+### Thread management
+
+### Call management
+
 
 ## Grammar
 
@@ -28,11 +46,25 @@ This unit contains the type management type declarations and their business logi
 
 ### Stream
 
+## Location
+
+### Vector
+
+### Projection
+
+### Time
+
+### N-dimensional objects, virtual world
+
 ## CHI
 
 ### Abstract
 
 ### Backend
+
+### Frontend base
+
+### Frontend implementation
 
 ## Actors
 
@@ -45,14 +77,6 @@ This unit contains the type management type declarations and their business logi
 ### Role
 
 ### Rights
-
-## Location
-
-### Vector
-
-### Projection
-
-### Time
 
 ## Organization
 
