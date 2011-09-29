@@ -44,12 +44,16 @@ There can be more calls in the system than it can actually process in parallel -
 
 ## Grammar
 
-There are two ways that a system can use to communicate with its environment. One of them is already described: it can react to an external event. The event can have a finite and well known information packet attached to it, like the movement distances of a mouse, a GPS coordinate, a keyboard scan code. The other is more complex: a data buffer arrives to the system which has to be processed and sometimes it has to react to it in the same way. This is the stream communication, like the console interaction, reading a configuration file, communicating via the network or communication ports.
+There are two ways that a system can use to communicate with its environment. One of them is already described: it can react to an external event. The event can have a finite and well known information packet attached to it, like the movement distances of a mouse, a GPS coordinate, a keyboard scan code.    
+The other is more complex: a data buffer arrives to the system which has to be processed and sometimes it has to react to it in the same way. This is the stream communication, like the console interaction, reading a configuration file, communicating via the network or communication ports.
+
+The content of the stream is an entity structure (like in configurations) or has to be transferred to an entity (commands, messages). In any case, the stream has a known structure, either fixed like an image, or hierarchical variable, like an HTML file. Anyways, the content of the stream has to be processed and transformed to the target entity. In most software this is done in custom code, which may be runtime speed optimal, but a serious source of bugs and maintenance issues. This is why it is integrated into this separate domain in dust. For conceptual details, see [[grammar]].
 
 * **Stream**   
-
+Any stream (file system, network, console, etc.) is integrated into dust via a stream component. This supports the most basic functions, like filling a memory buffer with the incoming data and make it available for a reader; firing an event on buffer arrived; writing the content of a buffer into a stream. At this point, all data is just a block of memory.
 
 * **Formatting**   
+The formatter is responsible for 
 
 * **Evaluation**   
 
