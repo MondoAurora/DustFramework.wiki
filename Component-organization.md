@@ -44,13 +44,18 @@ There can be more calls in the system than it can actually process in parallel -
 
 ## Grammar
 
+There are two ways that a system can use to communicate with its environment. One of them is already described: it can react to an external event. The event can have a finite and well known information packet attached to it, like the movement distances of a mouse, a GPS coordinate, a keyboard scan code. The other is more complex: a data buffer arrives to the system which has to be processed and sometimes it has to react to it in the same way. This is the stream communication, like the console interaction, reading a configuration file, communicating via the network or communication ports.
+
+* **Stream**   
+
+
 * **Formatting**   
 
 * **Evaluation**   
 
 * **Structure**   
 
-* **Stream**   
+* **Interpreter**   
 
 ## Location
 
