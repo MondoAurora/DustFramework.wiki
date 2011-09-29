@@ -9,6 +9,7 @@ This is a collection of basic ideas and concepts without direct programming impl
 * [[what is wrong with programming]]
 * [[what is good in programming]]
 * [[notes]]
+* [[KISS rule]]
 
 ## Fundamentals
 
