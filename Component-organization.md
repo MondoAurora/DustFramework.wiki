@@ -68,13 +68,18 @@ The most interesting one is the algorithm interpreter. In fact, any program code
 
 ## Location
 
+There are many different services that deal with location information, like geographical information systems (maps and route planners, agricultural systems, location/aware technologies), GUI environments (control placement and drawing, layout management), virtual environments (3D interfaces, motion sensors), graph representations. These fields seem to be far from each other, although they all relate to the same domain: location information, movement, intersections. This is handled by the Location domain, that can remove that code from the target applications, and also provide a way to a more abstract approach: mapping data from different applications in the same environment, and use the features of the current hardware (advanced matrix operations of the current CPU or even the GPU).
+
 * **Vector**   
-
-* **Projection**   
-
-* **Time**   
+All location information come in the form of vectors that designate a point in its environment. We only have to know what are the meaning of the members of the vector (coordinates, degrees of rotation in a spherical coordinate system; where is the origo), and we can map different data in the same environment. All we need is the location Vector.
 
 * **N-dimensional objects, virtual world**   
+From the vectors, we can build different n-dimensional objects in commonly known ways: triangle or Bezier surface maps, graphical primitives, etc. giving a whole, N-dimensional world.
+
+* **Time**   
+An important feature: Time is just another dimension, it is simply part of the location vector of one or two values: event time and duration. Apart from the special meaning, the same algorithms are valid for time: a time can be shifted, multiplied, added, removed, just like any another scalar coordinate. Timed information can be combined with others easily, like a timed log message from a person whose location is known around that time can also be placed in a map, etc.
+
+* **Projection**   
 
 ## CHI
 
