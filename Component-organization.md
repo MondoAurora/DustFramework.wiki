@@ -80,6 +80,10 @@ From the vectors, we can build different n-dimensional objects in commonly known
 An important feature: Time is just another dimension, it is simply part of the location vector of one or two values: event time and duration. Apart from the special meaning, the same algorithms are valid for time: a time can be shifted, multiplied, added, removed, just like any another scalar coordinate. Timed information can be combined with others easily, like a timed log message from a person whose location is known around that time can also be placed in a map, etc.
 
 * **Projection**   
+Projection means converting Locations from one coordinate system to another by providing the transformation rules. In a simple case, this is a normal space-to-space conversion, like putting a GPS location onto a map. However this can also mean conversion between different coordinate systems like a spherical one, projecting a 3D environment to a 2D plane (or two planes to give a virtual 3D image), projecting time information to an axis to get a time diagram, or even projecting any data to shapes giving a graph. All of these operations are normal vector and matrix calculations from the available vectors to another environment.
+
+* **Complex algorithms**
+Like finding intersections, directions of a moving Location set, advanced graphical representations like lighting, etc. They can be grouped into several tool sets by their fields.
 
 ## CHI
 
