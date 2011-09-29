@@ -6,11 +6,16 @@ The following section contains the components provided by dust vendor in Domain 
 
 The content of the Core domain is absolutely necessary for any application based on dust - therefore it must contain only the minimal amount of codes and module references. This is actually the only interface through which you can later connect to and communicate with all the other dust components.
 
-* **API (native)**   
+### API (native)
+
 We have to write the code of our business logic behind the type declarations in a programming language. This code must be able to reach the frame services, and through it all the other components in the runtime. The native API contains the required interfaces (Java interface declarations, C headers).
 
-* **Kernel (native)**   
-The codes that implement the API in the current runtime environment. The kernel should be very fast to minimize the inevitable overhead of using dust, so these components are build together and use each other directly, although the types they refer to are separated to different units. *This is not the final word. Right now I only have a POC Java implementation where I had to separate the type declarations and the generated codes. If the codes (interfaces) match the message components, the lowest level communication can be seen as function calls.*   
+Strictly connected to the API there is another component far from here: the Development domain that helps you designing the 
+components, and more importantly: generates source codes (headers, constants, interfaces, etc.) in the current programming language. Your code should include and (depending on the language itself) extend them in order to be integrated into the required environment that you have declared.
+
+### Kernel
+
+The rest of the Core is the Kernel: those components that provide the runtime environment. The kernel should be very fast to minimize the inevitable overhead of using dust, so these components are build together and use each other directly, although the types they refer to are separated to different units. *This is not the final word. Right now I only have a POC Java implementation where I had to separate the type declarations and the generated codes. If the codes (interfaces) match the message components, the lowest level communication can be seen as function calls.*   
 Within the planning phase I have to separate myself from the features of any implementation environment, and plan the components as independent segments. Later on, after seeing the requirements, I will have a more precise view on how they should be organized; now it is enough to be requirement oriented.
 
 * **Type management**   
