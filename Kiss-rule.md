@@ -5,7 +5,7 @@ When planning any service, you have to see two very different sides:
 * what that service ultimately MUST do, and
 * what fancy service you can write around it which would be very useful, needed in many cases and hard to code.
 
-To understand both of them very deeply is extremely important! Both sides are critical for a proper service design. **But...*** You must understand that the nicest feature is just a hated burden when
+To understand both of them very deeply is extremely important! Both sides are critical for a proper service design. **But...** You must understand that the nicest feature is just a hated burden when
 
 * the target is an embedded application, and the next coder fights for the free bytes in memory
 * the hardware simply cannot support some of your fancy stuff properly...
