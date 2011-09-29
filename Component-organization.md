@@ -62,7 +62,7 @@ The objects in the expression unit can calculate new values depending on other d
 The components of the structure unit resemble to a language declaration, the core components are similar to that of [BNF notation](http://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_Form). These entities build up a language declaration, and can be used for serialization and deserialization of an entity structure. In fact, all stream communication ends here: a structure of the content, optionally including some expressions and stream encoding information. The declaration builds up this entity structure, and the stream is processed by it; the result is the creation of the received entities, calling the given commands. The declaration is a "static" part of the whole process, a machine that will process the incoming content.
 
 * **Interpreter**   
-
+The interpreter is the environment that "plays" the structure in a given environment. The first interpreter is of course the stream reader/writer, when the grammar describes a way of storing and reading entities in a stream. The interpreter also has a context: reading an entity structure from a stream is actually a context issue with transaction management. The whole content has to be parsed and read in, some items refer to existing persistent components (like a person record, a day in a diary, etc) that has to be invoked and modified.
 
 ## Location
 
