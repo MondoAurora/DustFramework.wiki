@@ -50,16 +50,19 @@ The other is more complex: a data buffer arrives to the system which has to be p
 The content of the stream is an entity structure (like in configurations) or has to be transferred to an entity (commands, messages). In any case, the stream has a known structure, either fixed like an image, or hierarchical variable, like an HTML file. Anyways, the content of the stream has to be processed and transformed to the target entity. In most software this is done in custom code, which may be runtime speed optimal, but a serious source of bugs and maintenance issues. This is why it is integrated into this separate domain in dust. For conceptual details, see [[grammar]].
 
 * **Stream**   
-Any stream (file system, network, console, etc.) is integrated into dust via a stream component. This supports the most basic functions, like filling a memory buffer with the incoming data and make it available for a reader; firing an event on buffer arrived; writing the content of a buffer into a stream. At this point, all data is just a block of memory.
+Any stream (file system, network, console, etc.) is integrated into dust via a stream component. This supports the most basic functions, like filling a memory buffer with the incoming data and make it available for a reader; firing an event on buffer arrived; writing the content of a buffer into a stream. At this point, all data is just a block of memory - this component is solely responsible for the content to appear in or be transferred from the given memory block.
 
 * **Formatting**   
-The formatter is responsible for 
+The formatter is responsible for transforming the bytes to data (numbers, dates, strings). This includes handling the stream charset, endianness, sometimes padding, etc. - this is the first layer that deals with the content of the buffer as data.
 
-* **Evaluation**   
+* **Expression**   
+The objects in the expression unit can calculate new values depending on other data. This is required by the structure level (when optional or repeated sub segments have to be read in or written out), but also used elsewhere: channel filtering, data dispatching, filtering, validation.
 
 * **Structure**   
+The components of the structure unit resemble to a language declaration, the core components are similar to that of [BNF notation](http://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_Form). These entities build up a language declaration, and can be used for serialization and deserialization of an entity structure. In fact, all stream communication ends here: a structure of the content, optionally including some expressions and stream encoding information. The declaration builds up this entity structure, and the stream is processed by it; the result is the creation of the received entities, calling the given commands. The declaration is a "static" part of the whole process, a machine that will process the incoming content.
 
 * **Interpreter**   
+
 
 ## Location
 
