@@ -69,3 +69,7 @@ Currently I am stuck with the planning. I feel that I might skip important facto
 So: I have to give myself some time to jump into the questions of an OS-less implementation, read something about the kernels and OpenGL (ES) API, native memory management, keyboard, mouse, console, etc. These information should be used when designing the kernel components. Perhaps I can bring up a development and testing environment with a virtual machine or even the BB. However, I must not rely on having anything really working out of this project, just the right kernel structure - and most probably I should turn back to Java to create a fine POC implementation for demonstration purposes.
 
 I must recheck this decision the next week, until then I give myself free time to get information following the BB line.
+
+**Update**: the BB line is not good. 
+Too much hardware dependent information, and although it would be fancy to have a nice, bare metal OpenGL GUI for the first round, I simply can't get enough information. Line dropped. 
+The current task is to continue with [[plans]] at the lowest level, to have enough detail for searching for the required information. The target is an OS-less, but x86 based system that can be easily emulated in a virtual environment on the development machine. There are tons of information about this on the net, and plenty of solid, minimal sized implementations, what I really need now.
