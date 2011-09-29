@@ -16,20 +16,25 @@ Within the planning phase I have to separate myself from the features of any imp
 * **Type management**   
 This unit contains the type management type declarations. Domain, Unit, Type, Field, Application. The types in the type declaration must be enough to fully describe the system components ant their organization.
 
-* **Module management**   
-The module management is responsible for create a call table or alike, and so be able to dispatch the calls in the system, and loading a binary module and resolve the calls within that module. In fact, the call resolution should not be an issue as long as the components don't call each other directly, but through system calls only.
-
 * **Memory management**   
 The memory manager is responsible for accessing the runtime memory of the system, with the most narrow function set. The [[kiss rule]] states that it should "show" the least amount of itself. Currently I plan to support only the following functions: alloc/release a memory block, fill a region with constant data, set and get the content (copy the content, no direct access to the value), block copy and compare operations. Or simpler: **no direct access to the memory at all**. Of course, in Java environment this is not a question - but Java is a good example of that the code might really not need to touch the memory directly.
 
 * **Instance management**   
 The instance manager is responsible for storing "objects", that is: aspects, entities, relations. It must make them available through identification, with the help of the type management and dynamic loading. It is the primary user of the memory manager as it dynamically allocates memory for the new instances, and may reorganize the blocks as they disappear. It can keep released instances in the memory to decrease the need of reallocations. This component would surely need heavy optimization, and perhaps closer connection to the hardware (like caching some of its portions). *This feature should go into the memory management as an extension: to require "heavy" and "light" used blocks.*
 
+* **Context management**   
+In short, a context is a "long term process" that is created for a specific reason. It "gets" some entities, talks to them, modify them sometimes, and keep them in this state for a while; then it finalizes or drops the changes. In CHI world this is editing something; in low level this is a transactional modification of one or more entities. The longest context is the running environment, the island, which loads the entities that connects it to the hardware components, sets up the event management, and provides a running environment to other contexts (started by the processors of incoming events) until the standby or shut down operation.
+
+* **Module management**   
+The module management is responsible for create a call table or alike, and so be able to dispatch the calls in the system, and loading a binary module and resolve the calls within that module. In fact, the call resolution should not be an issue as long as the components don't call each other directly, but through system calls only.
+
+* **Call management**   
+The call is the backend of putting something onto a channel. If this is a synchronous operation, the call manager requests the target business logic to be loaded, and relays the data to it. If it is an parallel call, is allocates a new Call entity to it. The Call is the closest environment of any running code, it has the call stack, runlevel, actual context, etc. The call contains the actual context, and if the actual operation reaches out to another context, this information is also saved in the call on a context reference stack. One difference: in this environment there is no "heap" assigned to the call: the local variables and call parameters are together on the stack, the "dynamically allocated memory" does not reside here.
+
 * **Event management**   
 
 * **Thread management**   
 
-* **Call management**   
 
 ## Grammar
 
