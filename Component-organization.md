@@ -35,7 +35,7 @@ The call is the backend of putting something onto a channel. If this is a synchr
 The event manager is the lowest, hardware-dependent layer of event recognition and dispatching; it is responsible for processing the interrupts and transfer the calls to the registered driver. The registration may contain hardware related information, which is added to the driver entity as a neighbor aspect, and used by the actual implementation of the event manager. When the dust island starts up (this can be called the "power on event"), its first function is to set up the kernel, then register the configured drivers in the event manager and finally run the startup applications before quit. From this moment, the events from the event manager trigger any operation in the Island (including the timer-based polls).
 
 * **Thread management**   
-
+There can be more calls in the system than it can actually process in parallel - this is when the thread management comes into view. It is responsible for the hardware-level connection to the multiple cores, and the many parallel calls, the lock mechanisms and the wait list management. The function set is the same in any environment, yet they can differ very much, from a single core embedded processor to a supercomputer. 
 
 ## Grammar
 
