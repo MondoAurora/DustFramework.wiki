@@ -146,6 +146,7 @@ Resources are external, non-acting elements required to accomplish a task, like 
 ... and all the tasks are organized around calendars. They belong to the resources (which are timely assigned to different tasks), the persons (who will work together on different tasks organized by their shared calendars) and the tasks as well. The calendar contains task references, but others as well, like holidays, meetings, etc; but any timed events (like conversation messages, weather forecasts, ... can be mapped together, using the Location services to a common calendar display. Of course, although the calendar shows any allocations based on the "time location and duration", the content may be protected, and can only be seen or modified according to the access settings of that particular entity.
 
 ## Development
+The whole story above may seem a bit too ambitious, and too much for a simple framework following the [[kiss rule]]. No, it is not, because the heart of dust framework is to support programming as a community activity. It is not enough to help a you as a programmer do a job as fast and slim as possible, but also to let you offer your solution to other programmers automatically - and let you browse others results before start designing and coding. Thus, dust must be self contained, have you, the programmer as a registered Person, member of different Circles that solve tasks - and all this is done in an environment that helps you adding your content and build your application from the building blocks.
 
 * **Design support**   
 
@@ -154,3 +155,6 @@ Resources are external, non-acting elements required to accomplish a task, like 
 * **Compilation and linking**   
 
 * **Debugging, execution**   
+
+
+* What I want to reach here is a Proof of Concept implementation of maybe not all of this, but probably a convincing subset of these features.*
