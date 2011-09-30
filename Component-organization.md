@@ -62,7 +62,7 @@ The objects in the expression unit can calculate new values depending on other d
 The components of the structure unit resemble to a language declaration, the core components are similar to that of [BNF notation](http://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_Form). These entities build up a language declaration, and can be used for serialization and deserialization of an entity structure. In fact, all stream communication ends here: a structure of the content, optionally including some expressions and stream encoding information. The declaration builds up this entity structure, and the stream is processed by it; the result is the creation of the received entities, calling the given commands. The declaration is a "static" part of the whole process, a machine that will process the incoming content.
 
 * **Interpreter**   
-The interpreter is the environment that "plays" the structure in a given environment. The first interpreter is of course the stream reader/writer, when the grammar describes a way of storing and reading entities in a stream, and will be used for configuration serialization, network communication, command line interpretation. The interpreter also has a context: reading an entity structure from a stream is actually a context issue with transaction management. The whole content has to be parsed and read in, some items refer to existing persistent components (like a person record, a day in a diary, etc) that has to be invoked and modified.    
+The interpreter is the environment that "plays" the structure in a given environment. The first interpreter is of course the stream reader/writer, when the grammar describes a way of storing and reading entities in a stream, and will be used for configuration serialization, network communication, command line interpretation. The interpreter also has a context: reading an entity structure from a stream is actually a context issue with transaction management. The whole content has to be parsed and read in, some items refer to existing persistent components (like a person record, a day in a calendar, etc) that has to be invoked and modified.    
 Later on other interpreters come. The 'helper' provides a higher level interaction with the user when editing a stream, so based on the grammar declaration it can help giving a correct command line, an interactive shell with command extension, syntax colored editor, etc.    
 The most interesting one is the algorithm interpreter. In fact, any program code is just another 'structure' that describes an algorithm in a programming language; the grammar declaration can be used to build the structure of the algorithm that can be evaluated. From the opposite viewpoint: any program code is just an algorithm construct serialized in the grammar of a programming language; thus if we can deserialize it from the stream, the objects can be executed in a proper interpreter environment.
 
@@ -114,23 +114,26 @@ This is the real implementation of the CHI frontend in an actual environment. Th
 Finally, any action is triggered within the dust environment, it must be connected to an actor who is in fact a human being (as long as we can't extend this to animals and ufos...) This person is the originator of the action (even if it is a scheduled task or an application startup configuration), and (s)he is responsible for it. On the other hand, the identity of that actor controls the actions and modifications the actual process can make and the data it can access; but none of this latter information is connected to the actor directly, they are assigned through roles.
 An important feature is that an actor (A) can act on behalf on another actor (B) with a given temporal permission from B; in this case the permission is recorded ("forever"), the actor is A, but the access is is set by B (and only B, the permissions are replaced, not added to A's permissions).
 
-* **Access**   
-Access is the lowest level: it has a one-to-one relation to an "active entity" in the real world. This layer also contains one or more identification information package (password, temporal token channel, fingerprint, retina scan, voice patterns, etc.) and must be able to identify the entity. An extreme example: Access can be granted to the family cat having an RFID chip, and so that cat can be tracked, can open a door or get food in a home automation system.   
-Access is given to a person as well for self administration, but in order to get a real person aspect, the provided personal identification information must be verified by an administrator.
+* **Identified entity**   
+This is the lowest level: it has a one-to-one relation to an "active entity" in the real world. This layer also contains one or more identification information package (password, temporal token channel, fingerprint, retina scan, voice patterns, etc.) and must be able to identify the entity. An extreme example: Access can be granted to the family cat having an RFID chip, and so that cat can be tracked, can open a door or get food in a home automation system.   
+Access is given to a person as well for self administration, but in order to get a real person aspect, the provided identification and personal information must be verified by an administrator. Until then,  only special (access) roles can be assigned to that person.
 
 * **Person**   
+The core aspect of a human being, with the generic core information like name, gender, birth information, current location, etc. Nothing extra, those should be stored in external types that require Person.
 
 * **Circle**   
+The circle is a group of Persons, have tasks, calendars, etc. For details, see [[organizing communities]]. 
 
 * **Role**   
-
-* **Rights**   
+Roles are the links among the identified entity / person and a system resource: commands, entity/fields visibility and modification, etc. Most of the entities are "owned" by either a person or a circle, who is which is responsible for managing that entity - like the Person datasheet or calendar belongs to the person, the calendar of a circle belongs to the circle, and some aspects of the person also belongs to the circle: you can't edit your health information pages, say your labor results or X-Ray images. The access is managed in this way: the owner of the entity (a personal health information page) creates roles (like health administrator) and allows managing some of the data only by those who have that role. This role can be assigned to a person, or all members of a circle, and so they will have access to it.
 
 ## Organization
 
 * **Task**   
 
 * **Resource**   
+
+* **Calendar**   
 
 ## Development
 
