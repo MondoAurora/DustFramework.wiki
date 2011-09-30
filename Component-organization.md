@@ -83,17 +83,26 @@ An important feature: Time is just another dimension, it is simply part of the l
 Projection means converting Locations from one coordinate system to another by providing the transformation rules. In a simple case, this is a normal space-to-space conversion, like putting a GPS location onto a map. However this can also mean conversion between different coordinate systems like a spherical one, projecting a 3D environment to a 2D plane (or two planes to give a virtual 3D image), projecting time information to an axis to get a time diagram, or even projecting any data to shapes giving a graph. All of these operations are normal vector and matrix calculations from the available vectors to another environment.
 
 * **Complex algorithms**
-Like finding intersections, directions of a moving Location set, advanced graphical representations like lighting, etc. They can be grouped into several tool sets by their fields.
+*Like finding intersections, directions of a moving Location set, advanced graphical representations like lighting, etc. They should be grouped into separate domains to keep this domain lightweight.*
 
 ## CHI
 
+For details, see [[computer human interface]], this is just an shortened placeholder here.
+
 * **Abstract**   
+This layer contains all the types, messages, commands that can be used to build up the operations of an abstract user interface: labels, controls, groups, generic layout, identification and access path, shortcut; states, styles, tooltips; control value sets, actions, changes; errors, background process handling, message dispatching. At the same time, this layer has no connection to any interface implementation or data binding.
 
 * **Backend**   
+Derived from the abstract layer, does all the data binding between the abstract CHI elements and the entities appearing on them: entity, aspect, field resolution, field and reference updates. It also contains additional components that can generate CHI components: default property editor pages or commands based on the type information of the bound aspect.
 
 * **Frontend base**   
+The frontend base is responsible for connecting the CHI elements to an abstract event source environment: focus management by id paths or shortcuts; action and character events (keyboard input). This is a very abstract layer containing the core tools for any, even non-graphical environments, like a custom interface of some buttons and an LCD segment display, a console or a speech control environment.
+
+* **Frontend Location base**   
+This layer connects the frontend base to a Location-aware environment. Focus can be managed by a Location source (mouse), character events, shortcuts from motion/gesture sensor and processor, and the CHI elements representation and layout based on a Location environment. This is still an abstract layer, I would like to have the same base for 2D and 3D environments that uses the abstract Location domain, and its vectors when laying out the components.
 
 * **Frontend implementation**   
+This is the real 
 
 ## Actors
 
