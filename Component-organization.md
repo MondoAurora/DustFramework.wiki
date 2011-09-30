@@ -111,8 +111,12 @@ This layer connects the frontend base to a Location-aware environment. Focus can
 This is the real implementation of the CHI frontend in an actual environment. This can be a cover layer upon an existing GUI framework (like Swing/SWT/GWT in Java, or MFC under Windows, etc.) - that also handle the Location events by default, and transfer them to the controls. If there is no such solution present, another Frontend implementation can use the Location renderer component to display the graphical content, but in this way it also has to map the Location event source to the same virtual world: provide a plane for the mouse movement or the motion/gesture sensor. An extreme example: you can talk to different CHI environments by turning to the virtual agents representing them, because the direction of your face or eye controls the focus, and your voice commands are primarily transferred to the focused CHI element.
 
 ## Actors
+Finally, any action is triggered within the dust environment, it must be connected to an actor who is in fact a human being (as long as we can't extend this to animals and ufos...) This person is the originator of the action (even if it is a scheduled task or an application startup configuration), and (s)he is responsible for it. On the other hand, the identity of that actor controls the actions and modifications the actual process can make and the data it can access; but none of this latter information is connected to the actor directly, they are assigned through roles.
+An important feature is that an actor (A) can act on behalf on another actor (B) with a given temporal permission from B; in this case the permission is recorded ("forever"), the actor is A, but the access is is set by B (and only B, the permissions are replaced, not added to A's permissions).
 
 * **Access**   
+Access is the lowest level: it has a one-to-one relation to an "active entity" in the real world. This layer also contains one or more identification information package (password, temporal token channel, fingerprint, retina scan, voice patterns, etc.) and must be able to identify the entity. An extreme example: Access can be granted to the family cat having an RFID chip, and so that cat can be tracked, can open a door or get food in a home automation system.   
+Access is given to a person as well for self administration, but in order to get a real person aspect, the provided personal identification information must be verified by an administrator.
 
 * **Person**   
 
