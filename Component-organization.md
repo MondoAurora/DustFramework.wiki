@@ -66,6 +66,9 @@ The interpreter is the environment that "plays" the structure in a given environ
 Later on other interpreters come. The 'helper' provides a higher level interaction with the user when editing a stream, so based on the grammar declaration it can help giving a correct command line, an interactive shell with command extension, syntax colored editor, etc.    
 The most interesting one is the algorithm interpreter. In fact, any program code is just another 'structure' that describes an algorithm in a programming language; the grammar declaration can be used to build the structure of the algorithm that can be evaluated. From the opposite viewpoint: any program code is just an algorithm construct serialized in the grammar of a programming language; thus if we can deserialize it from the stream, the objects can be executed in a proper interpreter environment.
 
+* **Exotic streams**
+The Grammar component is responsible for managing non-binary input sources as well. They are like video and audio streams, with very special grammars and formatting. Simple grammar can be an event provider: a camera or microphone based motion sensor; more complex processing includes gesture and text recognition, person identification from video streams (from retina and fingerprint scans to face and emotion identification), and text-speech transformations for audio streams.
+
 ## Location
 
 There are many different services that deal with location information, like geographical information systems (maps and route planners, agricultural systems, location/aware technologies), GUI environments (control placement and drawing, layout management), virtual environments (3D interfaces, motion sensors), graph representations. These fields seem to be far from each other, although they all relate to the same domain: location information, movement, intersections. This is handled by the Location domain, that can remove that code from the target applications, and also provide a way to a more abstract approach: mapping data from different applications in the same environment, and use the features of the current hardware (advanced matrix operations of the current CPU or even the GPU).
@@ -81,6 +84,9 @@ An important feature: Time is just another dimension, it is simply part of the l
 
 * **Projection**   
 Projection means converting Locations from one coordinate system to another by providing the transformation rules. In a simple case, this is a normal space-to-space conversion, like putting a GPS location onto a map. However this can also mean conversion between different coordinate systems like a spherical one, projecting a 3D environment to a 2D plane (or two planes to give a virtual 3D image), projecting time information to an axis to get a time diagram, or even projecting any data to shapes giving a graph. All of these operations are normal vector and matrix calculations from the available vectors to another environment.
+
+* **Rendering**
+The renderer is responsible for displaying a virtual world using a specified projection, to a specified target. This can be generating an image file (which, in turn, sending the projected Locations and shapes to a Grammar that will, by its declaration, convert the content to the described image format), or render it using a current renderer environment (an OpenGL/DirectX/... interface for 3D, a Graphics object in Java or through MFC in Windows, etc.)
 
 * **Complex algorithms**
 *Like finding intersections, directions of a moving Location set, advanced graphical representations like lighting, etc. They should be grouped into separate domains to keep this domain lightweight.*
@@ -102,7 +108,7 @@ The frontend base is responsible for connecting the CHI elements to an abstract 
 This layer connects the frontend base to a Location-aware environment. Focus can be managed by a Location source (mouse), character events, shortcuts from motion/gesture sensor and processor, and the CHI elements representation and layout based on a Location environment. This is still an abstract layer, I would like to have the same base for 2D and 3D environments that uses the abstract Location domain, and its vectors when laying out the components.
 
 * **Frontend implementation**   
-This is the real 
+This is the real implementation of the CHI frontend in an actual environment. This can be a cover layer upon an existing GUI framework (like Swing/SWT/GWT in Java, or MFC under Windows, etc.) - that also handle the Location events by default, and transfer them to the controls. If there is no such solution present, another Frontend implementation can use the Location renderer component to display the graphical content, but in this way it also has to map the Location event source to the same virtual world: provide a plane for the mouse movement or the motion/gesture sensor. An extreme example: you can talk to different CHI environments by turning to the virtual agents representing them, because the direction of your face or eye controls the focus, and your voice commands are primarily transferred to the focused CHI element.
 
 ## Actors
 
