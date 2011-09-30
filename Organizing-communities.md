@@ -1,0 +1,1 @@
+Why does a programming framework has to deal with such a generic aim: "organizing communities"?
