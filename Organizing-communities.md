@@ -16,6 +16,19 @@ I keep these ideas in mind when designing the organization module, and read it s
 
 ## Basics
 
+The most important task of any community is to organize its members: ensure proper communication, share information, manage resources, prioritize the requests to finally fulfill the needs to the best satisfaction of the members. This is what we do quite weakly with our financial-political approach - and this is what we should do right to solve the problems facing us.
+
+The main sources:
+
+* **[Sociocracy](http://www.sociocratie.nl/global/)**    
+(or on [wikipedia](http://en.wikipedia.org/wiki/Sociocracy) ) which I picked up recently and borrow the term "circle" from. However, based on my quick survey on the topic, it seems a "slow" and "solid" hierarchical structure that is planned to be able to replace the current leadership in political sense or in a factory. My concept is fundamentally different: the community is organized around tasks, thus it is very flexible. Circles come and go all the time, some are temporal, some last for the lifetime; some belong to a single task, others may switch tasks as the time goes. Circles do not necessarily form a rigid hierarchy, have no "delegates", "reports" and a fixed tree of control.
+
+* **Software development process**    
+as a public activity that heavily requires proper organization, and I know a few things about. Joel Spolsky has very good insights on the field, and some very important findings. Being a manager of a software company that creates a commonly accepted project management software, it is worth accepting what he says about [breaking processes down to very small pieces](http://www.joelonsoftware.com/items/2007/10/26.html).
+
+* **Time and priority management**    
+Important videos from [Randy Pausch](http://www.youtube.com/watch?v=oTugjssqOT0) and [Guy Kawasaki](http://video.google.com/videoplay?docid=-3755718939216161559) (learned a lot from him although this is not about business).
+
 ## Components
 
 ### Task
@@ -23,5 +36,7 @@ I keep these ideas in mind when designing the organization module, and read it s
 ### Person
 
 ### Circle
+
+### Messages
 
 ### Calendar
