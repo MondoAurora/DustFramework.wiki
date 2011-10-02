@@ -8,6 +8,7 @@ This is a collection of basic ideas and concepts without direct programming impl
 * [[what is a computer program]]
 * [[what is wrong with programming]]
 * [[what is good in programming]]
+* [[organizing communities]]
 * [[notes]]
 * [[KISS rule]]
 
