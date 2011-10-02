@@ -11,6 +11,7 @@ This is a collection of basic ideas and concepts without direct programming impl
 * [[organizing communities]]
 * [[notes]]
 * [[KISS rule]]
+* [[Poc]]
 
 ## Fundamentals
 
