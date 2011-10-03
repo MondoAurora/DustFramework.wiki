@@ -45,35 +45,38 @@ Of course, you can't describe all your tasks in a single "todo" item, most of th
 So, you can only work on "leaf" tasks. A leaf task is special in other aspects as well:
 
 * if it has a location, there should be only one. If a task has to be solved at different locations parallel, they should be subtasks of this one and administered so. The remote locations may fail to run together, and it is easier to make the plan able to handle such situations.
-* if there are multiple persons assigned to the task, they should actually work together on the same thing. If it is not so, the task should be split to subtasks.
+* if there are multiple actors assigned to the task, they should actually work together on the same thing. If it is not so, the task should be split to subtasks.
 * the leaf task time must be measured in *hours* and can't last more than 16 hours. This is a rule of thumb by Joel, and as he has far more experience in this (and I have been a serious under-planner so far), I truly accept when he says:    
 *"If you are sloppy, and pick big three-week tasks (e.g., “Implement Ajax photo editor”), then you haven’t thought about what you are going to do. In detail. Step by step. And when you haven’t thought about what you’re going to do, you can’t know how long it will take."*
 
 ### Description
 
-A formatted text optionally with internal anchors and links, or dynamically loadable references to other texts. The latter lets you see several members' work in the same document while letting them work alone on their own segment. Each task has one person responsible for managing the description, while others can suggest modifications to its sections. The changes are version controlled, you can see the history, compare or revert changes.
+A formatted text optionally with internal anchors and links, or dynamically loadable references to other texts. The latter lets you see several members' work in the same document while letting them work alone on their own segment. Each task has one actor responsible for managing the description, while others can suggest modifications to its sections. The changes are version controlled, you can see the history, compare or revert changes.
 
 The description, using the fact that it is just another CHI object, can contain input fields that has to be filled along the completion of the task. The easiest form of this is a check list to be ticked, but a school test or an application form seems to perfectly fit the concept: filling it is a task (a subtask of the application), sometimes has limited time, etc.
 
-### State, Time
+### Time, State
 
-The tasks go through the following stages
+The tasks go through the following stages:
+
+* **Initial**    
+In the initial stage, the task information is not consequent. There are some 
 
 ### History
 
-## Person
+## Actor
 
-The Person term is assigned to an identifiable entity (an entity in the outer world that can be identified: a pet with an RFID chip, a person with an uid/password, retina scan, etc., who is active: you want to assign rights to access to certain data or operation), who can have a responsibility in certain tasks and can communicate independently through the system. I don't think this is the moment where we should decide if the dolphins or some monkeys are persons, but I am sure that locking this feature to human beings would not be adequate planning in the long term.
+The Actor term is assigned to an identifiable entity (an entity in the outer world that can be identified: a pet with an RFID chip, a person with an uid/password, retina scan, etc., who is active: you want to assign rights to access to certain data or operation), who can have a responsibility in certain tasks and can communicate independently through the system. I don't think this is the moment where we should decide if the dolphins or some monkeys are actors, but I am sure that locking this feature to human beings would not be adequate planning in the long term. For example the human being can die some day, but should remain in the system as an actor.
 
-Each person has exactly one representing person information record in dust, and your record is connected to the context via an identification process; from that moment that context works in your name, and represents your presence in the system.
+Each person has exactly one representing actor information record in dust, and your record is connected to the context via an identification process; from that moment that context works in your name, and represents your presence in the system.
 
 ## Circle
 
-The circle represents a community of persons, and can be connected to one or more tasks.
+The circle represents a community of actors, and can be connected to one or more tasks.
 
 ### Roles
 
-The circle declares roles that can be assigned to its members. The most basic roles are the admin (who can manage the circle), the member (the active persons). In most circles there is an "aspirant" role for those persons who want to belong to that circle and the admin should acknowledge this request.
+The circle declares roles that can be assigned to its members. The most basic roles are the admin (who can manage the circle), the member (the active actors). In most circles there is an "aspirant" role for those actors who want to belong to that circle and the admin should acknowledge this request.
 
 ### Type
 
@@ -83,15 +86,23 @@ There are long term and targeted circles. Long term circles are like
 * the hierarchical circles based on residency
 * other abstract communities like a school class
 
-These circles purely represent a long term relationship of the members by storing this information directly. These circles have no rules on member counts, they can generate, prioritize and organize multiple tasks (of which they are the originators), but they can't be the owners (executors) of any task - for that reason they have to form a targeted circle either from their members only or invoking external persons as well.
+These circles purely represent a long term relationship of the members by storing this information directly. These circles have no rules on member counts, they can generate, prioritize and organize multiple tasks (of which they are the originators), but they can't be the owners (executors) of any task - for that reason they have to form a targeted circle either from their members only or invoking external actors as well.
 
 Targeted circles belong to one or more tasks, so their members (and only they) can work on those tasks. These circles are edited on the lowest, leaf level: you can assign a targeted circle only to a leaf task, and a targeted circle can only have a very limited (say 16, for the clarity) members. The reason is the same as for leaf task time estimation: you can say that you "have" 100 miners, but you can't "plan" with so many people. You have 100 miners in 10 teams working on their own tasks by their own schedules, and that "gives" 100 miners in a higher abstract circle working on the task of mining x tons of coal a month.
 
-*Another approach: relationship / working / targeted circles. Relationship circle represents the connection; working is a relationship circle that can execute a task; targeted circle is a generated circle for a task if that task has no assigned executor working circle, but a set of persons?*
+*Another approach: relationship / working / targeted circles. Relationship circle represents the connection; working is a relationship circle that can execute a task; targeted circle is a generated circle for a task if that task has no assigned executor working circle, but a set of actors?*
 
-## Messages
+## Messages, Conversation
 
-## Conversation
+An important feature of any actor that they can send messages to other actors. These messages can be short single (SMS-like) or interactive (Skype-like) messages, long (email-like) texts (the CHI formatting and other features are available as always); and also voice or video messages or conversations. The communication mode depends on the request of the caller and the accepted method of the called actor(s) acknowledgement and current technical environment. The actual transfer method is selected by dust (you don't have to know the other's telephone number, Skype id or email address, but if the called person gave those information and reachable that way, dust will use the preferred method for your requests). In this way, such information is registered, but never given out from the system; and dust controls and registers the call (no spam is allowed).
+
+A message (or a talk) can be personal. In this case, you and the partners' environment may store the content of the talk, but it is not referred and stored elsewhere - these are private conversations. However, Conversations have a higher level, when their state is managed. When a task is started, a Conversation is also opened, where the members of the originator and the owner circles can discuss the details and form the plans. At this point, messages are sent to the Conversation and not to a specific person or circle; in this case the message must have a type flag like "request", "extension", "objection", "response", "acknowledge" (the list must be refined later); and further messages can refer to some previous messages, perhaps one message can contain multiple sections referring to different previous message sections. Ehh, too bad!
+
+There is another level that I should call "note". The note is a logical unit, has the text content, type flag and references to other notes, and forms the logical structure of the conversation; while the "material" structure is different. When you write a long text, you may add multiple notes into it, connecting and flagging them as you like. A short text conversation between one or more parties run around one or more notes, and one of the members of the conversation should create a short note on the results. The conversation contains and connects this note into the flow, and the actual talk can be reached through opening this note. The same applies to voice, video and personal discussions: one member has to create the note and connect into the conversation flow. This can even be used to *plan* such discussions by selecting the notes to talk about beforehand, and write response notes to them along the talk. 
+
+In this way Conversation is a DAG across time, with several long messages and talks on multiple note paths. A path is started by a "request" or "objection", followed by "extensions" and "responses". The paths may be joined when a response or extension connects them, or split into subpaths. The owner admins can accept, reject or delay them, which the supporting actors should acknowledge in order to let the process go on. The number, abstract, state and activity of the Note paths should easily be surveyed to speed up the Conversation management while planning, and analyzed after completion.
+
+Important: the actors can qualify the notes on the path where they talk, which is registered for both the maker and the qualifier of the note. This is very important for building good communication (and qualification) habits, build a kind of moderation codex both for the circles and the actors. For example, "rude language" can be filtered out by default - so if you don't watch your tongue, it makes your words unseen for some of the people. When the first qualification is made, the circle must select a moderator, who can oversee the qualifications, accept or reject them - which is also registered for them. So if you use qualification too much and without proper reasons, it might not be considered later.
 
 ## Calendar
 
