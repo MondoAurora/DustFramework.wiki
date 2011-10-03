@@ -81,11 +81,13 @@ There are long term and targeted circles. Long term circles are like
 
 * the family structure, 
 * the hierarchical circles based on residency
-* other abstract communities like a school class or a working team
+* other abstract communities like a school class
 
 These circles purely represent a long term relationship of the members by storing this information directly. These circles have no rules on member counts, they can generate, prioritize and organize multiple tasks (of which they are the originators), but they can't be the owners (executors) of any task - for that reason they have to form a targeted circle either from their members only or invoking external persons as well.
 
 Targeted circles belong to one or more tasks, so their members (and only they) can work on those tasks. These circles are edited on the lowest, leaf level: you can assign a targeted circle only to a leaf task, and a targeted circle can only have a very limited (say 16, for the clarity) members. The reason is the same as for leaf task time estimation: you can say that you "have" 100 miners, but you can't "plan" with so many people. You have 100 miners in 10 teams working on their own tasks by their own schedules, and that "gives" 100 miners in a higher abstract circle working on the task of mining x tons of coal a month.
+
+*Another approach: relationship / working / targeted circles. Relationship circle represents the connection; working is a relationship circle that can execute a task; targeted circle is a generated circle for a task if that task has no assigned executor working circle, but a set of persons?*
 
 ## Messages
 
