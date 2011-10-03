@@ -60,9 +60,16 @@ The description, using the fact that it is just another CHI object, can contain 
 The tasks go through the following stages:
 
 * **Initial**    
-In the initial stage, the task information is not consequent. There are some 
+In the initial stage, the task information is not consequent. There are some fields filled, description partly ready, circles and calendars forming, but no actions can be taken at this point. The most important process is running the conversation that helps forming the task, building the subtasks, finding the proper actors for the circles and tasks. The phase ends when the task description conversation has no more objection: the aims and the rough shape of the implementation are set and accepted by the community.
 
-### History
+* **Planning**    
+After this point the description can be modified only through a proposal - conversation - acknowledge - update way, while the exact task planning, resource and actor assignment, calendar building are in progress. I think the planning can only end when the whole task tree is properly set up. If you have a long task, and you want to start a part of it when the whole process is not planned, they should be administered as separate dependent tasks - this feels better than let start a partly planned task. Again: the task can be modified along the execution, but should not start executing with a sloppy plan.
+
+* **Execution**    
+During the execution, the members work on the subtasks, register their process, the system summarizes the parts and follows the process. Admins survey the progress, reallocates the resources on diversions, manage surprising changes, tries to keep the system on target, or initiate consultation on the adequate levels when the plans seem to fail. This is all done through conversations just like in planning stage. This goes on until the task is finished or cancelled.
+
+* **Closing**    
+The task management collects huge amount of information, which is very important source of lessons, especially on cancelled or heavily diverted tasks. Closing is a required section of the task, the aim is to create a detailed document collecting the lessons. This is started by the admins, and by default contains all the major issues, from problematic conversations to failed time estimations, serious task structure modifications, and in the case of cancelled tasks, the reasons why the initial planning has failed. The document goes through the ordinary conversation process.
 
 ## Actor
 
@@ -91,6 +98,20 @@ These circles purely represent a long term relationship of the members by storin
 Targeted circles belong to one or more tasks, so their members (and only they) can work on those tasks. These circles are edited on the lowest, leaf level: you can assign a targeted circle only to a leaf task, and a targeted circle can only have a very limited (say 16, for the clarity) members. The reason is the same as for leaf task time estimation: you can say that you "have" 100 miners, but you can't "plan" with so many people. You have 100 miners in 10 teams working on their own tasks by their own schedules, and that "gives" 100 miners in a higher abstract circle working on the task of mining x tons of coal a month.
 
 *Another approach: relationship / working / targeted circles. Relationship circle represents the connection; working is a relationship circle that can execute a task; targeted circle is a generated circle for a task if that task has no assigned executor working circle, but a set of actors?*
+
+## Resources
+
+Resources are "external things" required to accomplish a specific task. There are two types of resources:
+
+* **Raw resources**     
+They are materials used up or created along completing the task, like 15 tons of coal, 2500 liters of gasoline, one hundred LED lamps, 600 meters of UTP cable. These resources must be made available for the task, which must be put in one or more subtasks and put into the schedule. The resource may come from another circle, and there this resource is the result of the operation, like creating the required clothes.
+
+* **Fixed resources**     
+They are like equipment, buildings, transport service, etc. that are not created, but exists and are used temporarily to accomplish the task. Their availability should be organized using resource booking calendars.
+
+In this way, the resources create interdependence among different communities via common, shared calendars along the organization of the processes.
+
+As long as we have a monetary system based environment, money must be handled in the same way, as raw resource that is required to accomplish certain tasks, created here, used there. There is one rule: you can't use any abstract value representation (including money) within the dust managed system: you can't "pay" for a task in any way.
 
 ## Messages, Conversation
 
