@@ -32,12 +32,31 @@ Important videos from [Randy Pausch](http://www.youtube.com/watch?v=oTugjssqOT0)
 
 ## Components
 
+Most of the components description shell be obvious for anyone who has organized anything from a family breakfast to a software-aided three year construction process. I do this because I want to set up my solid rules to which I think the organization process must adhere - this should be considered as the requirement specification to the organizer module, and it will be hard-coded into the system.
+
+Of course, this text can be considered as the task description of the organizer component, and should be reviewed when testing the [[POC]] implementation from the viewpoint of usability: is it granular enough, is the self and task administration worth the needed efforts, is the access right model proper, etc.
+
 ### Task
+
+Whatever you want to do, it is better to have a plan. Not because that plan must be carried out word by word (citizens of ex socialist countries have tons of jokes about this), but because making the plan requires thinking ahead, and each little thing that is not found out and organized in the last moment is a gain. At least, have a plan to at least have something to divert from - but here I am looking for a more useful solution.
+
+*The task tree*
+
+Of course, you can't describe all your tasks in a single "todo" item, most of the time they split to different subtasks that are interdependent in time and resources that you also have to manage - and most of the plain and simple tasks are parts of higher tasks to which they should fit. The first rule to make planning easier is this: a task can either be a "node" in the task hierarchy, or a "leaf". You can't work on node tasks, they are only the collectors of subtasks, their progress, resource needs, etc are calculated from their children.
+
+So, you can only work on "leaf" tasks. A leaf task is special in other aspects as well:
+
+* if it has a location, there should be only one. If a task has to be solved at different locations parallel, they should be subtasks of this one and administered so. The remote locations may fail to run together, and it is easier to make the plan able to handle such situations.
+* if there are multiple persons assigned to the task, they should actually work together on the same thing. If it is not so, the task should be split to subtasks.
+* the leaf task time must be measured in *hours* and can't last more than 16 hours. This is a rule of thumb by Joel, and as he has far more experience in this (and I have been a serious under-planner so far), I truly accept when he says:    
+*"If you are sloppy, and pick big three-week tasks (e.g., “Implement Ajax photo editor”), then you haven’t thought about what you are going to do. In detail. Step by step. And when you haven’t thought about what you’re going to do, you can’t know how long it will take."*
 
 ### Person
 
 ### Circle
 
 ### Messages
+
+### Conversation
 
 ### Calendar
