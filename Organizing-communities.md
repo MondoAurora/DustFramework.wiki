@@ -55,7 +55,7 @@ A formatted text optionally with internal anchors and links, or dynamically load
 
 The description, using the fact that it is just another CHI object, can contain input fields that has to be filled along the completion of the task. The easiest form of this is a check list to be ticked, but a school test or an application form seems to perfectly fit the concept: filling it is a task (a subtask of the application), sometimes has limited time, etc.
 
-### Time, State
+### Stages
 
 The tasks go through the following stages:
 
@@ -70,6 +70,10 @@ During the execution, the members work on the subtasks, register their process, 
 
 * **Closing**    
 The task management collects huge amount of information, which is very important source of lessons, especially on cancelled or heavily diverted tasks. Closing is a required section of the task, the aim is to create a detailed document collecting the lessons. This is started by the admins, and by default contains all the major issues, from problematic conversations to failed time estimations, serious task structure modifications, and in the case of cancelled tasks, the reasons why the initial planning has failed. The document goes through the ordinary conversation process.
+
+### Templates and running tasks
+
+From the life cycle viewpoint, there are two major phases of the task: the build (initial and planning stage) and the use (running and closing) phase. The tasks in the use phase can be of two kinds: single and continuous. The single task is created and run once, it has a single finite lifetime, it is a process that has to be done only once, like constructing a building. The continuous task has to continue all the time until it is stopped. This is like monitoring a running system regularly: check the condition of the machinery
 
 ## Actor
 
@@ -121,10 +125,18 @@ A message (or a talk) can be personal. In this case, you and the partners' envir
 
 There is another level that I should call "note". The note is a logical unit, has the text content, type flag and references to other notes, and forms the logical structure of the conversation; while the "material" structure is different. When you write a long text, you may add multiple notes into it, connecting and flagging them as you like. A short text conversation between one or more parties run around one or more notes, and one of the members of the conversation should create a short note on the results. The conversation contains and connects this note into the flow, and the actual talk can be reached through opening this note. The same applies to voice, video and personal discussions: one member has to create the note and connect into the conversation flow. This can even be used to *plan* such discussions by selecting the notes to talk about beforehand, and write response notes to them along the talk. 
 
-In this way Conversation is a DAG across time, with several long messages and talks on multiple note paths. A path is started by a "request" or "objection", followed by "extensions" and "responses". The paths may be joined when a response or extension connects them, or split into subpaths. The owner admins can accept, reject or delay them, which the supporting actors should acknowledge in order to let the process go on. The number, abstract, state and activity of the Note paths should easily be surveyed to speed up the Conversation management while planning, and analyzed after completion.
+In this way Conversation is a [DAG](http://en.wikipedia.org/wiki/Directed_acyclic_graph) across time, with several long messages and talks on multiple note paths. A path is started by a "request" or "objection", followed by "extensions" and "responses". The paths may be joined when a response or extension connects them, or split into subpaths. The owner admins can accept, reject or delay them, which the supporting actors should acknowledge in order to let the process go on. The number, abstract, state and activity of the Note paths should easily be surveyed to speed up the Conversation management while planning, and analyzed after completion.
 
 Important: the actors can qualify the notes on the path where they talk, which is registered for both the maker and the qualifier of the note. This is very important for building good communication (and qualification) habits, build a kind of moderation codex both for the circles and the actors. For example, "rude language" can be filtered out by default - so if you don't watch your tongue, it makes your words unseen for some of the people. When the first qualification is made, the circle must select a moderator, who can oversee the qualifications, accept or reject them - which is also registered for them. So if you use qualification too much and without proper reasons, it might not be considered later.
 
 ## Calendar
 
+The heart of the organization process is to create a cumulative calendar, based on the given information on the tasks: resources, known times, duration of the tasks. Using these information, the tasks can be laid out in time, allocating the times in the calendars of the actors and resources. Some of these allocations have to be acknowledged (for example: an external invoked expert has to acknowledge the consultation occasions; an external circle has to create its own task to create the required raw materials and perhaps book some storage until they are used), some are pre-allocated: the originator community has the building and the local actors are available full time, just have to be allocated to their actual tasks.
+
+The funny part of the allocation is that it should be delegated to the Location domain, as this is just another kind of tabular layout algorithm, but in time. It can also be extended with warnings of over-allocations and bottlenecks, or search for safety solutions like adding a extra actors as backup for the processes, etc. These algorithms can be developed further 
+along the way.
+
 ## Operation
+
+Okay, how should this whole stuff work in practice?
+
