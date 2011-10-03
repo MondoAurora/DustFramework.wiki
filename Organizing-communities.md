@@ -18,7 +18,11 @@ I keep these ideas in mind when designing the organization module, and read it s
 
 The most important task of any community is to organize its members: ensure proper communication, share information, manage resources, prioritize the requests to finally fulfill the needs to the best satisfaction of the members. This is what we do quite weakly with our financial-political approach - and this is what we should do right to solve the problems facing us.
 
-The main sources:
+Most of the components description should be obvious for anyone who has organized anything from a family breakfast to a software-aided three year construction process. I do this because I want to set up my solid rules to which I think the organization process must adhere - this should be considered as the requirement specification to the organizer module, and it will be hard-coded into the system.
+
+Of course, this text can be considered as the task description of the organizer component, and should be reviewed when testing the [[POC]] implementation from the viewpoint of usability: is it granular enough, is the self and task administration worth the needed efforts, is the access right model proper, etc.
+
+## Sources
 
 * **[Sociocracy](http://www.sociocratie.nl/global/)**    
 (or on [wikipedia](http://en.wikipedia.org/wiki/Sociocracy) ) which I picked up recently and borrow the term "circle" from. However, based on my quick survey on the topic, it seems a "slow" and "solid" hierarchical structure that is planned to be able to replace the current leadership in political sense or in a factory. My concept is fundamentally different: the community is organized around tasks, thus it is very flexible. Circles come and go all the time, some are temporal, some last for the lifetime; some belong to a single task, others may switch tasks as the time goes. Circles do not necessarily form a rigid hierarchy, have no "delegates", "reports" and a fixed tree of control.
@@ -30,17 +34,11 @@ as a public activity that heavily requires proper organization, and I know a few
 * **Time and priority management**    
 Important videos from [Randy Pausch](http://www.youtube.com/watch?v=oTugjssqOT0) and [Guy Kawasaki](http://video.google.com/videoplay?docid=-3755718939216161559) (learned a lot from him although this is not about business).
 
-## Components
+## Task
 
-Most of the components description shell be obvious for anyone who has organized anything from a family breakfast to a software-aided three year construction process. I do this because I want to set up my solid rules to which I think the organization process must adhere - this should be considered as the requirement specification to the organizer module, and it will be hard-coded into the system.
+Whatever you want to do, it is better to have a plan. Not because that plan must be carried out word by word (citizens of ex socialist countries have tons of jokes about this), but because making the plan requires thinking ahead, and each little thing that is not found out and organized in the last moment is a gain. At least, have a plan to at least have something to divert from - but here I am looking for a more useful solution: help forming the best plan before start (and let change them even later), create a task hierarchy, assign resources and responsible people to them, etc.
 
-Of course, this text can be considered as the task description of the organizer component, and should be reviewed when testing the [[POC]] implementation from the viewpoint of usability: is it granular enough, is the self and task administration worth the needed efforts, is the access right model proper, etc.
-
-### Task
-
-Whatever you want to do, it is better to have a plan. Not because that plan must be carried out word by word (citizens of ex socialist countries have tons of jokes about this), but because making the plan requires thinking ahead, and each little thing that is not found out and organized in the last moment is a gain. At least, have a plan to at least have something to divert from - but here I am looking for a more useful solution.
-
-*The task tree*
+### The task tree
 
 Of course, you can't describe all your tasks in a single "todo" item, most of the time they split to different subtasks that are interdependent in time and resources that you also have to manage - and most of the plain and simple tasks are parts of higher tasks to which they should fit. The first rule to make planning easier is this: a task can either be a "node" in the task hierarchy, or a "leaf". You can't work on node tasks, they are only the collectors of subtasks, their progress, resource needs, etc are calculated from their children.
 
@@ -51,12 +49,20 @@ So, you can only work on "leaf" tasks. A leaf task is special in other aspects a
 * the leaf task time must be measured in *hours* and can't last more than 16 hours. This is a rule of thumb by Joel, and as he has far more experience in this (and I have been a serious under-planner so far), I truly accept when he says:    
 *"If you are sloppy, and pick big three-week tasks (e.g., “Implement Ajax photo editor”), then you haven’t thought about what you are going to do. In detail. Step by step. And when you haven’t thought about what you’re going to do, you can’t know how long it will take."*
 
-### Person
+### Description
 
-### Circle
+A formatted text optionally with internal anchors and links, or dynamically loadable references to other texts. The latter lets you see several members' work in the same document while letting them work alone on their own segment. Each task has one person responsible for managing the description, while others can suggest modifications to its sections. The changes are version controlled, you can see the history, compare or revert changes.
 
-### Messages
+### Time
 
-### Conversation
+### History
 
-### Calendar
+## Person
+
+## Circle
+
+## Messages
+
+## Conversation
+
+## Calendar
