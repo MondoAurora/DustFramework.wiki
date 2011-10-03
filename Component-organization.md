@@ -121,8 +121,8 @@ An important feature is that an actor (A) can act on behalf on another actor (B)
 This is the lowest level: it has a one-to-one relation to an "active entity" in the real world. This layer also contains one or more identification information package (password, temporal token channel, fingerprint, retina scan, voice patterns, etc.) and must be able to identify the entity. An extreme example: Access can be granted to the family cat having an RFID chip, and so that cat can be tracked, can open a door or get food in a home automation system.   
 Access is given to a person as well for self administration, but in order to get a real person aspect, the provided identification and personal information must be verified by an administrator. Until then,  only special (access) roles can be assigned to that person.
 
-* **Person**   
-The core aspect of a human being, with the generic core information like name, gender, birth information, current location, etc. Nothing extra, those should be stored in external types that require Person.
+* **Actor**   
+The core aspect of an active entity, who has responsibilities, can communicate with other actors, take part in planning and executing different tasks. Basically, "actor" collects all the features of a human being as a part of the community, and separates them from the actual biological information.
 
 * **Circle**   
 The circle is a group of Persons, have tasks, calendars, etc. For details, see [[organizing communities]]. 
