@@ -53,16 +53,44 @@ So, you can only work on "leaf" tasks. A leaf task is special in other aspects a
 
 A formatted text optionally with internal anchors and links, or dynamically loadable references to other texts. The latter lets you see several members' work in the same document while letting them work alone on their own segment. Each task has one person responsible for managing the description, while others can suggest modifications to its sections. The changes are version controlled, you can see the history, compare or revert changes.
 
-### Time
+The description, using the fact that it is just another CHI object, can contain input fields that has to be filled along the completion of the task. The easiest form of this is a check list to be ticked, but a school test or an application form seems to perfectly fit the concept: filling it is a task (a subtask of the application), sometimes has limited time, etc.
+
+### State, Time
+
+The tasks go through the following stages
 
 ### History
 
 ## Person
 
+The Person term is assigned to an identifiable entity (an entity in the outer world that can be identified: a pet with an RFID chip, a person with an uid/password, retina scan, etc., who is active: you want to assign rights to access to certain data or operation), who can have a responsibility in certain tasks and can communicate independently through the system. I don't think this is the moment where we should decide if the dolphins or some monkeys are persons, but I am sure that locking this feature to human beings would not be adequate planning in the long term.
+
+Each person has exactly one representing person information record in dust, and your record is connected to the context via an identification process; from that moment that context works in your name, and represents your presence in the system.
+
 ## Circle
+
+The circle represents a community of persons, and can be connected to one or more tasks.
+
+### Roles
+
+The circle declares roles that can be assigned to its members. The most basic roles are the admin (who can manage the circle), the member (the active persons). In most circles there is an "aspirant" role for those persons who want to belong to that circle and the admin should acknowledge this request.
+
+### Type
+
+There are long term and targeted circles. Long term circles are like 
+
+* the family structure, 
+* the hierarchical circles based on residency
+* other abstract communities like a school class or a working team
+
+These circles purely represent a long term relationship of the members by storing this information directly. These circles have no rules on member counts, they can generate, prioritize and organize multiple tasks (of which they are the originators), but they can't be the owners (executors) of any task - for that reason they have to form a targeted circle either from their members only or invoking external persons as well.
+
+Targeted circles belong to one or more tasks, so their members (and only they) can work on those tasks. These circles are edited on the lowest, leaf level: you can assign a targeted circle only to a leaf task, and a targeted circle can only have a very limited (say 16, for the clarity) members. The reason is the same as for leaf task time estimation: you can say that you "have" 100 miners, but you can't "plan" with so many people. You have 100 miners in 10 teams working on their own tasks by their own schedules, and that "gives" 100 miners in a higher abstract circle working on the task of mining x tons of coal a month.
 
 ## Messages
 
 ## Conversation
 
 ## Calendar
+
+## Operation
