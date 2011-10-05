@@ -42,6 +42,40 @@ The event manager is the lowest, hardware-dependent layer of event recognition a
 * **Thread management**   
 There can be more calls in the system than it can actually process in parallel - this is when the thread management comes into view. It is responsible for the hardware-level connection to the multiple cores, and the many parallel calls, the lock mechanisms and the wait list management. The function set is the same in any environment, yet they can differ very much, from a single core embedded processor to a supercomputer. 
 
+## History
+
+In many cases, the changes of entities should be registered either for technical or business logic reasons, from providing a simple, temporal undo feature in a user interface to a serious version and modification tracking environment. The implementation may differ because of the complexity and runtime overhead of the solution, but the functionality should be the same.
+
+First of all, the environment must know how the history of a certain entity instance should be handled  this is calculated for the instance from its settings, the current environment and the type descriptions of the contained aspects; there can be multiple level of history storage: the local context may keep the changes in a circular buffer for limited depth undo support; but the entity itself might have a persistent storage history (in the case of source codes or task updates).
+
+Keeping the history means that entity has a history aspect with version and transaction ID. The version ID is increased on each commit while the transaction ID comes from the committing context (attached to a Commit entity containing commit information like Actor, time, Island, description). The history component is responsible for saving the whole entity content together with this information, so in time there will be plenty of saved versions to the same entity with different History aspect, upon which the instance can be found later. Naturally, the technical details depend on the history storage implementation (perhaps use a version control component like git) as long as it can support the required operations.
+
+The history of course makes a "shallow copy" of the entity, storing references to external entities, not the whole content, so an old version of an entity may refer to non existing or changed other entities. Resolving this situation is the task of the user, perhaps by reverting to whole transactions instead of single entities or manual editing.
+
+The history settings can be set in the aspect type as: 
+
+* **mandatory** - in this case any change of the owner entity will be stored persistently in the entity storage also set up here. 
+* **optional** - if the entity history is persistent, this aspect should be added to the contained data, but this should not make the entity persistent. This is a Location for example: if the entity history is otherwise is persistent, its Location should also be stored to be able to recall its movements, but an entity having a Location is not necessarily history persistent.
+* **denied** - this aspect should never enter history. This is good when an aspect changes frequently, but the information is not so important to be kept in history.
+
+When an entity is known to be history-aware, the update is checked on each commit. The history is saved if any of the aspect of mandatory or optional types change (so a committed change in a denied history type does not enter the entity history). Of course, the history-awareness is recursive: if a mandatory type requires other types to be present, their change also triggers history save.
+
+* **Undo**   
+Undo is the lowest level of history storage, it is local to the current context, and independent from the entity history management: even if the entity is not versioned, its changes go into the undo buffer of the context, if it is set so. This buffer can be recalled as long as the context exists, but its content is cleared with the context disposal.
+
+* **Commit**  
+ 
+* **Transaction**   
+
+* **Path management**   
+
+## Workflow
+
+* **Vector**   
+
+* **N-dimensional objects, virtual world**   
+
+
 ## Grammar
 
 There are two ways that a system can use to communicate with its environment. One of them is already described: it can react to an external event. The event can have a finite and well known information packet attached to it, like the movement distances of a mouse, a GPS coordinate, a keyboard scan code.    
