@@ -71,9 +71,23 @@ During the execution, the members work on the subtasks, register their process, 
 * **Closing**    
 The task management collects huge amount of information, which is very important source of lessons, especially on cancelled or heavily diverted tasks. Closing is a required section of the task, the aim is to create a detailed document collecting the lessons. This is started by the admins, and by default contains all the major issues, from problematic conversations to failed time estimations, serious task structure modifications, and in the case of cancelled tasks, the reasons why the initial planning has failed. The document goes through the ordinary conversation process.
 
-### Templates and running tasks
+### Task life cycle
 
-From the life cycle viewpoint, there are two major phases of the task: the build (initial and planning stage) and the use (running and closing) phase. The tasks in the use phase can be of two kinds: single and continuous. The single task is created and run once, it has a single finite lifetime, it is a process that has to be done only once, like constructing a building. The continuous task has to continue all the time until it is stopped. This is like monitoring a running system regularly: check the condition of the machinery
+The above stages belong to a specific "task instance" created and run - but some tasks have a different life cycle: they are planned once and used, perhaps modified many times later on, they are like templates that serve as starting point of an actual execution, which is cloned from them and then executed, perhaps modified independently (yet keep a connection to their source template, and that source may be modified after analyzing some of their actual executions).
+
+So, the task from this viewpoint can either be
+
+* **Runnable** - meaning that this task can actually be executed, but can't serve as a template for other tasks. Template can be created from it through duplication. The generated template looses 1: all its history and actual time information; 2: optionally looses all direct Actor and Circle connections; 3: keeps the task hierarchy, duration, role, resource connections.
+* **Template** - if a task is flagged as template, it can't step into execution stage - but Runnable tasks can be generated from them, which means all information is duplicated into the new task, and the source template reference is kept backwards.
+
+Runnable tasks can be
+
+* **Single**, which means it has a limited life and after the last subtask it is finished and can be closed. This is like building a house that ends with a ready home.
+* **Continuous**, that contrary to the single, does not stop. This is like monitoring the state of a system, being responsible for a resource, etc. The continuous task is assigned to a circle who is responsible for doing it until that task is cancelled or assigned to others.
+
+The more complex continuous task operation is interesting: they mean that the task does not stop, but regularly generates new tasks using templates, so here the source reference is used runtime. The actual "continuous tasks instance" represents that task assigned to a certain group of actors, and regularly creates new tasks according to its settings. Thus it contains several Single task references, the real executing or executed subtasks: the history of this particular continuous task instance. The parent continuous template on the other hand, contains the declaration of the subtasks and their timing, and those subtasks are "stamped" into the running continuous child task. In this way, if you change a template, you change the ongoing operation of all the running instances from that point of time; but of course you can "rebase" all or some of them by cloning the current version and modifying the parent template references to the duplicate for those that you do not want to change.
+
+*Strange, this operation seems quite similar to that of a version management system and initiates the question of merging, branching, joining task declarations. On the other hand, the life cycle terms (constants, templates, repetition) are mirrored in Grammar, like the task tree could be a kind of Grammar describing the required operation process, just like a source code describes an algorithm. Is task tree actually a kind of Grammar "Structure"?*
 
 ## Actor
 
