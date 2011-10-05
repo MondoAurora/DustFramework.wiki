@@ -67,12 +67,15 @@ Undo is the lowest level of history storage, it is local to the current context,
 All interactions with entities take place in the environment of contexts. The root is the Island context, but subcontexts can be started from them. Changes are committed into the parent context, and if that parent is the Island, the changes are also committed to the persistent entities. The contexts always have an open Commit entity that holds all the information (a unique commit id, the Island id, the Actor using the context, etc.) When the changes are committed, this Commit entity is sent to the persistent entity storage, and will be attached to their history; the commit itself is also stored and holds all contained entity references. In this way, the Commit entity alone is able to recall all the changes entities in their actual versions.
 
 * **Advanced version management**   
-The core version management contains the most basic functionality: counting version number for entities, commit references and core commit information stored for each transaction. The advanced version has a richer API including diff and merge operations, creating milestones and planes. This last term needs a thorough explanation.
+The core version management contains the most basic functionality: counting version number for entities, commit references and core commit information stored for each transaction. The advanced version has a richer API including diff operations, creating milestones. This is the "server side", the history storage and versioned instance access service only.
+
+* **Path management**   
+This is a "tools-level" component for visualizing history and commit information, enables managing different versions, reviewing changes, commit information, merge versions, manage paths. Another extension on top of this should support planes (see plane-aware context), and make plane-related information visible on the history path and management user interface.
+
+## Plane-aware context
 
 All modern version control systems introduce the term "branch", that is a named "alternative version" of a part of the managed content. You can work freely on your branch, manage its content, and then you have to merge that branch into the common "head" version. This means on an abstract level, that you may have multiple named "planes" of an "alternative reality", and this is in contrast with different versions. If you have different A and B version of an entity (say and old and new service component), they all are public and known entities of the dust "world", your environment knows both A and B, and when a component C refers to them, it has to refer to A and B. However, if you have a local A1 version, component C still has to refer to A, but your environment should resolve it to your local A1, if you have selected "plane 1" to use instead of directly connecting to the dust world. As the version management becomes a global feature supporting any entity in the dust world, this extension must also be globally technically available in this way, for any entity - although there can be limitations in the type declaration, that a certain type must be global and not "branched" locally.
 
-* **Path management**   
-This is a "tools-level" component for visualizing history and commit information. The important 
 
 ## Workflow
 
