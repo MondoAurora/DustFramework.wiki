@@ -60,12 +60,11 @@ The history settings can be set in the aspect type as:
 
 When an entity is known to be history-aware, the update is checked on each commit. The history is saved if any of the aspect of mandatory or optional types change (so a committed change in a denied history type does not enter the entity history). Of course, the history-awareness is recursive: if a mandatory type requires other types to be present, their change also triggers history save.
 
-* **Undo**   
+* **Undo**    
 Undo is the lowest level of history storage, it is local to the current context, and independent from the entity history management: even if the entity is not versioned, its changes go into the undo buffer of the context, if it is set so. This buffer can be recalled as long as the context exists, but its content is cleared with the context disposal.
 
-* **Commit**  
- 
-* **Transaction**   
+* **Transaction, Commit**   
+All interactions with entities take place in the environment of contexts. The root is the Island context, but subcontexts can be started from them. Changes are committed into the parent context, and if that parent is the Island, the changes are also committed to the persistent entities. The contexts always have an open Commit entity that holds all the information (a unique commit id, the Island id, the Actor using the context, etc.) When the changes are committed, this Commit entity is sent to the persistent entity storage, and will be attached to their history; the commit itself is also stored and holds all contained entity references. In this way, the Commit entity alone is able to recall all the changes entities in their actual versions.
 
 * **Path management**   
 
