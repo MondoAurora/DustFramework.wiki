@@ -37,8 +37,8 @@ Dust supports using a bit limited C programming language for scripting by defaul
 
 The presumed limitations mean direct pointer arithmetic operations and the use of standard C libraries like file, memory, etc management, because you can't access the memory directly and you don't have the standard C runtime around you, those services are provided by other modules. On the other hand, you virtually have the same "generated codes" according to your type declarations (although they are only used for syntax checking and linking of your script).
 
-## Services
+## Services of the environment
 
-## Operation
+## Real life application
 
 It is most likely that you will use a hybrid approach when designing the final form of the algorithm implementation. If you want to make the algorithm backbone visible, you can have the workflow graph of the core operations; as long as they don't need serious speed optimization, running the core control structure in workflow is fine. Also, if you want to make some of your components configurable, like making the repetition count or wait time configurable, you can also use expression objects there that you can edit later in the workflow screen. Then, of course you should write the heart, the tricky and speedy part of your algorithm in C, compile and use the native binary.
