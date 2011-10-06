@@ -1,0 +1,2 @@
+The last step of solving a programming task, after you have collected or designed the types and connected them together to form the structure of your service, you have to implement the algorithms that will process the messages arriving to your aspects instances. That is, you read the content of the message, interact with other entities through the channels predefined in the type declaration, process any errors and return the control to the caller.
+
