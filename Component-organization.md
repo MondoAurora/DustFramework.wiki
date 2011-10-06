@@ -89,8 +89,8 @@ This module provides the types of the [[runtime environment]] workflow section (
 
 The workflow module is used in various components.
 
-* Grammar processing - a language description itself is a hierarchy of workflow objects, and the workflow interpreter is used to control them during parsing or generating a stream.
-* Script execution - but only responsible for executing the workflow object hierarchy that was previously built from the script source using the [[grammar]] component and the actual language description.
+* [[Grammar]] processing - a language description itself is a hierarchy of workflow objects, and the workflow interpreter is used to control them during parsing or generating a stream.
+* Script execution - as described in [[runtime environment]], responsible for executing the workflow object hierarchy that was previously built from the script source using the [[grammar]] component and the actual language description.
 * Task execution - as described in [[organizing communities]], the task components can be active: a template may generate new subtask instances under the running one, take optional actions depending on other tasks, etc. These processes can be managed by the workflow component.
 
 ## Grammar
