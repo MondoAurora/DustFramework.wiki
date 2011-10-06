@@ -21,6 +21,7 @@ This is a collection of basic ideas and concepts without direct programming impl
 * [[Type declaration]]
 * [[Accessing entities and values]]
 * [[Context]]
+* [[Runtime environment]]
 * [[Process flow]]
 * [[Channels]]
 * [[Stream handling]]
