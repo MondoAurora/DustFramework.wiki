@@ -81,10 +81,10 @@ The message entity instance that is being processed at the moment.
 Context variables are a bit strange because they are not used where they are declared. For example, the Actor component declares a currentActor context member of type Actor. This reference is resolved when deploying the Actor module, or later when the Actor initializes; but it is not used inside the Actor component, but anyone using the Actor module can access a currentActor entity instance. The value by default is what the original currentActor is set to, but along the call the process may change this setting, and it prevails as long as the context exists (through calls, the end of the current process and recalls in the  same Context).
 
 * **Context variables**     
-Your algorithm always 
+Your algorithm can create local variables
 
 * **Filtered custom search**     
-Any aspect can refer to other entities (children, service providers, etc.). You can follow these references starting from an already known aspect, to reach new ones.
+If you have access to a specific Type, 
 
 ### Actions
 
