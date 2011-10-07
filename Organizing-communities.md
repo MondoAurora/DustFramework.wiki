@@ -51,7 +51,7 @@ So, you can only work on "leaf" tasks. A leaf task is special in other aspects a
 
 ### Description
 
-A formatted text optionally with internal anchors and links, or dynamically loadable references to other texts. The latter lets you see several members' work in the same document while letting them work alone on their own segment. Each task has one actor responsible for managing the description, while others can suggest modifications to its sections. The changes are version controlled, you can see the history, compare or revert changes.
+A formatted text optionally with internal anchors and links, or dynamically loadable references to other texts. The latter lets you see several members' work in the same document while letting them work alone on their own segment. Each task has one actor responsible for managing the description, while others can suggest modifications to its sections. The changes are version controlled, you can see the history, compare or revert changes - using the History component.
 
 The description, using the fact that it is just another CHI object, can contain input fields that has to be filled along the completion of the task. The easiest form of this is a check list to be ticked, but a school test or an application form seems to perfectly fit the concept: filling it is a task (a subtask of the application), sometimes has limited time, etc.
 
@@ -87,8 +87,13 @@ Runnable tasks can be
 
 The more complex continuous task operation is interesting: they mean that the task does not stop, but regularly generates new tasks using templates, so here the source reference is used runtime. The actual "continuous tasks instance" represents that task assigned to a certain group of actors, and regularly creates new tasks according to its settings. Thus it contains several Single task references, the real executing or executed subtasks: the history of this particular continuous task instance. The parent continuous template on the other hand, contains the declaration of the subtasks and their timing, and those subtasks are "stamped" into the running continuous child task. In this way, if you change a template, you change the ongoing operation of all the running instances from that point of time; but of course you can "rebase" all or some of them by cloning the current version and modifying the parent template references to the duplicate for those that you do not want to change.
 
-*Strange, this operation seems quite similar to that of a version management system and initiates the question of merging, branching, joining task declarations. This seems to require another dust component: the History, which is a kind of version control path management and undo environment on entity level. Gosh, I will never end this planning phase!    
-On the other hand, the life cycle terms (constants, templates, repetition) are mirrored in Grammar, like the task tree could be a kind of Grammar describing the required operation process, just like a source code describes an algorithm. Is task tree actually a kind of Grammar "Structure"? A running task is actually "interpreted" in its running environment, the task instances are invoked duplicates from the grammar as a template.*
+### Automatic tasks
+
+Important: tasks can also be automatic: a task without an Actor but having a process in the task. They are automatic checks, and they optionally start new tasks from templates which may have Actors again. This may be:
+
+* deadline check for a manual task (and creating a higher level warning task on a missing result)
+* content check on a finished task (and starting content-dependent response tasks in case of any problem found)
+* automatic check of external events and measurements (and starting counteractions if needed)
 
 ## Actor
 
@@ -148,3 +153,10 @@ along the way.
 
 Okay, how should this whole stuff work in practice?
 
+### A living book of instructions
+
+A continuous task of managing a heating system requires a regular survey of the machinery. 
+
+This is a single subtask generated every morning, having a checklist. An automated supervisor task controls this task, and if the checklist is not ready until a deadline, a higher level administrator gets a task that (s)he should check why the survey is not finished. When the survey is ready, an automatic task checks it, and if there is any problem, the assigned subtasks are started, and the team should handle the situation reported on the survey. Furthermore, the top managing task also contains regular automatic check of the different meters in the building, and on any problematic result it also starts the proper subtasks.
+
+In this way, the creators of any complex systems can also design and implement the maintenance processes not only via a book of instructions, safety measures and crisis intervention, but with a fully detailed, tested task hierarchy that can even be refined later on centrally and updated, tested, trained in all user environments.
