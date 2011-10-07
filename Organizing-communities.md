@@ -155,6 +155,32 @@ along the way.
 
 Okay, how should this whole stuff work in practice?
 
+### Starting an organization
+
+Some people decides to create a local, partially self-sustaining community. They have heard about dust framework community support, so they give it a try. First of all, they enter the dust main portal, where they find an option to start a local community. This instructs them to give a short description of their aims, location, and as they are not known Actors yet, register themselves. This creates identified entities in the system for each member, provides a self registration interface where they can fill in their personal data (although they are not yet Persons); and also creates a task in dust, assigned to a community support circle. They assign the task to an admin, who then calls the contact person of the new circle for managing the details. 
+
+A personal meeting soon afterwards is taken place, where the identities are verified, and the new dust Actors are created for the members (this is the only time when direct contact is mandatory, the verifying admin is personally responsible for the validity and uniqueness of the Actors).
+
+The new actors (maybe right after registration) are already entitled to create the new circle (by a single action of transforming the previous circle request to a real one). This automatically creates the first complex task to the circle, which contains instructions and optional subtasks that guides the community through the fist steps of forming the circle, create the main goals and roles, offers several starting tasks that they can take, provides access to tons of other community tasks that other communities have created and used. This is like using a very complex wizard.
+
+This community wants to be self sustaining. This affects water, food, sewage, energy, basic services like clothing, cooking, tools repairing, furniture, etc. For each area there are task templates: what skills are needed, what experiences are collected by other communities in different Locations. When they select food, the tasks pop up where they can survey the resources: amount and quality of the land usable for agriculture, its current state, etc. They can browse other communities with similar abilities: how they started their operation, how they use their land and organize farming. They take the examples, perhaps clone the first tasks of land preparation and plant selection for experimental farming. They also organize the compost collection from the first moment, including compost toilets (that also severely reduce the water needs of the community); water supply (collection of the rain). And so on...
+
+Of course there are areas where the external help is required: agricultural experts, doctors, heavy machinery. These are resources that the community may not have, and it would not be reasonable to own, because it would not be efficiently used. However, other communities may have these resources, and this community also have some experts and machinery that they can't efficiently use. The Actors of all the circles publish their talents, and super-circles are formed from these special Actors and Resources, and are shared among the communities - and if the locality is important and a group of circles need, and as a super-circle would efficiently use them, they together organize it: "buy" a machine or ask the Actor to come.
+
+Of course, at start there are no living examples, only some Actors, no experience, etc., so the start will not be easy, there will be conflicts and failures. From these problems we should improve the organization components to be more effective in resolving the conflicts and extract the truly valuable patterns that can be reused later. This environment should evolve an almost perfect tool set for extracting experience and reusing knowledge, so I suppose there will be no more efficient way for organization, and this soon will be visible for all participants, shorting the learning and accommodation circles and make using this system a true help in forming communities without the monetary, political and legal control. 
+
+The first aim is to create partially self sustaining communities. This means that the members will try to save time for working on their common needs and aims, and less for money to pay for external services. These are naturally essential, but we seriously overuse them. If the community has the motivation to be more independent, it also has the motivation to reduce the consumption of external services like electricity, fuel, water, food - or replace them with local sources. This saves time of the members to work for the community instead of working for money to pay for the consumption.
+
+* almost 100% independence on food; 
+* serious decrease in transportation needs; 
+* radical decrease is unemployment and aid-dependency as the basic survival needs becomes  mostly available for the members of the community;
+* as the energy becomes a visible common dependency, the gas/electricity bill is not a personal but a common problem, and solutions will be derived (more proper insulation, efficient heating systems, or even public shelters for the winter for those whose houses can't be efficiently modified to low energy profile)
+* the same happens with agriculture. Instead of external machinery and heavy chemicals we will have "cheap workforce" again. Remember: this makes Chinese sunflower seeds so cheap that they can travel thousands of kilometers and still be sold cheaper than the local product! We will respect the soil again, and use the results of real advancements on that field, work for our food again on our land.
+
+The list goes on long even for a "partial self sustaining community", and will hopefully prove that in order to organize our society it is not inevitable to use the fundamentally corrupt monetary control system, and all those countermeasures that tries to keep it in a hypothetical balance. This will help going on: having super-circles with enough spare resources for keeping up the higher results of our civilization: education, medicine, technology, culture, religions, etc. (but of course, reducing and re-targeting them to the *real* needs instead of the financial profit).
+
+*I would like this to come true.*
+
 ### A living book of instructions
 
 A continuous task of managing a heating system requires a regular survey of the machinery. 
