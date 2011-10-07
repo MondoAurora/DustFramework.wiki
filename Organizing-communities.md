@@ -36,7 +36,7 @@ Important videos from [Randy Pausch](http://www.youtube.com/watch?v=oTugjssqOT0)
 
 ## Task
 
-Whatever you want to do, it is better to have a plan. Not because that plan must be carried out word by word (citizens of ex socialist countries have tons of jokes about this), but because making the plan requires thinking ahead, and each little thing that is not found out and organized in the last moment is a gain. At least, have a plan to at least have something to divert from - but here I am looking for a more useful solution: help forming the best plan before start (and let change them even later), create a task hierarchy, assign resources and responsible people to them, etc.
+Whatever you want to do, it is better to have a plan. Not because that plan must be carried out word by word (citizens of ex socialist countries have tons of jokes about this), but because making the plan requires thinking ahead, and each little thing that is not found out and organized in the last moment is a gain. At least, have a plan to at least have something to divert from - but here I am looking for a more useful solution: find the most efficient way to form the best plan before start (and let change them even later), create a task hierarchy, assign resources and responsible people to them, etc.
 
 ### The task tree
 
