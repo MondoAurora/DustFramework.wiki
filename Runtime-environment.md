@@ -43,7 +43,8 @@ Or in other words: what is the absolute minimum of required services that enable
 
 Remember: your algorithm always run when an aspect instance has received a message, another entity, and you declared that you have this algorithm to respond to that message. There is no mandatory useless codes like "main", or "the root frame", etc. They only exist because the core structure of the application is stored within the source code using programming language tools. In dust, there is no "application", and the structure of your service lives in an external configuration, even if sometimes you generate source code from it and compile to a specific platform. 
 
-So again: your algorithm responds to an external event channeled to a specific aspect instance - here you enter the game, and see what is there around you. Or first, as perhaps more importantly: **what is NOT there around your algorithm?**    
+So again: your algorithm responds to an external event channeled to a specific aspect instance - here you enter the game, and see what is there around you. Or first, as perhaps more importantly: **what is NOT there around your algorithm?**
+
 In a traditional programming environment today, you can see 
 
 * **other components** in the level of the programming language, by including their headers and getting entry points either through static APIs, constructed new objects, or having a framework do this for you (like Java Spring).     
@@ -52,6 +53,8 @@ Here you don't have such compile-time connections to other components. Dust gene
 Here you don't see the machine because I suppose you really don't care about that. Java had shown that you don't need to access and manage the memory, you can do fine with having variables only; you don't need a file system, just a stream to read or write, etc. Services that you have requested when you have declared your type or algorithm, and that were connected to other entity instances when someone deployed, connected your service to an island or to another service.
 * **the runtime** like threads, type information, binary management.     
 You may have them as anything else: if you requested them in the declaration, but not by default.
+
+Instead of this, you can see or reach to other components in the following modes and ways:
 
 ### Persistent
 
