@@ -39,6 +39,42 @@ The presumed limitations mean direct pointer arithmetic operations and the use o
 
 ## Services of the environment
 
+Or in other words: what is the absolute minimum of required services that enables you, a programmer, to do anything you want, transparently among the different algorithm implementation methods.
+
+Remember: your algorithm always run when an aspect instance has received a message, another entity, and you declared that you have this algorithm to respond to that message. There is no mandatory useless codes like "main", or "the root frame", etc. They only exist because the core structure of the application is stored within the source code using programming language tools. In dust, there is no "application", and the structure of your service lives in an external configuration, even if sometimes you generate source code from it and compile to a specific platform. 
+
+So again: your algorithm responds to an external event channeled to a specific aspect instance - here you enter the game, and see what is there around you. Or first, as perhaps more importantly: **what is NOT there around your algorithm?**    
+In a traditional programming environment today, you can see 
+
+* **other components** in the level of the programming language, by including their headers and getting entry points either through static APIs, constructed new objects, or having a framework do this for you (like Java Spring).     
+Here you don't have such compile-time connections to other components. Dust generates the same kind of sources for your own and others components, containing constants that you can use to refer to such elements when you call dust API functions.
+* **the machine** as provided to you through standard language elements (like the memory, file system, etc), which is served by the language runtime connected to the operating system.     
+Here you don't see the machine because I suppose you really don't care about that. Java had shown that you don't need to access and manage the memory, you can do fine with having variables only; you don't need a file system, just a stream to read or write, etc. Services that you have requested when you have declared your type or algorithm, and that were connected to other entity instances when someone deployed, connected your service to an island or to another service.
+* **the runtime** like threads, type information, binary management.     
+You may have them as anything else: if you requested them in the declaration, but not by default.
+
+### Persistent
+
+* **Self**     
+Your algorithm always run when an aspect instance has received a message, another entity, and you declared that you have this algorithm to respond to that message. 
+
+* **Neighbours**     
+Your
+
+* **Neighbours**     
+Your
+
+### Temporal
+
+* **Message**     
+Your algorithm always 
+
+* **Context**     
+Your algorithm always 
+
+* **Context variables**     
+Your algorithm always 
+
 ## Real life application
 
 It is most likely that you will use a hybrid approach when designing the final form of the algorithm implementation. If you want to make the algorithm backbone visible, you can have the workflow graph of the core operations; as long as they don't need serious speed optimization, running the core control structure in workflow is fine. Also, if you want to make some of your components configurable, like making the repetition count or wait time configurable, you can also use expression objects there that you can edit later in the workflow screen. Then, of course you should write the heart, the tricky and speedy part of your algorithm in C, compile and use the native binary.
