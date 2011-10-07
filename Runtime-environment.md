@@ -58,25 +58,46 @@ Instead of this, you can see or reach to other components in the following modes
 
 ### Persistent
 
+Persistent references are "always there", and are linked to the current aspect to which the message has arrived.
+
 * **Self**     
-Your algorithm always run when an aspect instance has received a message, another entity, and you declared that you have this algorithm to respond to that message. 
+This is the closest data structure: the target aspect instance to which your algorithm belongs to, the "this" pointer in dust.
 
 * **Neighbours**     
-Your
+Your "self" aspect belongs to an entity, and there may be several other aspects in the same entity besides your aspect. Those are your neighbors. You can directly access those neighbors that you declared as "required" or "used" (the difference is that "used" neighbors are optional, but you want to communicate with them sometimes if they exist, while the entity instance is invalid if all the required aspects of all the aspects are not there). For these neighbor types dust generates the same set of source codes as to your own type.    
+However, you can access all the other neighbors in a more complex way: you have to "use" the type management component, through which you can theoretically query all information of all the neighbors (security management can limit your access).
 
-* **Neighbours**     
-Your
+* **Referred entities**     
+Any aspect can refer to other entities (children, service providers, etc.). You can follow these references starting from an already known aspect, to reach new ones.
 
 ### Temporal
 
-* **Message**     
-Your algorithm always 
+The temporal section of the environment is related to the call, and lives until the call is processed.
 
-* **Context**     
-Your algorithm always 
+* **Message**     
+The message entity instance that is being processed at the moment.
+
+* **Context imported**     
+Context variables are a bit strange because they are not used where they are declared. For example, the Actor component declares a currentActor context member of type Actor. This reference is resolved when deploying the Actor module, or later when the Actor initializes; but it is not used inside the Actor component, but anyone using the Actor module can access a currentActor entity instance. The value by default is what the original currentActor is set to, but along the call the process may change this setting, and it prevails as long as the context exists (through calls, the end of the current process and recalls in the  same Context).
 
 * **Context variables**     
 Your algorithm always 
+
+* **Filtered custom search**     
+Any aspect can refer to other entities (children, service providers, etc.). You can follow these references starting from an already known aspect, to reach new ones.
+
+### Actions
+
+* **Declare local (stack) variables**     
+
+* **Get and set field values from/to local variables**     
+
+* **Build and send messages**     
+
+* **Process errors**     
+
+* **Modify reference network**     
+
 
 ## Real life application
 
