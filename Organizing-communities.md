@@ -95,6 +95,8 @@ Important: tasks can also be automatic: a task without an Actor but having a pro
 * content check on a finished task (and starting content-dependent response tasks in case of any problem found)
 * automatic check of external events and measurements (and starting counteractions if needed)
 
+These automatic tasks are algorithms that can be implemented using any of the tools described in the [[runtime environment]] section.
+
 ## Actor
 
 The Actor term is assigned to an identifiable entity (an entity in the outer world that can be identified: a pet with an RFID chip, a person with an uid/password, retina scan, etc., who is active: you want to assign rights to access to certain data or operation), who can have a responsibility in certain tasks and can communicate independently through the system. I don't think this is the moment where we should decide if the dolphins or some monkeys are actors, but I am sure that locking this feature to human beings would not be adequate planning in the long term. For example the human being can die some day, but should remain in the system as an actor.
