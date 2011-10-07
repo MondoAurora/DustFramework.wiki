@@ -19,6 +19,7 @@ Dust development module generates source codes for the target implementation lan
 ### Workflow objects
 
 When you design an algorithm, you create a graph with operation nodes and paths among them. Naturally, if you have a proper runtime environment and executor components behind the nodes, the algorithm graph can be executed. This is what the workflow objects do. These objects cover
+
 * the very narrow dust native API: invoking "object" entities, sending them commands entities, accepting incoming messages, creating temporal named variables
 * expression invocation for evaluating conditional elements
 * control structures (series, repetition, switch, optional)
