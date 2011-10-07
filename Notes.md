@@ -4,4 +4,4 @@ The wiki is not the best tool for this task - I would need a kind of MindMap, bu
 
 I also should add "index words", that will have an explanation and should be searched along the text. The found instances may be extended with a reference to the index automatically, which can later be turned off.
 
-The structure is in fact the same as Notes (mentioned in [[organizing communities]] - Messages). I should treat flow text as a hierarchical structure of notes that happen to be in the current order, but reorganizing the text is just changing the note tree. Those index words are terms related to the note content.
+The structure is in fact the same as Notes (mentioned in [[organizing communities]] - Messages). I should treat flow text as a hierarchical structure of notes that happen to be in the current order, but reorganizing the text is just changing the note tree. Those index words are terms related to the note content. However, in a floating text, the header should not be handled as the "unique note header" because that text is context-related. Notes in the flowing text have generated default ids based on the subnote path, just like an LDAP node.
