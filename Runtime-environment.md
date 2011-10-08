@@ -114,11 +114,25 @@ The other kind of drivers is when the algorithm is not hardware, but external so
 A very important note: *the type scheme of a driver level component is private*, no other components can include and use them. (Alternative idea: perhaps a domain can use it, and in this way you can create a "Windows controller" that collects all Windows related drivers (mouse, keyboard, monitor, ...) in the driver layer and provide a collected control panel for dust Windows drivers. But, perhaps this is not required, because the driver itself can contain CHI declarations and let the user manage any hyper-specific settings on a generic control panel that just collects and displays these CHI instances...)
 The only way for a driver layer component to communicate with its environment is implementing types declared in the kernel or user layer.
 
+If you have a special hardware that requires very low (like interrupt-level) communication, and the service do not fit to the kernel, then you should declare a Unit covering the service in trusted or untrusted user level, and create your own driver to push under the kernel of your Island (so you can use hardware level coding) that implements that unit. Then you can write the components that use your hardware.
+
 ### Kernel
+
+The kernel is a separate "connector" layer. It contains all the required declarations of hardware components to let any dust component use the services of the current hardware environment (but in a most generic way, so you don't know that you actually read a keyboard, but only that characters fall out of a channel one by one; you don't know a mouse, but a changing Location with sudden Actions of different kind). Kernel also contains types and algorithms that are required for this communication. 
+
+Kernel codes (as far as I see now) should be "dust C" codes, can be interpreted as well, although the compilation is a must, because the kernel needs itself (type management,  process control, etc. and some of the drivers) to start up - so they exist in a compiled binary form in all dust applications.
+
+Being on kernel level means extra access to different components: those driver and management entities that are absolutely required for solid running of the system. These are like the thread, interrupt, memory, ... - only kernel level codes can manipulate these elements. Some of the processor architectures support hardware level protection against such operations, and this can be harvested by a specific protection scheme implementation.
 
 ### Trusted
 
+Trusted algorithms go through a check on source level, are compiled to binary and published in this way, and perhaps also checked on island level that they are not manipulated. They also seriously consider data protection (like never sending sensitive data through external channels, only the local terminal can see them; checking all data thoroughly before acceptance, not relying on external validation, etc).
+
+Trusted algorithms therefore have a higher level access to data and commands from them are accepted with lighter checking. They are also "dust C" codes, can be interpreted.
+
 ### Untrusted
+
+Untrusted algorithms are not checked "dust C" codes in either binary or interpreted form, and algorithms given as workflow components. These codes may contain accidental or malicious errors, so they should be handled with care, in the same way as direct user commands would be treated.
 
 ## Real life application
 
