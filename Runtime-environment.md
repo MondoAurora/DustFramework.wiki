@@ -38,16 +38,6 @@ Dust supports using a bit limited C programming language for scripting by defaul
 
 The presumed limitations mean direct pointer arithmetic operations and the use of standard C libraries like file, memory, etc management, because you can't access the memory directly and you don't have the standard C runtime around you, those services are provided by other modules. On the other hand, you virtually have the same "generated codes" according to your type declarations (although they are only used for syntax checking and linking of your script).
 
-## Levels
-
-### Driver
-
-### Kernel
-
-### Trusted
-
-### Untrusted
-
 ## Services of the environment
 
 Or in other words: what is the absolute minimum of required services that enables you, a programmer, to do anything you want, transparently among the different algorithm implementation methods.
@@ -109,6 +99,26 @@ If you have access to a specific Type,
 
 * **Modify reference network**     
 
+## System layers
+
+The above list is quite strict, and applies to almost all algorithm implementations, but of course there are exceptions for those cases where the service implementation requires them. The access level depends on what system layer your service belongs to.
+
+### Driver
+
+The driver is a component that connects a particular hardware component into the system by implementing a kernel type definition (like memory, interrupt, thread management, peripheral control). This layer is "hard", there is no place for slow speed and coding limitation, direct memory and I/O access is a must, sometimes direct assembly coding on the target processor is required or more beneficial. 
+
+Drivers accumulate the nastiest but absolutely necessary part of any system: they have environment dependent, binary-only algorithm implementations that can't even be interpreted by the dust C interpreter. The driver layer is **below** the kernel in this sense.
+
+The other kind of drivers is when the algorithm is not hardware, but external software dependent, like a database driver. From the system viewpoint, this is another persistence service with database and operating system specific settings. The code depends both on the containing operating system (it has to load the linked database library), and on the library implementation itself, with all of its burdens: it has to be re-coded for multiple OS and DB environments. Naturally, the amount of extra work can be limited by careful internal code design, but this is the level where dust can't help and you are on your own.
+
+A very important note: *the type scheme of a driver level component is private*, no other components can include and use them. (Alternative idea: perhaps a domain can use it, and in this way you can create a "Windows controller" that collects all Windows related drivers (mouse, keyboard, monitor, ...) in the driver layer and provide a collected control panel for dust Windows drivers. But, perhaps this is not required, because the driver itself can contain CHI declarations and let the user manage any hyper-specific settings on a generic control panel that just collects and displays these CHI instances...)
+The only way for a driver layer component to communicate with its environment is implementing types declared in the kernel or user layer.
+
+### Kernel
+
+### Trusted
+
+### Untrusted
 
 ## Real life application
 
