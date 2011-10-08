@@ -38,6 +38,16 @@ Dust supports using a bit limited C programming language for scripting by defaul
 
 The presumed limitations mean direct pointer arithmetic operations and the use of standard C libraries like file, memory, etc management, because you can't access the memory directly and you don't have the standard C runtime around you, those services are provided by other modules. On the other hand, you virtually have the same "generated codes" according to your type declarations (although they are only used for syntax checking and linking of your script).
 
+## Levels
+
+### Driver
+
+### Kernel
+
+### Trusted
+
+### Untrusted
+
 ## Services of the environment
 
 Or in other words: what is the absolute minimum of required services that enables you, a programmer, to do anything you want, transparently among the different algorithm implementation methods.
