@@ -71,21 +71,27 @@ However, you can access all the other neighbors in a more complex way: you have 
 * **Referred entities**     
 Any aspect can refer to other entities (children, service providers, etc.). You can follow these references starting from an already known aspect, to reach new ones.
 
+* **Working data**     
+There are working data related to the algorithm implementation. This can either be generic work buffers like coordinate arrays for a graphical display, or byte buffers for media stream manipulations, their aim is to speed up complex operations by skipping using the dust API.     
+*The importance of this feature is quite limited. In C, if you want a variable length buffer (collections or strings), you should have to write complex codes - or use driver-level collection components. The same applies to graphics or media stream manipulation drivers... However, having an internal, reorganized and optimized collection for a specific task can be a real need.*     
+One important thing: the working data is private to your message processing algorithm, it is related to the actual implementation. This is why it is *not* declared in any way, it is in your source code or algorithm declaration structure, and used there: it is equivalent to the private data members in an Object Oriented class definition.
+
 ### Temporal
 
 The temporal section of the environment is related to the call, and lives until the call is processed.
 
 * **Message**     
-The message entity instance that is being processed at the moment.
+The message entity instance that is being processed at the moment. It only contains incoming information, because your algorithm does not respond to the caller by returning something or modifying the message content, but through sending data back to the caller through the response channel. 
 
 * **Context imported**     
 Context variables are a bit strange because they are not used where they are declared. For example, the Actor component declares a currentActor context member of type Actor. This reference is resolved when deploying the Actor module, or later when the Actor initializes; but it is not used inside the Actor component, but anyone using the Actor module can access a currentActor entity instance. The value by default is what the original currentActor is set to, but along the call the process may change this setting, and it prevails as long as the context exists (through calls, the end of the current process and recalls in the  same Context).
 
 * **Context variables**     
-Your algorithm can create local variables
+Your algorithm can create local variables for temporal use. You have to note
 
-* **Filtered custom search**     
-If you have access to a specific Type, 
+* **Local variables**     
+Your algorithm can create local variables for temporal use. You have to note
+
 
 ### Actions
 
