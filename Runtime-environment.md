@@ -38,6 +38,20 @@ Dust supports using a bit limited C programming language for scripting by defaul
 
 The presumed limitations mean direct pointer arithmetic operations and the use of standard C libraries like file, memory, etc management, because you can't access the memory directly and you don't have the standard C runtime around you, those services are provided by other modules. On the other hand, you virtually have the same "generated codes" according to your type declarations (although they are only used for syntax checking and linking of your script).
 
+## Data environment
+
+As you know, 'program = algorithm + data' - now when you implement an algorithm, where do data come from?
+
+In a traditional programming environment, the data is in your program code, you or the compiler / runtime environment allocates memory to store it, and if that is has persistent content, you "load" it from a storage. The data item lifecycle depends on your code. 
+
+* If you allocate it within your function as a local variable, it will live as long as the control is in your code, on the stack. You may pass its address down to a called function, and let it change its content; but if that code stores the address, it will become invalid when you return from your code. 
+* You can create "static" variables that live as long as your application runs, and can be used to "safely" store information. However, you can't put everything in static areas, because your code should not allocate ALL the memory for all the time that it needs temporarily when executing a task. Static variables are also nasty in a multi-threading environment, when you code runs and may access (read or write) the same data parallel at the same time.
+* You can allocate dynamic memory, so it is on the heap instead of the stack and is not released automatically - so you can pass and store it anywhere, but you have to know about is and release later if you don't want to use up all the memory of the system. This is what a reference counting memory manager, or a runtime protected memory scheme (like Java) does for you.
+* In the Object Oriented model, your algorithm is connected to a specific data instance, and so you can have working data connected to your data instance. This is like having a static content assigned to the context of a data structure - with the same problems: it does not solve the synchronization problems.
+* There are other interesting contexts, like current threads and "thread local" variables, sessions and session variables, etc. There is support for those contexts as well, either by extending the actual programming language, as a utility of the current runtime (like J2EE), or within the application framework (like Spring). These extensions sometimes are in conflict, and you may have different utilities supporting the same (like session) context. This can be managed as long as you control the whole development, but you may have to use a utility that uses another context support, and this may cause strange situations.
+* Finally, there is the "external context" of those data instances that do not belong to your environment, their lifecycle is beyond your program: the persistent data. They sometimes are managed outside your environment (like a consistency check involves information that you do not even know about), but you have to load and save them together in a transaction, which is very hard to support.
+
+
 ## Services of the environment
 
 Or in other words: what is the absolute minimum of required services that enables you, a programmer, to do anything you want, transparently among the different algorithm implementation methods.
