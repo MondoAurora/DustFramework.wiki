@@ -93,9 +93,15 @@ There are "package protected messages" in which you can provide external tempora
 
 This is what your algorithm reaches from the global environment by following the references in their "self" entity, the message, the shared call context, or directly searching the dust world. Such entities have a totally independent lifecycle from your algorithm; they are invoked into your context and released when you leave, and that is managed above your algorithm on [[context]] level.
 
+### Response
+
+The channel structure makes the whole backward communication more like exception handling and not "normal" function calls: the messages are sent without return values, but they might send different kinds of information packets backwards as they go. The response relay settings apply here: when you send a message, you must provide the list of types that you would like to handle in your environment. Those will be channeled to you, all the rest will go back to your caller's response channel. Of course, you may process some of the responses relayed to you, and send them or others calculated from them back to the your caller.
+
 ## Services of the environment
 
-Or in other words: what is the absolute minimum of required services that enables you, a programmer, to do anything you want, transparently among the different algorithm implementation methods.
+Or in other words: what is the absolute minimum of required services that enables you, a programmer, to do anything you want, transparently among the different algorithm implementation methods. Implementation note: the service layer in an object oriented environment must be available through a "wrapper" object, which is declared as an interface in the dust API; the framework creates its derived instance and set as a final member in the business logic class of the component. In this way the dust implementation may differ, because the client class is not derived from it; the code can use all the services but cannot change the access point. However, there might be util functions and you should not pass the environment all the way, so the current context must be available through static functions (based on local Thread-based information). 
+
+The latter applies to not object oriented environments: the whole API must be available through static functions that should "know" the current context somehow. Giving the context information out as call parameters would allow errors by passing wrong context parameters to other functions.
 
 Remember: your algorithm always run when an aspect instance has received a message, another entity, and you declared that you have this algorithm to respond to that message. There is no mandatory useless codes like "main", or "the root frame", etc. They only exist because the core structure of the application is stored within the source code using programming language tools. In dust, there is no "application", and the structure of your service lives in an external configuration, even if sometimes you generate source code from it and compile to a specific platform. 
 
