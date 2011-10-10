@@ -6,7 +6,7 @@ My intention is not to "sell" this idea, but to organize my thoughts, because I 
 
 ## So, what's all this about?
 
-I have realized that all along my almost 20 years spent with programming, I have been seeking for the answer to a seemingly obvious question: [[what is programming]]? I am not sure how much you have thought about it, but it may worth checking my view. Especially if you want to understand the rest...
+I have realized that all these years spent with programming, I have been seeking for the answer to a seemingly obvious question: [[what is programming]]? I am not sure how much you have thought about it, but it may worth checking my view. Especially if you want to understand the rest...
 
 Based on this, I started to realize [[what is wrong with programming]]? Since I started, all the aspects of programming have grown at incredible speed - but I don't see the real benefit of that development. We still solve the same problems, still moan about the slow machines and the lack of resources. However, to keep the balance, I am also happy to collect [[what is good in programming]].
 
