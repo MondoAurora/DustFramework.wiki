@@ -86,11 +86,12 @@ The call context provides a strictly configuration-based connection among the co
 Shared reference means that a certain type declares a member reference to an entity. This reference should be resolved to a proper instance during deployment or the initialization phase, and this instance can be accessed by referring to this shared member. However, some of these references can be modified along the call, and the ongoing part of the call will use this other value instead of the original one. For example: the Actor component has a shared currentActor reference, who is the actual logged in user. This information is accessible all along the call for access control processes - but can't be changed. However, a scheduled process can run in the name of an Actor, so in that context the Scheduler can set this currentActor (independently from the system's default actor). On the other hand, the Locale component has a currentLocale that controls character encoding and resource languages. At a certain point, your code can change this locale to another (for example sending localized messages to people using the template in their preferred language). At this point, each message generation will update the currentLocale to the target person.
 
 * **Parameter**    
-*It was tempting to create other "context" parameters that is shared around other components, but a shared call level visibility would mean the called to look "up" to the caller; while the downward direction is just the same as a normal call parameter. So as far as I see now: there is **no such context parameter**, but the message content. I hope this really will be enough.*
+*It was tempting to create other "context" parameters that is shared around other components, but a shared call level visibility would mean the called to look "up" to the caller; while the downward direction is just the same as a normal call parameter. So as far as I see now: there is **no such context parameter**, but the message content. I hope this really will be enough.*     
+There are "package protected messages" in which you can provide external temporal, calculated information to the called method, which contains private implementation knowledge of your component. In this way, you can do a longer preparation before sending the same message to multiple recipients, and they can use that information without calculating the same information on each call.
 
 ### External
 
-
+This is what your algorithm reaches from the global environment by following the references in their "self" entity, the message, the shared call context, or directly searching the dust world. Such entities have a totally independent lifecycle from your algorithm; they are invoked into your context and released when you leave, and that is managed above your algorithm on [[context]] level.
 
 ## Services of the environment
 
