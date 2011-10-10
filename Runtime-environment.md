@@ -42,6 +42,8 @@ The presumed limitations mean direct pointer arithmetic operations and the use o
 
 As you know, 'program = algorithm + data' - now when you implement an algorithm, where do data come from?
 
+### Traditional approach
+
 In a traditional programming environment, the data is in your program code, you or the compiler / runtime environment allocates memory to store it, and if that is has persistent content, you "load" it from a storage. The data item lifecycle depends on your code. 
 
 * If you allocate it within your function as a local variable, it will live as long as the control is in your code, on the stack. You may pass its address down to a called function, and let it change its content; but if that code stores the address, it will become invalid when you return from your code. 
@@ -50,6 +52,25 @@ In a traditional programming environment, the data is in your program code, you 
 * In the Object Oriented model, your algorithm is connected to a specific data instance, and so you can have working data connected to your data instance. This is like having a static content assigned to the context of a data structure - with the same problems: it does not solve the synchronization problems.
 * There are other interesting contexts, like current threads and "thread local" variables, sessions and session variables, etc. There is support for those contexts as well, either by extending the actual programming language, as a utility of the current runtime (like J2EE), or within the application framework (like Spring). These extensions sometimes are in conflict, and you may have different utilities supporting the same (like session) context. This can be managed as long as you control the whole development, but you may have to use a utility that uses another context support, and this may cause strange situations.
 * Finally, there is the "external context" of those data instances that do not belong to your environment, their lifecycle is beyond your program: the persistent data. They sometimes are managed outside your environment (like a consistency check involves information that you do not even know about), but you have to load and save them together in a transaction, which is very hard to support.
+
+### Dust basics
+
+Dust goes back to the most primitive question: why do you write an algorithm?
+
+The answer is quite simple: something has happened in the outside world, that you requested to be notified about, and that notification has arrived. Now you have to react to that change. To do this, you have to 
+
+* check your own data content and the message;
+* optionally contact to other entities, read some of their data too; and perhaps send them messages that they should answer and you need that answer to decide what to do;
+* make the decision and do the actions: change your own data; send commands to other entities or (in the case of a driver component) do something directly in the environment (seek and block load on a hard drive, issue OpenGL commands, instruct the audio hardware to emit sound, etc.)
+
+A fundamental difference between the traditional and dust approach is that in the traditional way the algorithm structure is fully coded: you write a function (with the local variables), call other functions and process their response - while in dust you send the messages and your work is done in the current environment; you will get other messages with the response, starting a new function, where you don't have the original 'local' variables of the caller function. Of course, your current response to the original call will probably be produced in those 'callback' functions. This creates an intermediate layer between the local ('stack') and the global ('member' or 'static') context: the call context, which belongs to the current call, evidently thread-local (but may be passed between actual running threads) and 
+
+### Local
+
+### Call / Context
+
+### External
+
 
 
 ## Services of the environment
