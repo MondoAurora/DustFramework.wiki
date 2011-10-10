@@ -89,9 +89,24 @@ Shared reference means that a certain type declares a member reference to an ent
 *It was tempting to create other "context" parameters that is shared around other components, but a shared call level visibility would mean the called to look "up" to the caller; while the downward direction is just the same as a normal call parameter. So as far as I see now: there is **no such context parameter**, but the message content. I hope this really will be enough.*     
 There are "package protected messages" in which you can provide external temporal, calculated information to the called method, which contains private implementation knowledge of your component. In this way, you can do a longer preparation before sending the same message to multiple recipients, and they can use that information without calculating the same information on each call.
 
-### External
+### Persistent
 
-This is what your algorithm reaches from the global environment by following the references in their "self" entity, the message, the shared call context, or directly searching the dust world. Such entities have a totally independent lifecycle from your algorithm; they are invoked into your context and released when you leave, and that is managed above your algorithm on [[context]] level.
+This is what your algorithm reaches from the global environment by following the references in their "self" entity, the message, the shared call context, or directly searching the dust world. Such entities have a totally independent lifecycle from your algorithm; they are invoked into your context and released when you leave, and that is managed above your algorithm on [[context]] level. Persistent references are "always there", and are linked to the current aspect to which the message has arrived.
+
+* **Self**     
+This is the closest data structure: the target aspect instance to which your algorithm belongs to, the "this" pointer in dust.
+
+* **Neighbours**     
+Your "self" aspect belongs to an entity, and there may be several other aspects in the same entity besides your aspect. Those are your neighbors. You can directly access those neighbors that you declared as "required" or "used" (the difference is that "used" neighbors are optional, but you want to communicate with them sometimes if they exist, while the entity instance is invalid if all the required aspects of all the aspects are not there). For these neighbor types dust generates the same set of source codes as to your own type.    
+However, you can access all the other neighbors in a more complex way: you have to "use" the type management component, through which you can theoretically query all information of all the neighbors (security management can limit your access).
+
+* **Referred entities**     
+Any aspect can refer to other entities (children, service providers, etc.). You can follow these references starting from an already known aspect, to reach new ones.
+
+* **Working data**     
+There are working data related to the algorithm implementation. This can either be generic work buffers like coordinate arrays for a graphical display, or byte buffers for media stream manipulations, their aim is to speed up complex operations by skipping using the dust API.     
+*The importance of this feature is quite limited. In C, if you want a variable length buffer (collections or strings), you should have to write complex codes - or use driver-level collection components. The same applies to graphics or media stream manipulation drivers... However, having an internal, reorganized and optimized collection for a specific task can be a real need.*     
+One important thing: the working data is private to your message processing algorithm, it is related to the actual implementation. This is why it is *not* declared in any way, it is in your source code or algorithm declaration structure, and used there: it is equivalent to the private data members in an Object Oriented class definition.
 
 ### Response
 
@@ -116,45 +131,7 @@ Here you don't see the machine because I suppose you really don't care about tha
 * **the runtime** like threads, type information, binary management.     
 You may have them as anything else: if you requested them in the declaration, but not by default.
 
-Instead of this, you can see or reach to other components in the following modes and ways:
-
-### Persistent
-
-Persistent references are "always there", and are linked to the current aspect to which the message has arrived.
-
-* **Self**     
-This is the closest data structure: the target aspect instance to which your algorithm belongs to, the "this" pointer in dust.
-
-* **Neighbours**     
-Your "self" aspect belongs to an entity, and there may be several other aspects in the same entity besides your aspect. Those are your neighbors. You can directly access those neighbors that you declared as "required" or "used" (the difference is that "used" neighbors are optional, but you want to communicate with them sometimes if they exist, while the entity instance is invalid if all the required aspects of all the aspects are not there). For these neighbor types dust generates the same set of source codes as to your own type.    
-However, you can access all the other neighbors in a more complex way: you have to "use" the type management component, through which you can theoretically query all information of all the neighbors (security management can limit your access).
-
-* **Referred entities**     
-Any aspect can refer to other entities (children, service providers, etc.). You can follow these references starting from an already known aspect, to reach new ones.
-
-* **Working data**     
-There are working data related to the algorithm implementation. This can either be generic work buffers like coordinate arrays for a graphical display, or byte buffers for media stream manipulations, their aim is to speed up complex operations by skipping using the dust API.     
-*The importance of this feature is quite limited. In C, if you want a variable length buffer (collections or strings), you should have to write complex codes - or use driver-level collection components. The same applies to graphics or media stream manipulation drivers... However, having an internal, reorganized and optimized collection for a specific task can be a real need.*     
-One important thing: the working data is private to your message processing algorithm, it is related to the actual implementation. This is why it is *not* declared in any way, it is in your source code or algorithm declaration structure, and used there: it is equivalent to the private data members in an Object Oriented class definition.
-
-### Temporal
-
-The temporal section of the environment is related to the call, and lives until the call is processed.
-
-* **Message**     
-The message entity instance that is being processed at the moment. It only contains incoming information, because your algorithm does not respond to the caller by returning something or modifying the message content, but through sending data back to the caller through the response channel. 
-
-* **Context imported**     
-Context variables are a bit strange because they are not used where they are declared. For example, the Actor component declares a currentActor context member of type Actor. This reference is resolved when deploying the Actor module, or later when the Actor initializes; but it is not used inside the Actor component, but anyone using the Actor module can access a currentActor entity instance. The value by default is what the original currentActor is set to, but along the call the process may change this setting, and it prevails as long as the context exists (through calls, the end of the current process and recalls in the  same Context).
-
-* **Context variables**     
-Your algorithm can create local variables for temporal use. You have to note
-
-* **Local variables**     
-Your algorithm can create local variables for temporal use. You have to note
-
-
-### Actions
+Instead of this, you can see the whole environment through those components that you have declared to be used, and work with them through the following dust service functions.
 
 * **Declare local (stack) variables**     
 
