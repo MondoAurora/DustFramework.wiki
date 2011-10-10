@@ -1,6 +1,6 @@
 ## Welcome to dust framework!
 
-This place is dedicated to my "pet project", a generic application framework. The name comes from Distributed Unit System Technology, but also means that I want to keep the code size very small by replacing repetition and spaghetti with hierarchical structures.
+This place is dedicated to my primary project, a generic application framework that I have been working on for almost 20 years. The name comes from Distributed Unit System Technology, but also means that I want to keep the code size very small by replacing repetition and spaghetti with hierarchical structures.
 
 My intention is not to "sell" this idea, but to organize my thoughts, because I have found it very useful to explain what I want to create before writing a single line of code. Alas, I have no partner on the same level of obsession as I am, so I have chosen this public way of thinking on [[how we should write software]] (check this first to see if you are interested in my [[meditations]] and [[plans]] at all).
 
