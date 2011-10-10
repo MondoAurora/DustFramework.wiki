@@ -60,14 +60,27 @@ Dust goes back to the most primitive question: why do you write an algorithm?
 The answer is quite simple: something has happened in the outside world, that you requested to be notified about, and that notification has arrived. Now you have to react to that change. To do this, you have to 
 
 * check your own data content and the message;
-* optionally contact to other entities, read some of their data too; and perhaps send them messages that they should answer and you need that answer to decide what to do;
-* make the decision and do the actions: change your own data; send commands to other entities or (in the case of a driver component) do something directly in the environment (seek and block load on a hard drive, issue OpenGL commands, instruct the audio hardware to emit sound, etc.)
+* optionally contact to other entities, read some of their data and/or send them messages that they should answer and you need that data or answer to decide what to do;
+* make the decision and do the actions: change your own data; send commands to other entities or, in the case of a driver component do something directly in the environment (seek and block load on a hard drive, issue OpenGL commands, instruct the audio hardware to emit sound, etc.)
 
-A fundamental difference between the traditional and dust approach is that in the traditional way the algorithm structure is fully coded: you write a function (with the local variables), call other functions and process their response - while in dust you send the messages and your work is done in the current environment; you will get other messages with the response, starting a new function, where you don't have the original 'local' variables of the caller function. Of course, your current response to the original call will probably be produced in those 'callback' functions. This creates an intermediate layer between the local ('stack') and the global ('member' or 'static') context: the call context, which belongs to the current call, evidently thread-local (but may be passed between actual running threads) and 
+A fundamental difference between the traditional and dust approach is that in the traditional way the algorithm structure is fully coded: you write a function (with the local variables), call other functions and process their response in one run - while in dust you send the messages and your work is done in the current function code. You will get other messages with the responses, they start new functions, where you don't have the original 'local' variables of the caller function. Of course, your current response to the original call will probably be produced in those 'callback' functions. This creates an intermediate layer between the local ('stack') and the global ('member' or 'static') context: the call context, which belongs to the current call, evidently thread-local (but may be passed between actual running threads) and transfers the "call local" information among the components. 
+
+The 'data' can either be
+
+* native variables (integer, double, ...);
+* references to other entities;
+* temporal entities created as service components, local caches, and buffers, etc.;
+* commands and messages that you build and will send to other entities.
 
 ### Local
 
-### Call / Context
+The local variables are those that you declare within your code or algorithm components. They are on your local "stack", and released when you leave that context unless they are entities and sent to other components - in this case they live as long as there are references to them.
+
+Local variables are temporal data items used to store external data, evaluate expressions, and set other components or messages. They are not declared beforehand, there are no sources generated to them, because they form the private section of the algorithm implementation.
+
+### Call
+
+The call context provides a strictly configuration-based connection among the codes that are involved in processing a request, because it is essential to have very clean rules separating them but allow any reasonable communication, in order to avoid any "side effects" or relying on implementation details.
 
 ### External
 
