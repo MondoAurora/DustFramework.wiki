@@ -87,6 +87,7 @@ Shared reference means that a certain type declares a member reference to an ent
 
 * **Parameter**    
 *It was tempting to create other "context" parameters that is shared around other components, but a shared call level visibility would mean the called to look "up" to the caller; while the downward direction is just the same as a normal call parameter. So as far as I see now: there is **no such context parameter**, but the message content. I hope this really will be enough.*     
+The "temptation" comes from the opposite direction. You create "local" variables, send some messages, quit. The responses come back a bit later, and within that response processor you would need the previous "local" data - so you don't want to send data to the called function, but you went to keep alive some data after that process returns. This can be solved by context dependent, unit protected references: they are visible within the unit only, and they are context level variables, so there are independent values in each call. You create them on the incoming call, and they still exist when you get the responses.     
 There are "package protected messages" in which you can provide external temporal, calculated information to the called method, which contains private implementation knowledge of your component. In this way, you can do a longer preparation before sending the same message to multiple recipients, and they can use that information without calculating the same information on each call.
 
 ### Persistent
