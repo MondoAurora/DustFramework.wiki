@@ -135,14 +135,24 @@ You may have them as anything else: if you requested them in the declaration, bu
 Instead of this, you can see the whole environment through those components that you have declared to be used, and work with them through the following dust service functions.
 
 * **Declare local (stack) variables**     
+You can't access memory directly in dust - so to do any calculation you need local variables: temporal memory areas into which you can load, manipulate and set different values of the entities around you. These variables can either be generic (integer, character, etc.) or references to entities. These references do not contain direct references to external or temporal entities, but simple table indexes in your context. The entities can have no real compile time type protection (because you use them through the generic dust API), so you have to be cautious with them.    
+You can also use arrays as in a standard C code, where the size is fixed but can be calculated runtime. Pointers and pointer arithmetic is an interesting question here. At the first time there will be no way to "hack" the compiler enough and include range checking, but later on there should be a solution to this also.    
+You can use local generic variables in your source codes as you are used to: pass down as address and alike. The trick is that you can't store the address of a variable in an entity, only the value - so to create an invalid reference problem requires real efforts (casting the values in and out)...    
+For workflow objects, the variable is just another workflow node with an identifier, a content type and the memory buffer of the required size for both generic, reference or array variables. The workflow (just like C) supports block scope, inner variables allocated on the stack and released on block exit, and the override of identifiers.
 
-* **Get and set field values from/to local variables**     
+* **Accessing entities**     
 
-* **Build and send messages**     
+* **Search for entities**     
+
+* **Get and set field values**     
+
+* **Build messages and temporal entities**     
+
+* **Send messages**     
+
+* **Process responses**     
 
 * **Process errors**     
-
-* **Modify reference network**     
 
 ## System layers
 
