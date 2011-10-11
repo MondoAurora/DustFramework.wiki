@@ -87,7 +87,8 @@ Shared reference means that a certain type declares a member reference to an ent
 
 * **Parameter**    
 *It was tempting to create other "context" parameters that is shared around other components, but a shared call level visibility would mean the called to look "up" to the caller; while the downward direction is just the same as a normal call parameter. So as far as I see now: there is **no such context parameter**, but the message content. I hope this really will be enough.*     
-The "temptation" comes from the opposite direction. You create "local" variables, send some messages, quit. The responses come back a bit later, and within that response processor you would need the previous "local" data - so you don't want to send data to the called function, but you went to keep alive some data after that process returns. This can be solved by context dependent, unit protected references: they are visible within the unit only, and they are context level variables, so there are independent values in each call. You create them on the incoming call, and they still exist when you get the responses.     
+The "temptation" comes from the opposite direction. You create "local" variables, send some messages, quit. The responses come back a bit later, and within that response processor you would need the previous "local" data - so you don't want to send data to the called function, but you went to keep alive some data after that process returns. This can be solved by context dependent, unit protected references: they are visible within the unit only, and they are context level variables, so there are independent values in each call. You create them on the incoming call, and they still exist when you get the responses.    
+**Important!** The local variables (both local context and private work data assigned to the type) are NOT declared in the type declaration, but added to the binary description of your implementation - so they are private even in declaration level; sources are generated from the types of the included units AND from such implementation related extensions of the current unit.      
 There are "package protected messages" in which you can provide external temporal, calculated information to the called method, which contains private implementation knowledge of your component. In this way, you can do a longer preparation before sending the same message to multiple recipients, and they can use that information without calculating the same information on each call.
 
 ### Persistent
@@ -141,12 +142,14 @@ You can use local generic variables in your source codes as you are used to: pas
 For workflow objects, the variable is just another workflow node with an identifier, a content type and the memory buffer of the required size for both generic, reference or array variables. The workflow (just like C) supports block scope, inner variables allocated on the stack and released on block exit, and the override of identifiers.
 
 * **Accessing entities**     
+For any entity references you have declared, there are generated sources that you can include in your code; and the implementation related extension (working data declarations) as well. They contain constant declarations that you can use to access the referred entities through the generic dust API. The constants are in fact just table indexes that lead to real entity references in the current context, and if that is empty, the actual resolution information through which the target entity can be invoked to the context and put into its place.
 
 * **Search for entities**     
-
-* **Get and set field values**     
+Many times the target of an action is not known at configuration time but has to be selected based on the current information. For this, you have a simple dust API call through which you can virtually "see" the whole dust world and can invoke any entities using type and filter information. This function by default works using channels: you send the filter to the world and you get entity instances back in the response channel. *However sometimes you need only one instance synchronously and want to continue the function with that instance. This case should be supported by a wrapper service that waits for a single entity and passes back as the return value of the function, to avoid the code being too scattered. If you suspect that there can be multiple responses, the original, response channel based approach fits better.*
 
 * **Build messages and temporal entities**     
+
+* **Get and set field values**     
 
 * **Send messages**     
 
