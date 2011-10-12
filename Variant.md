@@ -1,1 +1,5 @@
-Variant is the [common wrapper of any generic value](http://en.wikipedia.org/wiki/Variant).
+Variant is the [common wrapper of any generic value](http://en.wikipedia.org/wiki/Variant), an array of variants is used internally by the dust kernel to store the content of all the field values of an aspect, using the type management information to properly index and use the underlying memory area.
+
+The external caller should know about its type in order to handle it properly. As dust API is very limited and there is no generated type declaration specific entry functions to access the values, so the access constants and a proper memory address has to be passed to the API functions that will be used to read the value from or write into.
+
+A special note for the C environment: the C standard does not declare the sizes of some of the generic types, so the machine architecture must provide an information section about them; this will be used when allocating the memory and when the data is serialized into or read from a stream. The machine info also contains the endianness of the system.
