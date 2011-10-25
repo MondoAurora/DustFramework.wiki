@@ -39,3 +39,10 @@ Jump tables for type message processors
 * **Channel / call management**     
 The first message to an entity
 
+## Kernel brain dump
+
+The kernel is the C code that supports dust functions. The only exceptional component that is *not* subject to the statement that all the code should respond to messages only. It is also a "kernel level" component, so its C code cannot be interpreted, although it *does not* use direct hardware connections.
+
+I have to be very strict to the rules in the POC implementation, this means wrapping all services into their units, do not think about shortcuts and optimization.
+
+So,  the fundamental components below the kernel (memory, collections) that are essential to hold the initial data of the type management, which is in turn required to answer the simple core questions like accessing field values in a message, also must be accessed only via the nice interface (create and access the content of a memory block). And, there must be a very dirty initialization code that uses low level interfaces of these components, to allocate the first blocks, collections and entities. I should call them the boot components, boot interface. Later on, if there will be performance issues in the kernel, I should turn to another kernel implementation that uses the boot interface. Or perhaps, more speedy drivers may use the boot interface? They will surely need it sometimes, like for DMA operations?
