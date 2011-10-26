@@ -5,3 +5,5 @@ Here I refine contents of the [[meditations]] section to implementation level. H
 [[Kernel brain dump]]
 
 [[Exceptions]]
+
+[[Process lifecycle]]
