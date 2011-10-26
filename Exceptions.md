@@ -1,3 +1,5 @@
+back to [[plans]]
+
 Exception management is sometimes a question. I think allowing exceptions fits quite fine in dust's approach of communication, an exception is just another message travelling through the channels, but on the other hand: any component that is not aware of the current exception should be aborted. This means that the abort message will also be sent to that component and it has the opportunity to release all the resources, etc. As the response processing is in focus with dust, the component state is represented not by some local variables in a function, but context information block - thus the release code can be more straightforward.
 
 ## Reasons for exception
