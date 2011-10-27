@@ -1,3 +1,5 @@
+back to [[plans]]
+
 The kernel is the C code that supports dust functions. The only exceptional component that is *not* subject to the statement that all the code should respond to messages only. It is also a "kernel level" component, so its C code cannot be interpreted, although it *does not* use direct hardware connections.
 
 I have to be very strict to the rules in the POC implementation, this means wrapping all services into their units, do not think about shortcuts and optimization.
