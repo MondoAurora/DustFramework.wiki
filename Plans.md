@@ -7,3 +7,5 @@ Here I refine contents of the [[meditations]] section to implementation level. H
 [[Exceptions]]
 
 [[Process lifecycle]]
+
+[[Kernel implementation]]
