@@ -40,3 +40,9 @@ Message relay: this means that you have an entity (data or command) and you want
 
 ## Operations
 
+### get_referred_entity (API)
+
+The entity (aspect) instance which your code belongs to, is connected to its environment via entity references. They are part of the type definition and must contain the identifier and the type of the entity; it can optionally contain a default target (either by providing a real entity instance or a reference to a publicly available, like shared member, of a type). During the deployment of the binary, all these references must be bound to entities that can be invoked when the component requires them.
+
+The Context has a table of entity references, which is originally empty. When a code refers to an entity with this function, the reference is used as a table index, and the cell value is looked up. If that is missing, the deployment information at the same index is used ```ctx_invoke_entity``` the required entity, and the result is stored in the reference table, then the value is returned to the caller.
+
