@@ -40,17 +40,45 @@ Message relay: this means that you have an entity (data or command) and you want
 
 ## Public Operations
 
-### ENTITY get_referred_entity(IDENTIFIER entity_ref); (API -> Context)
+### ENTITY get_referred_entity(IDENTIFIER entity_ref);
 
 The entity (aspect) instance which your code belongs to, is connected to its environment via entity references. They are part of the type definition and must contain the identifier and the type of the entity; it can optionally contain a default target (either by providing a real entity instance or a reference to a publicly available, like shared member, of a type). During the deployment of the binary, all these references must be bound to entities that can be invoked when the component requires them.
 
 The Context has a table of entity references, which is originally empty. When a code refers to an entity with this function, the reference is used as a table index, and the cell value is looked up. If that is missing, the deployment information at the same index is used to invoke the required entity, and the result is stored in the reference table, then the value is returned to the caller.
 
-### ENTITY dust_create_entity(IDENTIFIER type); (API -> Context)
+### ENTITY dust_create_entity(IDENTIFIER type);
 
 This starts with creating an Entity and an Aspect with the required type connected to it, this is the task of the Entity component, called by the Context, because the identifier of the returned memory block containing the entity must be stored in the Context entity instance collector, and its index should be returned to the caller. At this time, the new entity is totally local, even the island context does not know about it (if this context is a subcontext).
 
 Later on, this entity can be referred to using the returned index, just like any other entities. The creation does not mean registering or storing this instance, that will occur in the commit, if the type is persistent. In that case, the context will contact to the remote persistent store with the save request, and on success it returns the new [[poid]] that will be used by those aspects that are not stored with the primary type.
+
+### void dust_manage_field(ENTITY entity, IDENTIFIER field, void* source, ACCESS_OP op);
+
+The ```entity``` is looked up in the local Context instance collector, then the control is passed to Entity component. It is responsible for accessing the entity data. The ```field``` identifier points to a field information structure that refers to the type it belongs to. The type is used to access the required aspect of the entity, then the field info to access the memory offset and size for the memory copy operation - the direction depends on ```op```.
+
+If the ```op``` is ```SET```, then the entity also has to be ```dust_ctx_lock()```-ed.
+
+### void dust_manage_link(ENTITY host, IDENTIFIER link_id, LINK_OP op, ENTITY target, int index);
+
+The host is locked, and then the collection containing the ```link_id``` links are generated (using a remote request sometimes), unless the operation is ```CLEAR``` or ```SET```, in which case the original content is irrelevant, the new content is empty or contains only the ```target```. Otherwise, the proper collection operation is called and the collection is modified.
+
+The Entity component is responsible for all search operations, and also for temporarily caching the most frequent ones. The most trivial example of such frequent operations is the link management. Any user code should send a message to the Entity component to enumerate all linked entities by the link type of a host entity (and the user code should provide a processor code for the response). This should be a persistence query at the first time, but the result should be properly cached at the entity container, and the next calls should be cache verification, and reload / local enumerate depending on the result. If the link list is locally cached already, that collector is cloned (deep this time: the reference list is duplicated so any modification on the clone is independent from the original collector).
+
+### CHANNEL dust_get_channel(ENTITY entity, IDENTIFIER channel_id, dustfn_process_message response_processor);
+
+The Context component has a channel collector as well. Each time this function is called, a new Channel structure is created, because this represents the connection between the remote target and this code location. From this time, you can throw entities into this channel, they will arrive to the ```entity``` and processed by the message processor of that entity assigned to ```channel_id``` (the id refers to the target type this channel is declared in, so the proper binary can be identified).
+
+### IDENTIFIER dust_send(CHANNEL channel, ENTITY entity, IDENTIFIER *p_group_id);
+
+This is the only way to communicate with the rest of the world (quite narrow path): you can throw ```entity``` into the channel, which will arrive to the other endpoint of the ```channel```. The tricky part is the ```p_group_id```, because it controls how you can wait for the message to be processed.
+
+First, there is a predefined constant ```WAIT```, if you use this, the process will be run in your thread and the control returns to you only when the message is processed; the return value is ```WAIT``` also. If you provide null, your message will not be grouped, and can be waited for only individually, by the return value of the function. However, if you provide an address of an identifier, and its value is zero, then it will be modified to a group id, otherwise the message will be added to that group id and the value is not modified. In all the cases, the process might go on independently from the response processing (however you should not rely on them being executed in a parallel fashion!)
+
+### void dust_wait(IDENTIFIER process_or_group_id);
+
+### IDENTIFIER dust_respond(ENTITY entity);
+
+
 
 ## Private Operations
 
@@ -61,3 +89,15 @@ The Entity component is responsible to split the [[poid]] to type identifier and
 But before all this, the affected Context entity collections must be searched for the same poid, and if it is there, the existing instance must be returned!
 
 The most generic application of this service is entity deserialization. In this process, the aspect data is somehow preceded with the [[poid]] of the type. The deserializer needs the type information to process the content (like parsing a stream), so it requests from the Entity component. This is when the Entity (type management) should go and find the type definition, load it, and then process the content. *I should revise this statement, the connection between the deserializer and the Entity component is not clear. It is also possible that this connection can be more clear, and finally perhaps the whole POID story may stay inside the Entity component, with the exception of comparing poids for the sake of Context instance container indexing.*
+
+### void dust_ctx_lock(ENTITY entity);
+
+The lock operation is a Context level task, because for persistent entities it requires a context level communication with the storage Island. If the lock succeeds at the primary location, it has to be administered locally, which requires calling ```dust_entity_lock_clone```, and store the result in the local Context instance collection.
+
+Of course, the lock operation has to be done only once, and this information is stored inside the Entity structure (unknown to Context). Perhaps it would be better to write ```dust_entity_lock_clone()``` in a way that it should always be called, and returns null if the entity is an already locked clone. Yes, the remote lock might fail after this operation - but perhaps it is better to ensure this clone before turning to the world for locking the source. Yes, this is the correct way.
+
+### Entity* dust_entity_lock_clone(Entity* p_entity);
+
+The call first checks if the p_entity is already a clone of another, and if yes, it returns null.
+
+This operation is called when ```p_entity``` has been successfully locked by the Context component. At this point, a new 'shallow copy' clone entity instance is created (only the data fields are copied, the references are cloned only on modification. The new memory block is passed back to the caller Context, and it will store and use it instead of the globally known, unchanged content.
