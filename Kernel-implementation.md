@@ -40,9 +40,14 @@ Message relay: this means that you have an entity (data or command) and you want
 
 ## Operations
 
-### get_referred_entity (API)
+### get_referred_entity(IDENTIFIER entity_ref); (API -> Context)
 
 The entity (aspect) instance which your code belongs to, is connected to its environment via entity references. They are part of the type definition and must contain the identifier and the type of the entity; it can optionally contain a default target (either by providing a real entity instance or a reference to a publicly available, like shared member, of a type). During the deployment of the binary, all these references must be bound to entities that can be invoked when the component requires them.
 
-The Context has a table of entity references, which is originally empty. When a code refers to an entity with this function, the reference is used as a table index, and the cell value is looked up. If that is missing, the deployment information at the same index is used ```ctx_invoke_entity``` the required entity, and the result is stored in the reference table, then the value is returned to the caller.
+The Context has a table of entity references, which is originally empty. When a code refers to an entity with this function, the reference is used as a table index, and the cell value is looked up. If that is missing, the deployment information at the same index is used to invoke the required entity, and the result is stored in the reference table, then the value is returned to the caller.
 
+### dust_create_entity(IDENTIFIER type); (API -> Context)
+
+This starts with creating an Entity and an Aspect with the required type connected to it, this is the task of the Entity component, called by the Context, because the identifier of the returned memory block containing the entity must be stored in the Context entity instance collector, and its index should be returned to the caller. At this time, the new entity is totally local, even the island context does not know about it (if this context is a subcontext).
+
+Later on, this entity can be referred to using the returned index, just like any other entities. The creation does not mean registering or storing this instance, that will occur in the commit, if the type is persistent. In that case, the context will contact to the remote persistent store with the save request, and on success it returns the new [[poid]] that will be used by those aspects that are not stored with the primary type.
