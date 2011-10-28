@@ -107,3 +107,19 @@ Of course, the lock operation has to be done only once, and this information is 
 The call first checks if the p_entity is already a clone of another, and if yes, it returns null.
 
 This operation is called when ```p_entity``` has been successfully locked by the Context component. At this point, a new 'shallow copy' clone entity instance is created (only the data fields are copied, the references are cloned only on modification. The new memory block is passed back to the caller Context, and it will store and use it instead of the globally known, unchanged content.
+
+## Questions
+
+### Search
+
+Although the search for linked entities is technically the same as searching for 'anything', it is must more frequent than free searches. Perhaps I should support this operation with a special API function that would allow searching like ```dust_send()```, providing the processor function and adding parallel operation features.
+
+### Broadcast
+
+Sometimes I access a set of entities only to send them a message. In this case it would be a burden to create a response processor function only to catch those items, open the same channel and send the same message to them. A convenience API function should do the same: after setting the search parameters, I should not provide a processor function, but a channel ID and an entity instance to be put into that channel.
+
+This operation should be the same as ```dust_send()```: returns a process identifier and can be grouped alone or with other operations.
+
+### Process identification in callbacks
+
+It is quite nice that the Context can be used to store temporal calculation data that can be reused, but sometimes this may not be enough: when I send multiple messages through channels in a parallel way, I might get the same type of entities back from different called components. It might be comfortable to know more about my initial message: the outgoing channel on my side, process and group id, if any. These information can only arrive in the function parameters, I should consider keeping and passing them.
