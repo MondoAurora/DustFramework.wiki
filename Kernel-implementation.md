@@ -74,11 +74,17 @@ This is the only way to communicate with the rest of the world (quite narrow pat
 
 First, there is a predefined constant ```WAIT```, if you use this, the process will be run in your thread and the control returns to you only when the message is processed; the return value is ```WAIT``` also. If you provide null, your message will not be grouped, and can be waited for only individually, by the return value of the function. However, if you provide an address of an identifier, and its value is zero, then it will be modified to a group id, otherwise the message will be added to that group id and the value is not modified. In all the cases, the process might go on independently from the response processing (however you should not rely on them being executed in a parallel fashion!)
 
-### void dust_wait(IDENTIFIER process_or_group_id);
+### void dust_wait(IDENTIFIER *p_process_or_group_id);
 
-### IDENTIFIER dust_respond(ENTITY entity);
+This function blocks the operation until the identified process or process group ends. If the value is ```WAIT``` then it returns immediately, and the same happens in the case of any invalid or unknown parameter. Using ```dust_wait()``` you can internally synchronize your internal operation after a probably parallel section, like you have to process several input forms in the first run, and when they are all done, you can move to step two, like using the input data, share resources among the applicants.
 
+### void dust_respond(ENTITY entity);
 
+This is technically the same as ```dust_send()```: you put entity instances into a channel, but this is a special channel connected to your caller who will receive and have to process whatever you put in there. Furthermore, you don't have any control over the process now, you must not rely on how and when your caller processes your response (it would be a sort of "peek out" of your context, which would be just as naughty as peeking, and would result in problematic dependencies to your callers).
+
+I used to have a vision about components actually 'chatting' through a channel. I send you some data, you ask back on me on extending the information that I know, you send me new entities, and now I am clever enough to answer the original question. Well, if I suppose that the Context that answers to my question appears on the other end of my outgoing channel, this is quite acceptable. I "live" on the accepting end of the channel as long as the channel lives or my code is running. This includes the moments when I use ```dust_respond()```, which the caller handles, and probably sends new entities back to me: all along the channel keeps me alive. Probably this is an acceptable solution.
+
+*Although this is not yet clear, I should support throwing exceptions through this channel. If you put an entity with Exception aspect into this channel, you will not get the control back, but the framework will process the exception handling up in the call chain, calling back the context disposals. The question here is catching exceptions... perhaps you should add a list of exception types that you want to catch when sending a message. Such exceptions will be channeled to your message processor and you will have to flag if you handled it, otherwise the exception processing will continue. Sounds acceptable, but it is a bit unpleasant to pass a zero terminated array of type identifiers. I am afraid I can't do this without using dynamic memory - that is: using a collection!*
 
 ## Private Operations
 
