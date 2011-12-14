@@ -14,5 +14,7 @@ Here I refine contents of the [[meditations]] section to implementation level. H
 
 [[Tracing]]
 
+[[Collections]]
+
 
 This wiki documentation does not seem too efficient, [trying with edraw here](http://hajnalvilag.hu/projects/dust/dust.htm)
