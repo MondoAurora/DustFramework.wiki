@@ -14,8 +14,6 @@ Here I refine contents of the [[meditations]] section to implementation level. H
 
 [[Tracing]]
 
-[[Collections]]
-
 [[Lazy map]]
 
 
