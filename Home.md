@@ -29,3 +29,4 @@ then you may have have fun with wandering around here.
 * Most of the above list were working in my previous attempts that I abandoned for this version.
 * I am not sure whether my approach will not add too much overhead at runtime - time will tell.
 * I started to follow the planning/implementation progress in [my personal blog](http://hajnalvilag.blogspot.com/search/label/devlog)
+* If you think I am joking or don't know what I am talking about, please [check my CV](http://hajnalvilag.hu/projects/cv/LorandKedves_cv_pub_en.pdf) :-)
