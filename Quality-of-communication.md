@@ -46,12 +46,34 @@ The other is your personal "moral log": the list of moderation actions you have 
 
 ## Managing "soft" information 
 
-### Topic
+The current forms of communication (both public and personal) tend to miss the aim: creating a commonly accepted aim or manage its implementation. Most "communication item" or "message" contains lots of information related to different segments of the same topic, or even refer to other topics - even if we don't mention personal or mental qualities of the partners. This is essentially wrong approach. Each and every message should add to the clarity of the topic, should contain single argument about a properly identified segment, and the first aim is a common understanding of the problem using the different viewpoints of the members. To achieve this, the communication itself should be properly managed.
+
+### Topics
+
+Each communication has an abstract, a common "head" topic text, like a forum head note or a blog message today. This is why the parties are talking here. It has a planned agenda and a planned end time when the arguments must be closed (because of the progress of task structure where this topic belongs to), or agreed on higher level to keep it open and reorganize the host task hierarchy.
+
+It may also be required from anyone **before** entering the discussion to form their own opinion, like a personal "head" abstract (which is a public personal content at the person's side), and request the right to talk. This right can be rejected by the topic owners based on the qualities the applicant have proven, but this is also logged with all of them - so later either the applicant or the rejecting members can be questioned about the decision.
+
+Both the talking members and the topic abstracts can change along the debate, where the messages refer to each other, criticize the abstract and the arguments of the other parties, while offering other versions and supporting ideas. All along the way, each member can express their opinion about the current state (like: totally reject because of what; fully accept; or accept in what percent, with side notes). In this way the current communication should be kept in schedule.
 
 ### Reference
 
+Each member should only add their own, new opinion, after surveying and understanding the others. Forming my own opinion starts with understanding the current problem, checking other parties' ideas, accepting some of them, rejecting others, suggest new approaches (all with proper explanations). So, the skeleton of my opinion is formed by qualified references to other messages, and only my explanations ad suggestions should be read by others. For new entrants it takes more time to understand the current situation and the structure of the problem - but on the other hand: at least they must understand what's going on (instead of jumping in not knowing that they just repeat the same useless idea for the tenth time), and their contribution is properly inserted to the common analysis by themselves, sparing time of all the other people in the debate. The common benefit surely worth the personal effort.
+
 ### Relevance
+
+The message should be properly supported by fact, verifiable background information, experience, etc. that is properly mentioned within. This provides the content value of the message. Naturally experienced members with proper education can add more relevant messages to the communication, where newcomers can sow up uncommon viewpoints and fresh ideas from distant fields. Both are very important to build the best common solution, but: the reverences must be valid, and not simply a repetition of well known cliches.
 
 ### Quality
 
+The quality is the formal value of the message and the ideas: how well it is articulated, how understandable the text is, the quality of the reference network provided, etc. The good message should be very sharp on one target segment, show good understanding of the criticized points and offer adequate alternate answer to the same question with proper backgrounds. It should not contain any unjustified criticism of the other parties as persons - if such information is relevant to the debate by some reasons, this must also be explained, and the sources of the statements referred.
+
 ### Feedback
+
+All along any communication, we don't just participate in forming ideas, learning new knowledge, but learn to efficiently communicate with different, sometimes alien or seemingly unfriendly people. The way of learning is the feedback we get from the interaction. Any member of the talking group can, and in direct response they should evaluate the reactions by the above mentioned criteria (topic focus, reference quality, relevance and message quality), the critics must be explained, and sometimes involving objective experts and moderators as well.
+
+The reasons for feedback is naturally to build a self motivation scheme in each participant to keep listening when they don't have relevant contribution, do a proper survey on the topic before entering the circle, and while being inside keep cool and focused on the common aim instead of thinking about the debate as a battle to be won.
+
+The feedback adds points, "belts" or whatever to the person's ranking, and the more serious communities have higher conditions, like health or engineering communities surely require formal and successful education before entering the active group, where members have very high responsibility to the other people. 
+
+Sometimes personal behaviors are different. Some of us can be rude sometimes, while having high level knowledge and experience on some fields. The communities and people in need should better know this before asking for participation or help, it's better for all of us.
