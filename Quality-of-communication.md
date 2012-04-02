@@ -19,6 +19,11 @@ What are the important factors of "managing knowledge"?
 
 ### Separating public and personal communication
 
+The first problem is the mass of irrelevant, unqualified public information, as **people tend to take less responsibility for what they say in public than in personal communication**, thus "poisoning" the public space with garbage. Dust based information systems should support handling quality information and no rubbish. Valuable information can be separated to  personal, group and community segments. 
+
+Personal communication is inherently private, is related only to the people involved. They have equal rights to read and add messages to the communication, and Dust should use any technical means to protect this privacy. The chat members have the responsibility for managing the content, style, etc. of the talk. No external references can be created to any content in the personal talk, while the content may refer to external public content. New members can be invited to the communication, but all the parties must agree, and the new members will have the same rights as the previous ones. 
+
+The content of the personal communication is mostly personal, family, health, etc. matters and temporary content, that is in fact becomes obsolete soon. Perhaps in this case the talk is related to a task, like a meeting, a party, a medical test, etc.
 
 ### Topic
 
