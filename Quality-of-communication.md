@@ -17,13 +17,13 @@ Now we have this "way too much information" situation without any, so much requi
 
 What are the important factors of "managing knowledge"?
 
-## Separating public and personal communication
+### Separating public and personal communication
 
 
-## Topic
+### Topic
 
-## Stealing time
+### Reference
 
-## Relevance
+### Relevance
 
-## Quality
+### Quality
