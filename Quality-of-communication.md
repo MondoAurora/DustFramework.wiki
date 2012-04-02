@@ -17,13 +17,20 @@ Now we have this "way too much information" situation without any, so much requi
 
 What are the important factors of "managing knowledge"?
 
-### Separating public and personal communication
+### Personal communication
 
 The first problem is the mass of irrelevant, unqualified public information, as **people tend to take less responsibility for what they say in public than in personal communication**, thus "poisoning" the public space with garbage. Dust based information systems should support handling quality information and no rubbish. Valuable information can be separated to  personal, group and community segments. 
 
 Personal communication is inherently private, is related only to the people involved. They have equal rights to read and add messages to the communication, and Dust should use any technical means to protect this privacy. The chat members have the responsibility for managing the content, style, etc. of the talk. No external references can be created to any content in the personal talk, while the content may refer to external public content. New members can be invited to the communication, but all the parties must agree, and the new members will have the same rights as the previous ones. 
 
-The content of the personal communication is mostly personal, family, health, etc. matters and temporary content, that is in fact becomes obsolete soon. Perhaps in this case the talk is related to a task, like a meeting, a party, a medical test, etc.
+The content of the personal communication is private and temporary, that is in fact becomes obsolete soon - participants want to keep it in their memories. The system should handle the data in the same way, dropping the conversation after a short time interval - as deleting is the best way for keeping such information really private. This approach is beneficial in another way: the participants should "save" valuable content from the conversation to other, better managed knowledge bases: time tables and topics. So they don't have a "we have talked about that someday with someone" and free text searches in tons of private and obsolete conversations, but they must pick and organize the important pieces of information from personal conversations just when they have entered the Dust world.
+
+Another information segment is related to me: my opinions, actions, interests, results, ... that I think belongs to me. Some of them are related to a special group of people, others are totally public and available for anyone - but anyways, they can be categorized to an interest / information tree. This is what I don't want to repeat all the time when I want to introduce myself - and they should be known by anyone who wants to know me. They are "shared notes", can be referred to from any personal communication as well - this is a way to publish a new opinion coming from a personal conversation: derive the consequence (of course without sharing private information) as a shared note and refer to it in the conversation.
+Shared notes, as they are externally referable, (almost) live forever: they can be marked obsolete by the owner, but the content will stay accessible in the system. This surely will teach the users to filter the information they share from themselves. The only exception is when user A shares information about user B that breaks B's privacy, in this case B can report this to a moderator, who has the right to delete that note. This action and the moderator's opinion is registered and available at all parties (A, B and the moderator) for all time - hopefully teaching users the correct handling of each others' personal information.
+
+### Public information
+
+
 
 ### Topic
 
@@ -32,3 +39,5 @@ The content of the personal communication is mostly personal, family, health, et
 ### Relevance
 
 ### Quality
+
+### Feedback
