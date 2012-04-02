@@ -15,11 +15,11 @@ Today we have huge problems on both fields. In managing "hard" information we ha
 
 Now we have this "way too much information" situation without any, so much required self control, while it is essential to let each and every human being get any, qualified and understandable piece of information available; and let them share their own ideas or support other's thoughts on the level of their (our) competence. This is very hard, and Dust can only provide a light technical support - the real difference can be made by the strongly self-regulating community.
 
-What are the important factors of "managing knowledge"?
-
-### Personal communication
+## Segmenting "soft" information
 
 The first problem is the mass of irrelevant, unqualified public information, as **people tend to take less responsibility for what they say in public than in personal communication**, thus "poisoning" the public space with garbage. Dust based information systems should support handling quality information and no rubbish. Valuable information can be separated to  personal, group and community segments. 
+
+### Personal
 
 Personal communication is inherently private, is related only to the people involved. They have equal rights to read and add messages to the communication, and Dust should use any technical means to protect this privacy. The chat members have the responsibility for managing the content, style, etc. of the talk. No external references can be created to any content in the personal talk, while the content may refer to external public content. New members can be invited to the communication, but all the parties must agree, and the new members will have the same rights as the previous ones. 
 
@@ -28,9 +28,23 @@ The content of the personal communication is private and temporary, that is in f
 Another information segment is related to me: my opinions, actions, interests, results, ... that I think belongs to me. Some of them are related to a special group of people, others are totally public and available for anyone - but anyways, they can be categorized to an interest / information tree. This is what I don't want to repeat all the time when I want to introduce myself - and they should be known by anyone who wants to know me. They are "shared notes", can be referred to from any personal communication as well - this is a way to publish a new opinion coming from a personal conversation: derive the consequence (of course without sharing private information) as a shared note and refer to it in the conversation.
 Shared notes, as they are externally referable, (almost) live forever: they can be marked obsolete by the owner, but the content will stay accessible in the system. This surely will teach the users to filter the information they share from themselves. The only exception is when user A shares information about user B that breaks B's privacy, in this case B can report this to a moderator, who has the right to delete that note. This action and the moderator's opinion is registered and available at all parties (A, B and the moderator) for all time - hopefully teaching users the correct handling of each others' personal information.
 
-### Public information
+### Community
 
+We form communities for different reasons. "Hard" communities represent us in some way: the area where we live, the health and physical conditions we have, our knowledge and abilities that we have gathered using community resources. Some of them can be changed, like by moving, learning a new profession or passing a test; others change by themselves: growing to a certain age, being cured out of an illness; even others mostly never change. They make us able to do some tasks, disable others, assigns us automatically to some tasks, etc. "Soft" communities are formed by their members, created to execute a task, organize something, etc.
 
+In general, communities have a hierarchy and entry conditions for their levels and roles. Most of the valuable portion of current "public" communication belongs to "community communication" category: is interesting only for those who are involved in that group, the talkers "should" have proper background knowledge about the content and personal responsibility for whatever they say. The talks are related to plans and tasks of the community, so they should be assigned to those nodes. The aim of the talk is to refine a plan or task, set the priorities, etc., their content should be kept forever (except for the moderation actions mentioned before).
+
+Communities have role-based access control, some have a "visitor" group, while others don't. The community visitor can be anyone without internal control, the visitor can see anything, but change nothing: he/she is there to learn. From visitor they can promote to member, and get different roles. For example: your communication with your doctor is very personal and protected - however this privacy is not related to the doctor as a person, but the doctor you are in contact with. If you have to be treated by someone else, all the previous information can be vital to your actual treatment and be visible by the current doctor, even those notes that your doctor has made about you but not shared with you. The same way, if your doctor moves, he will not be able to manage or even see your medical information without a current permission. Of course, health and alike communities don't have "visitor" members.
+
+### Public
+
+The previous segments have taken lots of "soft" information from the valuable part, and reduced the amount and availability to authenticated people as persons or community members. So far there were one exception from this: my shared personal information available for anyone who wants to contact me. This is because I am personally responsible for these data that are personally connected to me all along my life, so it is my personal and serious motivation to keep this area clean and correct. All the other "true public" data are generated automatically, without any user control. This guarantees the common structure, total availability and cleanness of this segment. 
+
+One is the community memberships and the ranks in them. This gives a quite adequate portfolio about you, because those communities have the motivation to keep this information correct as their internal operation (your roles and rights) depend on them. For anyone who wants to judge your qualities, presumable availability and motivations for example before an invitation, selecting from a large group of people, this is the most important information. And as our common well being depends on the good operation of our communities, this is the support they must get.
+
+The other is your personal "moral log": the list of moderation actions you have ever been involved, either as requester, moderated or moderator. There should be a correct overview method implemented that can evaluate all these events, biased with the number of communication nodes, partners, communities, the global evaluation of all of them; a true data mining with the ability to drill down to any of those events. For details, see the "feedback" section.
+
+## Managing "soft" information 
 
 ### Topic
 
